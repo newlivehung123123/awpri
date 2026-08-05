@@ -118,9 +118,12 @@ def panel(title: str, inner: str, anchor: str | None = None) -> str:
             f'<div class="divider"></div>{inner}</div>')
 
 
-# stroke icons for the bookmark rail (same visual language as the gaid rail)
+# Stroke icons for the bookmark rail (same visual language as the gaid rail).
+# Each one sits beside the section name it belongs to, so it carries no meaning
+# of its own and a screen reader announcing it would only repeat the label.
 _I = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
-      'stroke-linecap="round" stroke-linejoin="round">{}</svg>')
+      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" '
+      'focusable="false">{}</svg>')
 ICONS = {
     "info":    _I.format('<circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/>'
                          '<circle cx="12" cy="7.6" r="0.6" fill="currentColor"/>'),
