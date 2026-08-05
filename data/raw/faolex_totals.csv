@@ -1,0 +1,1985 @@
+country_norm,country_iso2,year,n_records
+argentina,AR,1853,1
+argentina,AR,1886,1
+argentina,AR,1898,1
+argentina,AR,1900,1
+argentina,AR,1905,1
+argentina,AR,1908,1
+argentina,AR,1921,2
+argentina,AR,1946,2
+argentina,AR,1948,3
+argentina,AR,1949,4
+argentina,AR,1950,1
+argentina,AR,1952,1
+argentina,AR,1953,1
+argentina,AR,1954,5
+argentina,AR,1955,3
+argentina,AR,1956,1
+argentina,AR,1958,3
+argentina,AR,1959,1
+argentina,AR,1960,6
+argentina,AR,1961,7
+argentina,AR,1963,2
+argentina,AR,1964,1
+argentina,AR,1965,1
+argentina,AR,1966,1
+argentina,AR,1967,6
+argentina,AR,1968,5
+argentina,AR,1969,7
+argentina,AR,1970,1
+argentina,AR,1971,4
+argentina,AR,1972,8
+argentina,AR,1973,15
+argentina,AR,1974,7
+argentina,AR,1975,6
+argentina,AR,1977,9
+argentina,AR,1978,3
+argentina,AR,1979,6
+argentina,AR,1980,10
+argentina,AR,1981,10
+argentina,AR,1982,5
+argentina,AR,1983,13
+argentina,AR,1984,17
+argentina,AR,1985,25
+argentina,AR,1986,18
+argentina,AR,1987,11
+argentina,AR,1988,15
+argentina,AR,1989,14
+argentina,AR,1990,18
+argentina,AR,1991,32
+argentina,AR,1992,32
+argentina,AR,1993,37
+argentina,AR,1994,38
+argentina,AR,1995,37
+argentina,AR,1996,55
+argentina,AR,1997,62
+argentina,AR,1998,74
+argentina,AR,1999,66
+argentina,AR,2000,71
+argentina,AR,2001,77
+argentina,AR,2002,82
+argentina,AR,2003,86
+argentina,AR,2004,121
+argentina,AR,2005,113
+argentina,AR,2006,151
+argentina,AR,2007,168
+argentina,AR,2008,131
+argentina,AR,2009,155
+argentina,AR,2010,179
+argentina,AR,2011,215
+argentina,AR,2012,229
+argentina,AR,2013,202
+argentina,AR,2014,152
+argentina,AR,2015,129
+argentina,AR,2016,137
+argentina,AR,2017,173
+argentina,AR,2018,110
+argentina,AR,2019,143
+argentina,AR,2020,52
+argentina,AR,2021,55
+argentina,AR,2022,72
+argentina,AR,2023,53
+argentina,AR,2024,25
+argentina,AR,2025,10
+argentina,AR,2026,3
+australia,AU,1841,1
+australia,AU,1853,1
+australia,AU,1879,2
+australia,AU,1884,1
+australia,AU,1885,1
+australia,AU,1887,1
+australia,AU,1893,1
+australia,AU,1895,1
+australia,AU,1899,1
+australia,AU,1900,2
+australia,AU,1901,5
+australia,AU,1902,3
+australia,AU,1904,2
+australia,AU,1908,2
+australia,AU,1909,2
+australia,AU,1911,1
+australia,AU,1912,2
+australia,AU,1914,2
+australia,AU,1915,3
+australia,AU,1916,2
+australia,AU,1918,1
+australia,AU,1919,1
+australia,AU,1920,1
+australia,AU,1922,1
+australia,AU,1923,2
+australia,AU,1924,1
+australia,AU,1925,2
+australia,AU,1927,1
+australia,AU,1928,1
+australia,AU,1929,7
+australia,AU,1930,3
+australia,AU,1931,1
+australia,AU,1932,1
+australia,AU,1933,1
+australia,AU,1934,1
+australia,AU,1935,4
+australia,AU,1936,7
+australia,AU,1938,2
+australia,AU,1939,2
+australia,AU,1940,3
+australia,AU,1941,1
+australia,AU,1944,2
+australia,AU,1945,3
+australia,AU,1946,6
+australia,AU,1947,2
+australia,AU,1948,4
+australia,AU,1949,3
+australia,AU,1950,1
+australia,AU,1951,1
+australia,AU,1952,1
+australia,AU,1953,4
+australia,AU,1954,4
+australia,AU,1955,4
+australia,AU,1956,6
+australia,AU,1957,1
+australia,AU,1958,9
+australia,AU,1959,4
+australia,AU,1960,4
+australia,AU,1961,4
+australia,AU,1962,2
+australia,AU,1963,9
+australia,AU,1964,3
+australia,AU,1965,3
+australia,AU,1966,4
+australia,AU,1967,8
+australia,AU,1968,5
+australia,AU,1969,4
+australia,AU,1970,12
+australia,AU,1971,5
+australia,AU,1972,13
+australia,AU,1973,8
+australia,AU,1974,9
+australia,AU,1975,10
+australia,AU,1976,15
+australia,AU,1977,11
+australia,AU,1978,21
+australia,AU,1979,17
+australia,AU,1980,24
+australia,AU,1981,25
+australia,AU,1982,41
+australia,AU,1983,30
+australia,AU,1984,27
+australia,AU,1985,45
+australia,AU,1986,34
+australia,AU,1987,36
+australia,AU,1988,25
+australia,AU,1989,41
+australia,AU,1990,40
+australia,AU,1991,53
+australia,AU,1992,57
+australia,AU,1993,60
+australia,AU,1994,96
+australia,AU,1995,112
+australia,AU,1996,63
+australia,AU,1997,69
+australia,AU,1998,87
+australia,AU,1999,75
+australia,AU,2000,124
+australia,AU,2001,105
+australia,AU,2002,90
+australia,AU,2003,109
+australia,AU,2004,110
+australia,AU,2005,100
+australia,AU,2006,129
+australia,AU,2007,101
+australia,AU,2008,98
+australia,AU,2009,90
+australia,AU,2010,103
+australia,AU,2011,82
+australia,AU,2012,82
+australia,AU,2013,97
+australia,AU,2014,92
+australia,AU,2015,76
+australia,AU,2016,86
+australia,AU,2017,116
+australia,AU,2018,68
+australia,AU,2019,61
+australia,AU,2020,53
+australia,AU,2021,58
+australia,AU,2022,47
+australia,AU,2023,25
+australia,AU,2024,62
+australia,AU,2025,27
+australia,AU,2026,1
+brazil,BR,1908,1
+brazil,BR,1913,1
+brazil,BR,1933,1
+brazil,BR,1934,3
+brazil,BR,1937,1
+brazil,BR,1938,1
+brazil,BR,1939,1
+brazil,BR,1940,2
+brazil,BR,1941,1
+brazil,BR,1943,1
+brazil,BR,1945,1
+brazil,BR,1946,2
+brazil,BR,1948,1
+brazil,BR,1950,2
+brazil,BR,1952,2
+brazil,BR,1953,1
+brazil,BR,1955,1
+brazil,BR,1959,3
+brazil,BR,1960,3
+brazil,BR,1961,9
+brazil,BR,1962,4
+brazil,BR,1963,3
+brazil,BR,1964,4
+brazil,BR,1965,7
+brazil,BR,1966,8
+brazil,BR,1967,6
+brazil,BR,1968,3
+brazil,BR,1969,8
+brazil,BR,1970,8
+brazil,BR,1971,7
+brazil,BR,1972,9
+brazil,BR,1973,10
+brazil,BR,1974,11
+brazil,BR,1975,13
+brazil,BR,1976,7
+brazil,BR,1977,14
+brazil,BR,1978,7
+brazil,BR,1979,15
+brazil,BR,1980,21
+brazil,BR,1981,22
+brazil,BR,1982,14
+brazil,BR,1983,25
+brazil,BR,1984,27
+brazil,BR,1985,21
+brazil,BR,1986,17
+brazil,BR,1987,35
+brazil,BR,1988,45
+brazil,BR,1989,70
+brazil,BR,1990,54
+brazil,BR,1991,42
+brazil,BR,1992,66
+brazil,BR,1993,54
+brazil,BR,1994,67
+brazil,BR,1995,41
+brazil,BR,1996,61
+brazil,BR,1997,55
+brazil,BR,1998,49
+brazil,BR,1999,56
+brazil,BR,2000,52
+brazil,BR,2001,88
+brazil,BR,2002,125
+brazil,BR,2003,90
+brazil,BR,2004,140
+brazil,BR,2005,72
+brazil,BR,2006,117
+brazil,BR,2007,80
+brazil,BR,2008,84
+brazil,BR,2009,121
+brazil,BR,2010,99
+brazil,BR,2011,114
+brazil,BR,2012,137
+brazil,BR,2013,138
+brazil,BR,2014,310
+brazil,BR,2015,153
+brazil,BR,2016,129
+brazil,BR,2017,170
+brazil,BR,2018,164
+brazil,BR,2019,146
+brazil,BR,2020,66
+brazil,BR,2021,84
+brazil,BR,2022,85
+brazil,BR,2023,263
+brazil,BR,2024,263
+brazil,BR,2025,198
+brazil,BR,2026,31
+canada,CA,1890,1
+canada,CA,1900,2
+canada,CA,1909,1
+canada,CA,1911,1
+canada,CA,1916,2
+canada,CA,1920,1
+canada,CA,1921,1
+canada,CA,1924,2
+canada,CA,1925,1
+canada,CA,1927,2
+canada,CA,1930,4
+canada,CA,1931,1
+canada,CA,1934,1
+canada,CA,1935,1
+canada,CA,1936,1
+canada,CA,1938,1
+canada,CA,1939,1
+canada,CA,1941,1
+canada,CA,1943,4
+canada,CA,1947,3
+canada,CA,1949,1
+canada,CA,1950,2
+canada,CA,1951,3
+canada,CA,1953,2
+canada,CA,1954,3
+canada,CA,1955,2
+canada,CA,1956,6
+canada,CA,1957,3
+canada,CA,1958,1
+canada,CA,1959,10
+canada,CA,1960,6
+canada,CA,1961,5
+canada,CA,1962,3
+canada,CA,1963,4
+canada,CA,1964,21
+canada,CA,1965,6
+canada,CA,1966,11
+canada,CA,1967,9
+canada,CA,1968,10
+canada,CA,1969,5
+canada,CA,1970,22
+canada,CA,1971,8
+canada,CA,1972,19
+canada,CA,1973,29
+canada,CA,1974,14
+canada,CA,1975,14
+canada,CA,1976,17
+canada,CA,1977,20
+canada,CA,1978,102
+canada,CA,1979,54
+canada,CA,1980,92
+canada,CA,1981,58
+canada,CA,1982,51
+canada,CA,1983,43
+canada,CA,1984,60
+canada,CA,1985,121
+canada,CA,1986,46
+canada,CA,1987,130
+canada,CA,1988,194
+canada,CA,1989,109
+canada,CA,1990,327
+canada,CA,1991,56
+canada,CA,1992,96
+canada,CA,1993,104
+canada,CA,1994,93
+canada,CA,1995,100
+canada,CA,1996,170
+canada,CA,1997,123
+canada,CA,1998,164
+canada,CA,1999,121
+canada,CA,2000,143
+canada,CA,2001,105
+canada,CA,2002,173
+canada,CA,2003,160
+canada,CA,2004,120
+canada,CA,2005,127
+canada,CA,2006,161
+canada,CA,2007,130
+canada,CA,2008,101
+canada,CA,2009,135
+canada,CA,2010,113
+canada,CA,2011,109
+canada,CA,2012,113
+canada,CA,2013,109
+canada,CA,2014,119
+canada,CA,2015,95
+canada,CA,2016,98
+canada,CA,2017,68
+canada,CA,2018,84
+canada,CA,2019,69
+canada,CA,2020,72
+canada,CA,2021,35
+canada,CA,2022,37
+canada,CA,2023,28
+canada,CA,2024,25
+canada,CA,2025,6
+china,CN,1950,1
+china,CN,1952,2
+china,CN,1964,1
+china,CN,1966,1
+china,CN,1969,1
+china,CN,1972,1
+china,CN,1978,2
+china,CN,1979,6
+china,CN,1980,2
+china,CN,1981,4
+china,CN,1982,8
+china,CN,1983,9
+china,CN,1984,12
+china,CN,1985,9
+china,CN,1986,13
+china,CN,1987,14
+china,CN,1988,23
+china,CN,1989,37
+china,CN,1990,27
+china,CN,1991,31
+china,CN,1992,49
+china,CN,1993,41
+china,CN,1994,70
+china,CN,1995,58
+china,CN,1996,69
+china,CN,1997,66
+china,CN,1998,55
+china,CN,1999,97
+china,CN,2000,64
+china,CN,2001,69
+china,CN,2002,88
+china,CN,2003,97
+china,CN,2004,108
+china,CN,2005,125
+china,CN,2006,147
+china,CN,2007,122
+china,CN,2008,108
+china,CN,2009,148
+china,CN,2010,131
+china,CN,2011,155
+china,CN,2012,136
+china,CN,2013,162
+china,CN,2014,178
+china,CN,2015,119
+china,CN,2016,174
+china,CN,2017,188
+china,CN,2018,152
+china,CN,2019,151
+china,CN,2020,190
+china,CN,2021,176
+china,CN,2022,177
+china,CN,2023,144
+china,CN,2024,138
+china,CN,2025,92
+china,CN,2026,8
+germany,DE,1852,1
+germany,DE,1865,1
+germany,DE,1871,1
+germany,DE,1887,1
+germany,DE,1889,1
+germany,DE,1895,1
+germany,DE,1896,1
+germany,DE,1897,1
+germany,DE,1908,1
+germany,DE,1909,1
+germany,DE,1919,1
+germany,DE,1922,1
+germany,DE,1926,1
+germany,DE,1931,2
+germany,DE,1932,1
+germany,DE,1933,1
+germany,DE,1934,1
+germany,DE,1935,1
+germany,DE,1936,1
+germany,DE,1937,2
+germany,DE,1942,3
+germany,DE,1946,2
+germany,DE,1948,1
+germany,DE,1949,4
+germany,DE,1951,5
+germany,DE,1952,1
+germany,DE,1953,6
+germany,DE,1954,7
+germany,DE,1955,1
+germany,DE,1956,6
+germany,DE,1957,3
+germany,DE,1958,4
+germany,DE,1959,5
+germany,DE,1960,3
+germany,DE,1961,5
+germany,DE,1962,6
+germany,DE,1963,3
+germany,DE,1964,7
+germany,DE,1965,12
+germany,DE,1966,3
+germany,DE,1967,1
+germany,DE,1968,4
+germany,DE,1969,10
+germany,DE,1970,6
+germany,DE,1971,11
+germany,DE,1972,12
+germany,DE,1973,12
+germany,DE,1974,19
+germany,DE,1975,13
+germany,DE,1976,15
+germany,DE,1977,16
+germany,DE,1978,22
+germany,DE,1979,12
+germany,DE,1980,14
+germany,DE,1981,24
+germany,DE,1982,13
+germany,DE,1983,11
+germany,DE,1984,13
+germany,DE,1985,19
+germany,DE,1986,29
+germany,DE,1987,21
+germany,DE,1988,17
+germany,DE,1989,23
+germany,DE,1990,55
+germany,DE,1991,49
+germany,DE,1992,66
+germany,DE,1993,70
+germany,DE,1994,98
+germany,DE,1995,67
+germany,DE,1996,69
+germany,DE,1997,124
+germany,DE,1998,83
+germany,DE,1999,73
+germany,DE,2000,64
+germany,DE,2001,98
+germany,DE,2002,129
+germany,DE,2003,115
+germany,DE,2004,154
+germany,DE,2005,154
+germany,DE,2006,141
+germany,DE,2007,133
+germany,DE,2008,161
+germany,DE,2009,115
+germany,DE,2010,127
+germany,DE,2011,82
+germany,DE,2012,86
+germany,DE,2013,106
+germany,DE,2014,65
+germany,DE,2015,63
+germany,DE,2016,63
+germany,DE,2017,68
+germany,DE,2018,10
+germany,DE,2019,28
+germany,DE,2020,22
+germany,DE,2021,45
+germany,DE,2022,20
+germany,DE,2023,31
+germany,DE,2024,6
+germany,DE,2025,5
+germany,DE,2026,1
+denmark,DK,1887,1
+denmark,DK,1918,1
+denmark,DK,1926,1
+denmark,DK,1932,1
+denmark,DK,1937,2
+denmark,DK,1938,1
+denmark,DK,1939,1
+denmark,DK,1950,1
+denmark,DK,1953,1
+denmark,DK,1961,1
+denmark,DK,1962,1
+denmark,DK,1963,3
+denmark,DK,1964,1
+denmark,DK,1965,3
+denmark,DK,1966,3
+denmark,DK,1967,2
+denmark,DK,1968,1
+denmark,DK,1970,2
+denmark,DK,1971,4
+denmark,DK,1972,3
+denmark,DK,1973,3
+denmark,DK,1974,1
+denmark,DK,1976,12
+denmark,DK,1977,2
+denmark,DK,1978,3
+denmark,DK,1979,4
+denmark,DK,1980,1
+denmark,DK,1981,2
+denmark,DK,1982,2
+denmark,DK,1983,3
+denmark,DK,1984,7
+denmark,DK,1985,3
+denmark,DK,1986,4
+denmark,DK,1987,5
+denmark,DK,1988,8
+denmark,DK,1989,3
+denmark,DK,1990,6
+denmark,DK,1991,11
+denmark,DK,1992,13
+denmark,DK,1993,12
+denmark,DK,1994,15
+denmark,DK,1995,6
+denmark,DK,1996,10
+denmark,DK,1997,8
+denmark,DK,1998,11
+denmark,DK,1999,17
+denmark,DK,2000,18
+denmark,DK,2001,11
+denmark,DK,2002,15
+denmark,DK,2003,17
+denmark,DK,2004,56
+denmark,DK,2005,39
+denmark,DK,2006,24
+denmark,DK,2007,50
+denmark,DK,2008,43
+denmark,DK,2009,41
+denmark,DK,2010,71
+denmark,DK,2011,181
+denmark,DK,2012,147
+denmark,DK,2013,265
+denmark,DK,2014,314
+denmark,DK,2015,220
+denmark,DK,2016,25
+denmark,DK,2017,28
+denmark,DK,2018,13
+denmark,DK,2019,22
+denmark,DK,2020,19
+denmark,DK,2021,20
+denmark,DK,2022,13
+denmark,DK,2023,49
+denmark,DK,2024,15
+denmark,DK,2025,3
+spain,ES,1889,1
+spain,ES,1938,1
+spain,ES,1942,1
+spain,ES,1943,1
+spain,ES,1946,1
+spain,ES,1952,1
+spain,ES,1954,1
+spain,ES,1955,1
+spain,ES,1957,1
+spain,ES,1958,1
+spain,ES,1959,1
+spain,ES,1961,2
+spain,ES,1962,2
+spain,ES,1963,1
+spain,ES,1964,3
+spain,ES,1966,1
+spain,ES,1967,4
+spain,ES,1968,1
+spain,ES,1969,2
+spain,ES,1970,2
+spain,ES,1971,2
+spain,ES,1972,11
+spain,ES,1973,8
+spain,ES,1974,8
+spain,ES,1975,10
+spain,ES,1976,6
+spain,ES,1977,5
+spain,ES,1978,12
+spain,ES,1979,10
+spain,ES,1980,8
+spain,ES,1981,14
+spain,ES,1982,13
+spain,ES,1983,23
+spain,ES,1984,29
+spain,ES,1985,32
+spain,ES,1986,35
+spain,ES,1987,26
+spain,ES,1988,27
+spain,ES,1989,28
+spain,ES,1990,37
+spain,ES,1991,50
+spain,ES,1992,57
+spain,ES,1993,62
+spain,ES,1994,89
+spain,ES,1995,90
+spain,ES,1996,49
+spain,ES,1997,68
+spain,ES,1998,103
+spain,ES,1999,122
+spain,ES,2000,135
+spain,ES,2001,182
+spain,ES,2002,181
+spain,ES,2003,174
+spain,ES,2004,176
+spain,ES,2005,182
+spain,ES,2006,227
+spain,ES,2007,179
+spain,ES,2008,160
+spain,ES,2009,134
+spain,ES,2010,159
+spain,ES,2011,198
+spain,ES,2012,123
+spain,ES,2013,198
+spain,ES,2014,217
+spain,ES,2015,169
+spain,ES,2016,124
+spain,ES,2017,134
+spain,ES,2018,150
+spain,ES,2019,112
+spain,ES,2020,52
+spain,ES,2021,43
+spain,ES,2022,71
+spain,ES,2023,42
+spain,ES,2024,23
+spain,ES,2025,11
+france,FR,1804,1
+france,FR,1852,1
+france,FR,1887,1
+france,FR,1888,1
+france,FR,1895,1
+france,FR,1910,1
+france,FR,1921,1
+france,FR,1942,1
+france,FR,1947,1
+france,FR,1948,3
+france,FR,1954,2
+france,FR,1955,4
+france,FR,1956,2
+france,FR,1957,1
+france,FR,1958,4
+france,FR,1959,1
+france,FR,1960,4
+france,FR,1961,1
+france,FR,1962,1
+france,FR,1963,2
+france,FR,1964,4
+france,FR,1966,4
+france,FR,1967,3
+france,FR,1968,1
+france,FR,1969,2
+france,FR,1970,4
+france,FR,1971,3
+france,FR,1972,4
+france,FR,1973,1
+france,FR,1974,3
+france,FR,1975,5
+france,FR,1976,10
+france,FR,1977,8
+france,FR,1978,6
+france,FR,1979,9
+france,FR,1980,11
+france,FR,1981,5
+france,FR,1982,7
+france,FR,1983,8
+france,FR,1984,14
+france,FR,1985,15
+france,FR,1986,11
+france,FR,1987,17
+france,FR,1988,9
+france,FR,1989,14
+france,FR,1990,35
+france,FR,1991,39
+france,FR,1992,53
+france,FR,1993,67
+france,FR,1994,111
+france,FR,1995,59
+france,FR,1996,80
+france,FR,1997,91
+france,FR,1998,150
+france,FR,1999,152
+france,FR,2000,180
+france,FR,2001,224
+france,FR,2002,195
+france,FR,2003,178
+france,FR,2004,209
+france,FR,2005,139
+france,FR,2006,238
+france,FR,2007,246
+france,FR,2008,210
+france,FR,2009,120
+france,FR,2010,163
+france,FR,2011,193
+france,FR,2012,89
+france,FR,2013,93
+france,FR,2014,81
+france,FR,2015,147
+france,FR,2016,176
+france,FR,2017,134
+france,FR,2018,78
+france,FR,2019,110
+france,FR,2020,51
+france,FR,2021,25
+france,FR,2022,14
+france,FR,2023,26
+france,FR,2024,15
+france,FR,2025,6
+united kingdom of great britain and northern ireland,GB,1869,1
+united kingdom of great britain and northern ireland,GB,1878,1
+united kingdom of great britain and northern ireland,GB,1887,1
+united kingdom of great britain and northern ireland,GB,1894,1
+united kingdom of great britain and northern ireland,GB,1910,1
+united kingdom of great britain and northern ireland,GB,1917,1
+united kingdom of great britain and northern ireland,GB,1934,1
+united kingdom of great britain and northern ireland,GB,1946,1
+united kingdom of great britain and northern ireland,GB,1947,1
+united kingdom of great britain and northern ireland,GB,1949,3
+united kingdom of great britain and northern ireland,GB,1952,1
+united kingdom of great britain and northern ireland,GB,1953,1
+united kingdom of great britain and northern ireland,GB,1960,1
+united kingdom of great britain and northern ireland,GB,1961,2
+united kingdom of great britain and northern ireland,GB,1963,1
+united kingdom of great britain and northern ireland,GB,1964,4
+united kingdom of great britain and northern ireland,GB,1965,2
+united kingdom of great britain and northern ireland,GB,1966,4
+united kingdom of great britain and northern ireland,GB,1967,6
+united kingdom of great britain and northern ireland,GB,1968,2
+united kingdom of great britain and northern ireland,GB,1970,2
+united kingdom of great britain and northern ireland,GB,1971,3
+united kingdom of great britain and northern ireland,GB,1972,1
+united kingdom of great britain and northern ireland,GB,1973,4
+united kingdom of great britain and northern ireland,GB,1974,2
+united kingdom of great britain and northern ireland,GB,1975,3
+united kingdom of great britain and northern ireland,GB,1976,2
+united kingdom of great britain and northern ireland,GB,1977,1
+united kingdom of great britain and northern ireland,GB,1978,7
+united kingdom of great britain and northern ireland,GB,1979,3
+united kingdom of great britain and northern ireland,GB,1980,1
+united kingdom of great britain and northern ireland,GB,1981,9
+united kingdom of great britain and northern ireland,GB,1982,3
+united kingdom of great britain and northern ireland,GB,1983,4
+united kingdom of great britain and northern ireland,GB,1984,4
+united kingdom of great britain and northern ireland,GB,1985,5
+united kingdom of great britain and northern ireland,GB,1986,4
+united kingdom of great britain and northern ireland,GB,1987,11
+united kingdom of great britain and northern ireland,GB,1988,12
+united kingdom of great britain and northern ireland,GB,1989,16
+united kingdom of great britain and northern ireland,GB,1990,19
+united kingdom of great britain and northern ireland,GB,1991,25
+united kingdom of great britain and northern ireland,GB,1992,32
+united kingdom of great britain and northern ireland,GB,1993,34
+united kingdom of great britain and northern ireland,GB,1994,40
+united kingdom of great britain and northern ireland,GB,1995,56
+united kingdom of great britain and northern ireland,GB,1996,76
+united kingdom of great britain and northern ireland,GB,1997,109
+united kingdom of great britain and northern ireland,GB,1998,112
+united kingdom of great britain and northern ireland,GB,1999,172
+united kingdom of great britain and northern ireland,GB,2000,212
+united kingdom of great britain and northern ireland,GB,2001,228
+united kingdom of great britain and northern ireland,GB,2002,276
+united kingdom of great britain and northern ireland,GB,2003,371
+united kingdom of great britain and northern ireland,GB,2004,266
+united kingdom of great britain and northern ireland,GB,2005,245
+united kingdom of great britain and northern ireland,GB,2006,270
+united kingdom of great britain and northern ireland,GB,2007,358
+united kingdom of great britain and northern ireland,GB,2008,267
+united kingdom of great britain and northern ireland,GB,2009,321
+united kingdom of great britain and northern ireland,GB,2010,335
+united kingdom of great britain and northern ireland,GB,2011,292
+united kingdom of great britain and northern ireland,GB,2012,256
+united kingdom of great britain and northern ireland,GB,2013,244
+united kingdom of great britain and northern ireland,GB,2014,214
+united kingdom of great britain and northern ireland,GB,2015,264
+united kingdom of great britain and northern ireland,GB,2016,182
+united kingdom of great britain and northern ireland,GB,2017,139
+united kingdom of great britain and northern ireland,GB,2018,134
+united kingdom of great britain and northern ireland,GB,2019,153
+united kingdom of great britain and northern ireland,GB,2020,64
+united kingdom of great britain and northern ireland,GB,2021,30
+united kingdom of great britain and northern ireland,GB,2022,15
+united kingdom of great britain and northern ireland,GB,2023,50
+united kingdom of great britain and northern ireland,GB,2024,41
+united kingdom of great britain and northern ireland,GB,2025,21
+india,IN,1838,1
+india,IN,1860,1
+india,IN,1866,1
+india,IN,1871,1
+india,IN,1873,3
+india,IN,1876,1
+india,IN,1879,1
+india,IN,1882,2
+india,IN,1884,1
+india,IN,1886,1
+india,IN,1891,1
+india,IN,1894,1
+india,IN,1897,1
+india,IN,1898,1
+india,IN,1899,1
+india,IN,1908,2
+india,IN,1912,1
+india,IN,1913,1
+india,IN,1914,2
+india,IN,1917,1
+india,IN,1919,2
+india,IN,1920,1
+india,IN,1925,1
+india,IN,1927,1
+india,IN,1931,1
+india,IN,1932,1
+india,IN,1934,3
+india,IN,1935,1
+india,IN,1936,1
+india,IN,1937,1
+india,IN,1939,2
+india,IN,1940,3
+india,IN,1942,2
+india,IN,1943,2
+india,IN,1944,1
+india,IN,1945,2
+india,IN,1947,3
+india,IN,1948,12
+india,IN,1949,5
+india,IN,1950,10
+india,IN,1951,4
+india,IN,1952,3
+india,IN,1953,8
+india,IN,1954,8
+india,IN,1955,6
+india,IN,1956,10
+india,IN,1957,3
+india,IN,1958,9
+india,IN,1959,11
+india,IN,1960,12
+india,IN,1961,17
+india,IN,1962,8
+india,IN,1963,7
+india,IN,1964,11
+india,IN,1965,14
+india,IN,1966,6
+india,IN,1967,2
+india,IN,1968,10
+india,IN,1969,9
+india,IN,1970,7
+india,IN,1971,11
+india,IN,1972,11
+india,IN,1973,23
+india,IN,1974,19
+india,IN,1975,18
+india,IN,1976,22
+india,IN,1977,10
+india,IN,1978,16
+india,IN,1979,10
+india,IN,1980,13
+india,IN,1981,20
+india,IN,1982,10
+india,IN,1983,17
+india,IN,1984,9
+india,IN,1985,10
+india,IN,1986,19
+india,IN,1987,14
+india,IN,1988,13
+india,IN,1989,9
+india,IN,1990,2
+india,IN,1991,13
+india,IN,1992,13
+india,IN,1993,11
+india,IN,1994,17
+india,IN,1995,15
+india,IN,1996,15
+india,IN,1997,21
+india,IN,1998,9
+india,IN,1999,11
+india,IN,2000,24
+india,IN,2001,33
+india,IN,2002,33
+india,IN,2003,50
+india,IN,2004,16
+india,IN,2005,41
+india,IN,2006,49
+india,IN,2007,32
+india,IN,2008,39
+india,IN,2009,60
+india,IN,2010,40
+india,IN,2011,43
+india,IN,2012,35
+india,IN,2013,52
+india,IN,2014,55
+india,IN,2015,55
+india,IN,2016,37
+india,IN,2017,44
+india,IN,2018,48
+india,IN,2019,39
+india,IN,2020,58
+india,IN,2021,56
+india,IN,2022,39
+india,IN,2023,38
+india,IN,2024,23
+india,IN,2025,26
+italy,IT,1904,1
+italy,IT,1906,1
+italy,IT,1923,1
+italy,IT,1927,1
+italy,IT,1931,1
+italy,IT,1933,2
+italy,IT,1937,1
+italy,IT,1939,1
+italy,IT,1942,2
+italy,IT,1947,1
+italy,IT,1948,1
+italy,IT,1951,1
+italy,IT,1952,1
+italy,IT,1953,1
+italy,IT,1954,1
+italy,IT,1955,1
+italy,IT,1956,2
+italy,IT,1959,2
+italy,IT,1960,2
+italy,IT,1961,1
+italy,IT,1962,3
+italy,IT,1963,1
+italy,IT,1964,2
+italy,IT,1965,3
+italy,IT,1966,1
+italy,IT,1967,4
+italy,IT,1968,5
+italy,IT,1969,1
+italy,IT,1970,2
+italy,IT,1971,7
+italy,IT,1972,4
+italy,IT,1973,9
+italy,IT,1974,10
+italy,IT,1975,5
+italy,IT,1976,12
+italy,IT,1977,12
+italy,IT,1978,9
+italy,IT,1979,10
+italy,IT,1980,11
+italy,IT,1981,12
+italy,IT,1982,23
+italy,IT,1983,11
+italy,IT,1984,11
+italy,IT,1985,14
+italy,IT,1986,19
+italy,IT,1987,14
+italy,IT,1988,26
+italy,IT,1989,28
+italy,IT,1990,15
+italy,IT,1991,50
+italy,IT,1992,72
+italy,IT,1993,50
+italy,IT,1994,72
+italy,IT,1995,63
+italy,IT,1996,105
+italy,IT,1997,98
+italy,IT,1998,115
+italy,IT,1999,127
+italy,IT,2000,121
+italy,IT,2001,112
+italy,IT,2002,165
+italy,IT,2003,150
+italy,IT,2004,156
+italy,IT,2005,110
+italy,IT,2006,129
+italy,IT,2007,93
+italy,IT,2008,84
+italy,IT,2009,75
+italy,IT,2010,83
+italy,IT,2011,113
+italy,IT,2012,118
+italy,IT,2013,87
+italy,IT,2014,80
+italy,IT,2015,56
+italy,IT,2016,88
+italy,IT,2017,100
+italy,IT,2018,47
+italy,IT,2019,30
+italy,IT,2020,98
+italy,IT,2021,40
+italy,IT,2022,44
+italy,IT,2023,28
+italy,IT,2024,14
+italy,IT,2025,4
+kenya,KE,1908,1
+kenya,KE,1909,1
+kenya,KE,1912,1
+kenya,KE,1915,1
+kenya,KE,1921,1
+kenya,KE,1923,1
+kenya,KE,1926,1
+kenya,KE,1929,1
+kenya,KE,1932,1
+kenya,KE,1933,1
+kenya,KE,1936,1
+kenya,KE,1937,2
+kenya,KE,1938,2
+kenya,KE,1939,1
+kenya,KE,1940,2
+kenya,KE,1941,1
+kenya,KE,1942,1
+kenya,KE,1945,1
+kenya,KE,1946,2
+kenya,KE,1948,35
+kenya,KE,1949,5
+kenya,KE,1950,4
+kenya,KE,1951,6
+kenya,KE,1952,5
+kenya,KE,1953,1
+kenya,KE,1954,3
+kenya,KE,1955,5
+kenya,KE,1956,9
+kenya,KE,1957,6
+kenya,KE,1958,8
+kenya,KE,1959,10
+kenya,KE,1960,9
+kenya,KE,1961,11
+kenya,KE,1962,10
+kenya,KE,1963,11
+kenya,KE,1964,15
+kenya,KE,1965,8
+kenya,KE,1966,11
+kenya,KE,1967,9
+kenya,KE,1968,18
+kenya,KE,1969,5
+kenya,KE,1970,6
+kenya,KE,1971,5
+kenya,KE,1972,19
+kenya,KE,1973,4
+kenya,KE,1974,3
+kenya,KE,1975,3
+kenya,KE,1976,12
+kenya,KE,1977,5
+kenya,KE,1978,7
+kenya,KE,1979,3
+kenya,KE,1980,3
+kenya,KE,1981,2
+kenya,KE,1982,2
+kenya,KE,1983,1
+kenya,KE,1984,6
+kenya,KE,1985,4
+kenya,KE,1986,3
+kenya,KE,1987,2
+kenya,KE,1988,2
+kenya,KE,1989,10
+kenya,KE,1990,6
+kenya,KE,1991,4
+kenya,KE,1993,3
+kenya,KE,1994,5
+kenya,KE,1996,6
+kenya,KE,1997,3
+kenya,KE,1998,9
+kenya,KE,1999,7
+kenya,KE,2000,9
+kenya,KE,2001,24
+kenya,KE,2002,11
+kenya,KE,2003,18
+kenya,KE,2004,16
+kenya,KE,2005,18
+kenya,KE,2006,45
+kenya,KE,2007,34
+kenya,KE,2008,24
+kenya,KE,2009,39
+kenya,KE,2010,32
+kenya,KE,2011,34
+kenya,KE,2012,51
+kenya,KE,2013,29
+kenya,KE,2014,49
+kenya,KE,2015,44
+kenya,KE,2016,71
+kenya,KE,2017,62
+kenya,KE,2018,52
+kenya,KE,2019,41
+kenya,KE,2020,40
+kenya,KE,2021,58
+kenya,KE,2022,39
+kenya,KE,2023,59
+kenya,KE,2024,73
+kenya,KE,2025,61
+republic of korea,KR,1948,1
+republic of korea,KR,1949,1
+republic of korea,KR,1953,1
+republic of korea,KR,1958,1
+republic of korea,KR,1960,1
+republic of korea,KR,1961,3
+republic of korea,KR,1962,2
+republic of korea,KR,1963,5
+republic of korea,KR,1965,1
+republic of korea,KR,1966,1
+republic of korea,KR,1967,1
+republic of korea,KR,1969,3
+republic of korea,KR,1970,3
+republic of korea,KR,1971,1
+republic of korea,KR,1973,1
+republic of korea,KR,1974,4
+republic of korea,KR,1975,2
+republic of korea,KR,1977,1
+republic of korea,KR,1978,2
+republic of korea,KR,1980,2
+republic of korea,KR,1982,4
+republic of korea,KR,1983,4
+republic of korea,KR,1985,1
+republic of korea,KR,1986,4
+republic of korea,KR,1987,2
+republic of korea,KR,1988,3
+republic of korea,KR,1989,1
+republic of korea,KR,1990,8
+republic of korea,KR,1991,14
+republic of korea,KR,1992,5
+republic of korea,KR,1993,3
+republic of korea,KR,1994,10
+republic of korea,KR,1995,19
+republic of korea,KR,1996,8
+republic of korea,KR,1997,14
+republic of korea,KR,1998,8
+republic of korea,KR,1999,16
+republic of korea,KR,2000,14
+republic of korea,KR,2001,13
+republic of korea,KR,2002,20
+republic of korea,KR,2003,8
+republic of korea,KR,2004,16
+republic of korea,KR,2005,20
+republic of korea,KR,2006,15
+republic of korea,KR,2007,32
+republic of korea,KR,2008,23
+republic of korea,KR,2009,25
+republic of korea,KR,2010,20
+republic of korea,KR,2011,38
+republic of korea,KR,2012,32
+republic of korea,KR,2013,9
+republic of korea,KR,2014,15
+republic of korea,KR,2015,21
+republic of korea,KR,2016,14
+republic of korea,KR,2017,7
+republic of korea,KR,2018,9
+republic of korea,KR,2019,10
+republic of korea,KR,2020,15
+republic of korea,KR,2021,4
+republic of korea,KR,2022,5
+republic of korea,KR,2023,7
+republic of korea,KR,2024,13
+mexico,MX,1882,1
+mexico,MX,1889,1
+mexico,MX,1899,1
+mexico,MX,1906,1
+mexico,MX,1917,5
+mexico,MX,1918,3
+mexico,MX,1921,1
+mexico,MX,1922,2
+mexico,MX,1923,1
+mexico,MX,1928,2
+mexico,MX,1930,2
+mexico,MX,1931,1
+mexico,MX,1932,3
+mexico,MX,1933,3
+mexico,MX,1934,2
+mexico,MX,1935,3
+mexico,MX,1936,3
+mexico,MX,1938,3
+mexico,MX,1940,3
+mexico,MX,1941,2
+mexico,MX,1942,1
+mexico,MX,1943,2
+mexico,MX,1944,2
+mexico,MX,1945,1
+mexico,MX,1946,1
+mexico,MX,1947,2
+mexico,MX,1948,2
+mexico,MX,1949,2
+mexico,MX,1950,2
+mexico,MX,1953,1
+mexico,MX,1954,2
+mexico,MX,1956,1
+mexico,MX,1957,1
+mexico,MX,1958,1
+mexico,MX,1959,2
+mexico,MX,1960,1
+mexico,MX,1961,1
+mexico,MX,1962,2
+mexico,MX,1963,4
+mexico,MX,1964,3
+mexico,MX,1965,1
+mexico,MX,1966,2
+mexico,MX,1967,1
+mexico,MX,1968,2
+mexico,MX,1969,3
+mexico,MX,1970,3
+mexico,MX,1971,2
+mexico,MX,1972,6
+mexico,MX,1973,2
+mexico,MX,1974,6
+mexico,MX,1975,4
+mexico,MX,1976,8
+mexico,MX,1977,6
+mexico,MX,1978,9
+mexico,MX,1979,6
+mexico,MX,1980,7
+mexico,MX,1981,11
+mexico,MX,1982,8
+mexico,MX,1983,3
+mexico,MX,1984,10
+mexico,MX,1985,10
+mexico,MX,1986,16
+mexico,MX,1987,11
+mexico,MX,1988,13
+mexico,MX,1989,7
+mexico,MX,1990,15
+mexico,MX,1991,20
+mexico,MX,1992,33
+mexico,MX,1993,56
+mexico,MX,1994,132
+mexico,MX,1995,95
+mexico,MX,1996,115
+mexico,MX,1997,68
+mexico,MX,1998,80
+mexico,MX,1999,40
+mexico,MX,2000,87
+mexico,MX,2001,73
+mexico,MX,2002,38
+mexico,MX,2003,73
+mexico,MX,2004,69
+mexico,MX,2005,63
+mexico,MX,2006,93
+mexico,MX,2007,94
+mexico,MX,2008,75
+mexico,MX,2009,99
+mexico,MX,2010,106
+mexico,MX,2011,120
+mexico,MX,2012,151
+mexico,MX,2013,217
+mexico,MX,2014,193
+mexico,MX,2015,156
+mexico,MX,2016,182
+mexico,MX,2017,152
+mexico,MX,2018,90
+mexico,MX,2019,99
+mexico,MX,2020,101
+mexico,MX,2021,69
+mexico,MX,2022,45
+mexico,MX,2023,43
+mexico,MX,2024,32
+mexico,MX,2025,22
+mexico,MX,2026,1
+nigeria,NG,1916,3
+nigeria,NG,1917,10
+nigeria,NG,1918,3
+nigeria,NG,1924,1
+nigeria,NG,1925,1
+nigeria,NG,1926,1
+nigeria,NG,1934,1
+nigeria,NG,1935,1
+nigeria,NG,1938,4
+nigeria,NG,1942,2
+nigeria,NG,1943,1
+nigeria,NG,1944,1
+nigeria,NG,1946,1
+nigeria,NG,1950,1
+nigeria,NG,1951,2
+nigeria,NG,1953,3
+nigeria,NG,1955,6
+nigeria,NG,1956,7
+nigeria,NG,1958,2
+nigeria,NG,1959,2
+nigeria,NG,1960,1
+nigeria,NG,1961,8
+nigeria,NG,1962,5
+nigeria,NG,1963,4
+nigeria,NG,1964,4
+nigeria,NG,1965,8
+nigeria,NG,1966,3
+nigeria,NG,1967,4
+nigeria,NG,1968,4
+nigeria,NG,1969,4
+nigeria,NG,1970,6
+nigeria,NG,1971,8
+nigeria,NG,1972,1
+nigeria,NG,1973,1
+nigeria,NG,1974,4
+nigeria,NG,1975,6
+nigeria,NG,1976,4
+nigeria,NG,1977,7
+nigeria,NG,1978,2
+nigeria,NG,1979,7
+nigeria,NG,1980,5
+nigeria,NG,1982,1
+nigeria,NG,1983,3
+nigeria,NG,1984,5
+nigeria,NG,1985,9
+nigeria,NG,1986,7
+nigeria,NG,1987,9
+nigeria,NG,1988,7
+nigeria,NG,1989,10
+nigeria,NG,1990,7
+nigeria,NG,1991,41
+nigeria,NG,1992,19
+nigeria,NG,1993,12
+nigeria,NG,1994,5
+nigeria,NG,1995,8
+nigeria,NG,1996,8
+nigeria,NG,1997,4
+nigeria,NG,1998,7
+nigeria,NG,1999,17
+nigeria,NG,2000,5
+nigeria,NG,2001,8
+nigeria,NG,2002,5
+nigeria,NG,2003,10
+nigeria,NG,2004,6
+nigeria,NG,2005,9
+nigeria,NG,2006,7
+nigeria,NG,2007,13
+nigeria,NG,2008,7
+nigeria,NG,2009,17
+nigeria,NG,2010,12
+nigeria,NG,2011,24
+nigeria,NG,2012,11
+nigeria,NG,2013,12
+nigeria,NG,2014,14
+nigeria,NG,2015,22
+nigeria,NG,2016,26
+nigeria,NG,2017,22
+nigeria,NG,2018,14
+nigeria,NG,2019,21
+nigeria,NG,2020,24
+nigeria,NG,2021,42
+nigeria,NG,2022,18
+nigeria,NG,2023,46
+nigeria,NG,2024,46
+nigeria,NG,2025,9
+netherlands kingdom of the,NL,1815,1
+netherlands kingdom of the,NL,1838,1
+netherlands kingdom of the,NL,1851,1
+netherlands kingdom of the,NL,1887,1
+netherlands kingdom of the,NL,1900,1
+netherlands kingdom of the,NL,1928,1
+netherlands kingdom of the,NL,1935,1
+netherlands kingdom of the,NL,1936,1
+netherlands kingdom of the,NL,1939,1
+netherlands kingdom of the,NL,1951,1
+netherlands kingdom of the,NL,1954,4
+netherlands kingdom of the,NL,1956,3
+netherlands kingdom of the,NL,1957,2
+netherlands kingdom of the,NL,1958,1
+netherlands kingdom of the,NL,1959,1
+netherlands kingdom of the,NL,1960,1
+netherlands kingdom of the,NL,1961,2
+netherlands kingdom of the,NL,1962,5
+netherlands kingdom of the,NL,1963,4
+netherlands kingdom of the,NL,1964,6
+netherlands kingdom of the,NL,1965,2
+netherlands kingdom of the,NL,1966,2
+netherlands kingdom of the,NL,1967,2
+netherlands kingdom of the,NL,1969,1
+netherlands kingdom of the,NL,1970,3
+netherlands kingdom of the,NL,1971,5
+netherlands kingdom of the,NL,1973,1
+netherlands kingdom of the,NL,1976,1
+netherlands kingdom of the,NL,1977,3
+netherlands kingdom of the,NL,1979,1
+netherlands kingdom of the,NL,1980,2
+netherlands kingdom of the,NL,1981,3
+netherlands kingdom of the,NL,1982,1
+netherlands kingdom of the,NL,1983,3
+netherlands kingdom of the,NL,1984,3
+netherlands kingdom of the,NL,1985,3
+netherlands kingdom of the,NL,1986,4
+netherlands kingdom of the,NL,1987,1
+netherlands kingdom of the,NL,1988,1
+netherlands kingdom of the,NL,1989,5
+netherlands kingdom of the,NL,1990,4
+netherlands kingdom of the,NL,1991,5
+netherlands kingdom of the,NL,1992,9
+netherlands kingdom of the,NL,1993,12
+netherlands kingdom of the,NL,1994,13
+netherlands kingdom of the,NL,1995,20
+netherlands kingdom of the,NL,1996,23
+netherlands kingdom of the,NL,1997,20
+netherlands kingdom of the,NL,1998,25
+netherlands kingdom of the,NL,1999,23
+netherlands kingdom of the,NL,2000,38
+netherlands kingdom of the,NL,2001,30
+netherlands kingdom of the,NL,2002,20
+netherlands kingdom of the,NL,2003,33
+netherlands kingdom of the,NL,2004,27
+netherlands kingdom of the,NL,2005,34
+netherlands kingdom of the,NL,2006,27
+netherlands kingdom of the,NL,2007,33
+netherlands kingdom of the,NL,2008,30
+netherlands kingdom of the,NL,2009,11
+netherlands kingdom of the,NL,2010,5
+netherlands kingdom of the,NL,2011,13
+netherlands kingdom of the,NL,2012,13
+netherlands kingdom of the,NL,2013,4
+netherlands kingdom of the,NL,2014,16
+netherlands kingdom of the,NL,2015,11
+netherlands kingdom of the,NL,2016,9
+netherlands kingdom of the,NL,2017,4
+netherlands kingdom of the,NL,2018,7
+netherlands kingdom of the,NL,2019,10
+netherlands kingdom of the,NL,2020,6
+netherlands kingdom of the,NL,2021,12
+netherlands kingdom of the,NL,2022,11
+netherlands kingdom of the,NL,2023,12
+netherlands kingdom of the,NL,2024,1
+netherlands kingdom of the,NL,2025,5
+new zealand,NZ,1908,3
+new zealand,NZ,1921,1
+new zealand,NZ,1926,1
+new zealand,NZ,1934,2
+new zealand,NZ,1941,1
+new zealand,NZ,1945,1
+new zealand,NZ,1948,2
+new zealand,NZ,1949,1
+new zealand,NZ,1952,3
+new zealand,NZ,1953,3
+new zealand,NZ,1954,1
+new zealand,NZ,1955,3
+new zealand,NZ,1956,2
+new zealand,NZ,1958,1
+new zealand,NZ,1960,3
+new zealand,NZ,1961,2
+new zealand,NZ,1962,1
+new zealand,NZ,1963,3
+new zealand,NZ,1964,3
+new zealand,NZ,1965,6
+new zealand,NZ,1966,1
+new zealand,NZ,1967,7
+new zealand,NZ,1968,2
+new zealand,NZ,1969,5
+new zealand,NZ,1970,3
+new zealand,NZ,1971,3
+new zealand,NZ,1972,1
+new zealand,NZ,1973,4
+new zealand,NZ,1974,6
+new zealand,NZ,1976,2
+new zealand,NZ,1977,3
+new zealand,NZ,1978,6
+new zealand,NZ,1979,6
+new zealand,NZ,1980,4
+new zealand,NZ,1981,11
+new zealand,NZ,1982,3
+new zealand,NZ,1983,26
+new zealand,NZ,1984,4
+new zealand,NZ,1985,4
+new zealand,NZ,1986,16
+new zealand,NZ,1987,11
+new zealand,NZ,1988,12
+new zealand,NZ,1989,13
+new zealand,NZ,1990,16
+new zealand,NZ,1991,17
+new zealand,NZ,1992,13
+new zealand,NZ,1993,22
+new zealand,NZ,1994,15
+new zealand,NZ,1995,10
+new zealand,NZ,1996,13
+new zealand,NZ,1997,20
+new zealand,NZ,1998,20
+new zealand,NZ,1999,27
+new zealand,NZ,2000,27
+new zealand,NZ,2001,32
+new zealand,NZ,2002,28
+new zealand,NZ,2003,15
+new zealand,NZ,2004,30
+new zealand,NZ,2005,41
+new zealand,NZ,2006,35
+new zealand,NZ,2007,44
+new zealand,NZ,2008,48
+new zealand,NZ,2009,20
+new zealand,NZ,2010,55
+new zealand,NZ,2011,17
+new zealand,NZ,2012,46
+new zealand,NZ,2013,9
+new zealand,NZ,2014,12
+new zealand,NZ,2015,27
+new zealand,NZ,2016,33
+new zealand,NZ,2017,48
+new zealand,NZ,2018,19
+new zealand,NZ,2019,8
+new zealand,NZ,2020,18
+new zealand,NZ,2021,18
+new zealand,NZ,2022,24
+new zealand,NZ,2023,15
+new zealand,NZ,2024,5
+new zealand,NZ,2025,10
+poland,PL,1948,1
+poland,PL,1957,1
+poland,PL,1958,2
+poland,PL,1961,1
+poland,PL,1962,1
+poland,PL,1963,1
+poland,PL,1964,2
+poland,PL,1965,1
+poland,PL,1967,1
+poland,PL,1968,1
+poland,PL,1969,1
+poland,PL,1973,1
+poland,PL,1977,2
+poland,PL,1978,3
+poland,PL,1979,1
+poland,PL,1981,1
+poland,PL,1982,1
+poland,PL,1984,1
+poland,PL,1985,2
+poland,PL,1986,1
+poland,PL,1987,1
+poland,PL,1988,1
+poland,PL,1989,4
+poland,PL,1990,5
+poland,PL,1991,12
+poland,PL,1992,11
+poland,PL,1993,1
+poland,PL,1994,7
+poland,PL,1995,8
+poland,PL,1996,10
+poland,PL,1997,9
+poland,PL,1998,13
+poland,PL,1999,4
+poland,PL,2000,10
+poland,PL,2001,34
+poland,PL,2002,83
+poland,PL,2003,71
+poland,PL,2004,185
+poland,PL,2005,121
+poland,PL,2006,113
+poland,PL,2007,107
+poland,PL,2008,104
+poland,PL,2009,63
+poland,PL,2010,90
+poland,PL,2011,86
+poland,PL,2012,62
+poland,PL,2013,83
+poland,PL,2014,75
+poland,PL,2015,56
+poland,PL,2016,45
+poland,PL,2017,26
+poland,PL,2018,34
+poland,PL,2019,39
+poland,PL,2020,39
+poland,PL,2021,23
+poland,PL,2022,16
+poland,PL,2023,20
+poland,PL,2024,9
+poland,PL,2025,15
+poland,PL,2026,3
+sweden,SE,1908,1
+sweden,SE,1919,1
+sweden,SE,1929,1
+sweden,SE,1949,1
+sweden,SE,1956,1
+sweden,SE,1957,1
+sweden,SE,1964,2
+sweden,SE,1966,4
+sweden,SE,1967,3
+sweden,SE,1968,1
+sweden,SE,1969,1
+sweden,SE,1970,3
+sweden,SE,1971,7
+sweden,SE,1972,3
+sweden,SE,1973,4
+sweden,SE,1974,4
+sweden,SE,1975,4
+sweden,SE,1976,1
+sweden,SE,1977,1
+sweden,SE,1978,4
+sweden,SE,1979,6
+sweden,SE,1980,5
+sweden,SE,1981,2
+sweden,SE,1982,1
+sweden,SE,1983,6
+sweden,SE,1984,6
+sweden,SE,1985,5
+sweden,SE,1986,3
+sweden,SE,1987,5
+sweden,SE,1988,3
+sweden,SE,1989,3
+sweden,SE,1990,1
+sweden,SE,1991,6
+sweden,SE,1992,11
+sweden,SE,1993,8
+sweden,SE,1994,16
+sweden,SE,1995,3
+sweden,SE,1996,6
+sweden,SE,1997,4
+sweden,SE,1998,19
+sweden,SE,1999,6
+sweden,SE,2000,7
+sweden,SE,2001,10
+sweden,SE,2002,7
+sweden,SE,2003,14
+sweden,SE,2004,3
+sweden,SE,2005,14
+sweden,SE,2006,27
+sweden,SE,2007,10
+sweden,SE,2008,23
+sweden,SE,2009,27
+sweden,SE,2010,27
+sweden,SE,2011,23
+sweden,SE,2012,20
+sweden,SE,2013,29
+sweden,SE,2014,18
+sweden,SE,2015,16
+sweden,SE,2016,21
+sweden,SE,2017,16
+sweden,SE,2018,19
+sweden,SE,2019,10
+sweden,SE,2020,17
+sweden,SE,2021,23
+sweden,SE,2022,15
+sweden,SE,2023,3
+sweden,SE,2024,15
+sweden,SE,2025,16
+sweden,SE,2026,1
+thailand,TH,1913,1
+thailand,TH,1925,1
+thailand,TH,1937,2
+thailand,TH,1938,1
+thailand,TH,1939,1
+thailand,TH,1941,2
+thailand,TH,1942,1
+thailand,TH,1946,1
+thailand,TH,1947,2
+thailand,TH,1953,1
+thailand,TH,1954,1
+thailand,TH,1956,2
+thailand,TH,1959,2
+thailand,TH,1960,1
+thailand,TH,1961,1
+thailand,TH,1962,1
+thailand,TH,1963,1
+thailand,TH,1964,6
+thailand,TH,1966,4
+thailand,TH,1967,2
+thailand,TH,1968,2
+thailand,TH,1969,1
+thailand,TH,1970,3
+thailand,TH,1971,8
+thailand,TH,1973,4
+thailand,TH,1974,4
+thailand,TH,1975,5
+thailand,TH,1977,3
+thailand,TH,1978,4
+thailand,TH,1979,16
+thailand,TH,1980,3
+thailand,TH,1981,6
+thailand,TH,1982,2
+thailand,TH,1983,1
+thailand,TH,1984,3
+thailand,TH,1985,4
+thailand,TH,1986,2
+thailand,TH,1987,3
+thailand,TH,1988,6
+thailand,TH,1989,3
+thailand,TH,1990,3
+thailand,TH,1991,4
+thailand,TH,1992,19
+thailand,TH,1993,3
+thailand,TH,1994,6
+thailand,TH,1995,4
+thailand,TH,1996,5
+thailand,TH,1997,5
+thailand,TH,1998,3
+thailand,TH,1999,12
+thailand,TH,2000,16
+thailand,TH,2001,38
+thailand,TH,2002,17
+thailand,TH,2003,17
+thailand,TH,2004,12
+thailand,TH,2005,17
+thailand,TH,2006,6
+thailand,TH,2007,23
+thailand,TH,2008,12
+thailand,TH,2009,8
+thailand,TH,2010,15
+thailand,TH,2011,8
+thailand,TH,2012,10
+thailand,TH,2013,14
+thailand,TH,2014,8
+thailand,TH,2015,46
+thailand,TH,2016,35
+thailand,TH,2017,22
+thailand,TH,2018,16
+thailand,TH,2019,31
+thailand,TH,2020,7
+thailand,TH,2021,15
+thailand,TH,2022,10
+thailand,TH,2023,12
+thailand,TH,2024,30
+thailand,TH,2025,2
+united states of america,US,1851,10
+united states of america,US,1862,1
+united states of america,US,1863,1
+united states of america,US,1878,1
+united states of america,US,1884,1
+united states of america,US,1887,1
+united states of america,US,1897,2
+united states of america,US,1899,1
+united states of america,US,1900,3
+united states of america,US,1902,1
+united states of america,US,1905,3
+united states of america,US,1906,1
+united states of america,US,1907,2
+united states of america,US,1909,80
+united states of america,US,1910,2
+united states of america,US,1912,1
+united states of america,US,1913,1
+united states of america,US,1914,2
+united states of america,US,1916,3
+united states of america,US,1918,1
+united states of america,US,1920,2
+united states of america,US,1921,1
+united states of america,US,1922,3
+united states of america,US,1923,2
+united states of america,US,1924,3
+united states of america,US,1925,1
+united states of america,US,1926,1
+united states of america,US,1929,1
+united states of america,US,1930,2
+united states of america,US,1931,1
+united states of america,US,1933,3
+united states of america,US,1934,2
+united states of america,US,1935,2
+united states of america,US,1936,2
+united states of america,US,1937,6
+united states of america,US,1938,4
+united states of america,US,1939,1
+united states of america,US,1940,1
+united states of america,US,1941,70
+united states of america,US,1942,1
+united states of america,US,1943,16
+united states of america,US,1944,2
+united states of america,US,1946,2
+united states of america,US,1947,2
+united states of america,US,1948,1
+united states of america,US,1949,4
+united states of america,US,1950,65
+united states of america,US,1952,1
+united states of america,US,1953,26
+united states of america,US,1954,5
+united states of america,US,1955,3
+united states of america,US,1956,5
+united states of america,US,1957,42
+united states of america,US,1958,3
+united states of america,US,1959,4
+united states of america,US,1960,3
+united states of america,US,1961,6
+united states of america,US,1962,1
+united states of america,US,1963,3
+united states of america,US,1964,4
+united states of america,US,1965,4
+united states of america,US,1966,13
+united states of america,US,1967,37
+united states of america,US,1968,4
+united states of america,US,1969,7
+united states of america,US,1970,13
+united states of america,US,1971,6
+united states of america,US,1972,13
+united states of america,US,1973,14
+united states of america,US,1974,20
+united states of america,US,1975,58
+united states of america,US,1976,36
+united states of america,US,1977,70
+united states of america,US,1978,14
+united states of america,US,1979,26
+united states of america,US,1980,22
+united states of america,US,1981,25
+united states of america,US,1982,17
+united states of america,US,1983,15
+united states of america,US,1984,15
+united states of america,US,1985,20
+united states of america,US,1986,23
+united states of america,US,1987,9
+united states of america,US,1988,20
+united states of america,US,1989,25
+united states of america,US,1990,41
+united states of america,US,1991,23
+united states of america,US,1992,42
+united states of america,US,1993,24
+united states of america,US,1994,19
+united states of america,US,1995,24
+united states of america,US,1996,34
+united states of america,US,1997,15
+united states of america,US,1998,15
+united states of america,US,1999,18
+united states of america,US,2000,24
+united states of america,US,2001,15
+united states of america,US,2002,18
+united states of america,US,2003,12
+united states of america,US,2004,17
+united states of america,US,2005,13
+united states of america,US,2006,12
+united states of america,US,2007,16
+united states of america,US,2008,14
+united states of america,US,2009,29
+united states of america,US,2010,25
+united states of america,US,2011,19
+united states of america,US,2012,26
+united states of america,US,2013,43
+united states of america,US,2014,31
+united states of america,US,2015,34
+united states of america,US,2016,31
+united states of america,US,2017,10
+united states of america,US,2018,34
+united states of america,US,2019,19
+united states of america,US,2020,75
+united states of america,US,2021,47
+united states of america,US,2022,15
+united states of america,US,2023,7
+united states of america,US,2024,5
+united states of america,US,2025,6
+viet nam,VN,1968,1
+viet nam,VN,1969,1
+viet nam,VN,1977,1
+viet nam,VN,1978,1
+viet nam,VN,1980,1
+viet nam,VN,1982,2
+viet nam,VN,1987,1
+viet nam,VN,1988,1
+viet nam,VN,1989,1
+viet nam,VN,1990,3
+viet nam,VN,1991,2
+viet nam,VN,1992,6
+viet nam,VN,1993,16
+viet nam,VN,1994,9
+viet nam,VN,1995,10
+viet nam,VN,1996,7
+viet nam,VN,1997,10
+viet nam,VN,1998,30
+viet nam,VN,1999,64
+viet nam,VN,2000,24
+viet nam,VN,2001,48
+viet nam,VN,2002,48
+viet nam,VN,2003,59
+viet nam,VN,2004,70
+viet nam,VN,2005,55
+viet nam,VN,2006,69
+viet nam,VN,2007,62
+viet nam,VN,2008,96
+viet nam,VN,2009,62
+viet nam,VN,2010,72
+viet nam,VN,2011,81
+viet nam,VN,2012,92
+viet nam,VN,2013,65
+viet nam,VN,2014,65
+viet nam,VN,2015,58
+viet nam,VN,2016,26
+viet nam,VN,2017,32
+viet nam,VN,2018,37
+viet nam,VN,2019,33
+viet nam,VN,2020,30
+viet nam,VN,2021,36
+viet nam,VN,2022,48
+viet nam,VN,2023,35
+viet nam,VN,2024,32
+viet nam,VN,2025,20
+south africa,ZA,1911,1
+south africa,ZA,1913,1
+south africa,ZA,1935,2
+south africa,ZA,1937,1
+south africa,ZA,1947,1
+south africa,ZA,1950,1
+south africa,ZA,1956,1
+south africa,ZA,1960,1
+south africa,ZA,1962,2
+south africa,ZA,1963,7
+south africa,ZA,1965,2
+south africa,ZA,1966,1
+south africa,ZA,1967,1
+south africa,ZA,1968,1
+south africa,ZA,1969,2
+south africa,ZA,1970,2
+south africa,ZA,1971,3
+south africa,ZA,1972,4
+south africa,ZA,1973,3
+south africa,ZA,1974,1
+south africa,ZA,1975,4
+south africa,ZA,1976,4
+south africa,ZA,1977,4
+south africa,ZA,1978,2
+south africa,ZA,1980,4
+south africa,ZA,1981,2
+south africa,ZA,1982,5
+south africa,ZA,1983,8
+south africa,ZA,1984,12
+south africa,ZA,1986,5
+south africa,ZA,1987,4
+south africa,ZA,1988,4
+south africa,ZA,1989,3
+south africa,ZA,1990,5
+south africa,ZA,1991,18
+south africa,ZA,1992,13
+south africa,ZA,1993,7
+south africa,ZA,1994,14
+south africa,ZA,1995,13
+south africa,ZA,1996,19
+south africa,ZA,1997,32
+south africa,ZA,1998,38
+south africa,ZA,1999,18
+south africa,ZA,2000,32
+south africa,ZA,2001,20
+south africa,ZA,2002,29
+south africa,ZA,2003,48
+south africa,ZA,2004,44
+south africa,ZA,2005,48
+south africa,ZA,2006,47
+south africa,ZA,2007,44
+south africa,ZA,2008,62
+south africa,ZA,2009,63
+south africa,ZA,2010,76
+south africa,ZA,2011,70
+south africa,ZA,2012,74
+south africa,ZA,2013,105
+south africa,ZA,2014,86
+south africa,ZA,2015,80
+south africa,ZA,2016,49
+south africa,ZA,2017,51
+south africa,ZA,2018,37
+south africa,ZA,2019,58
+south africa,ZA,2020,48
+south africa,ZA,2021,29
+south africa,ZA,2022,8
+south africa,ZA,2023,34
+south africa,ZA,2024,19
+south africa,ZA,2025,2

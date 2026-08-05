@@ -135,7 +135,7 @@
   limitation of governance-weighted composite indices: they can reward
   institutional quality even when absolute harm volumes are high.
   Analysts should interpret VAR_05 in conjunction with VAR_01 (slaughter
-  volume per capita) rather than in isolation.
+  volume per capita) and not in isolation.
 
 ==============================================================================
   SECTION 7 — MISSING DATA AUDIT

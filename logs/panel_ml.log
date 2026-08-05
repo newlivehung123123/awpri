@@ -1,0 +1,224 @@
+==========================================================================
+AWPRI multivariate analysis  2026-08-04 23:38:57
+==========================================================================
+  312 rows, 24 countries, 2010 to 2022, 12 variables
+  World Bank regions represented: 6 of 7 (East Asia & Pacific, Europe & Central Asia, Latin America & Caribbean, North America, South Asia, Sub-Saharan Africa); Middle East & North Africa has no panel country
+
+==========================================================================
+1. CORRELATION STRUCTURE
+==========================================================================
+  Spearman, 2022 cross-section, n=24. Pairs above |0.6| only: with 66
+  pairs at n=24 some will clear p<.05 by chance, so the table is read
+  for structure and not for individual significance.
+    rule_of_law_risk               civil_liberties_risk           +0.939***  (L2-L2)
+    welfare_legislation_stock_risk welfare_legislation_flow_risk  +0.911***  (L2-L2)
+    animal_protein_share           rule_of_law_risk               -0.781***  (L1-L2)
+    animal_protein_share           civil_liberties_risk           -0.760***  (L1-L2)
+    civic_space_risk               civil_liberties_risk           +0.679***  (L2-L2)
+    farmed_animals_per_capita      meat_supply_kg                 +0.678***  (L1-L1)
+    aquatic_share_of_flesh         ai_research_intensity          +0.656***  (L1-L3)
+    meat_supply_kg                 animal_protein_share           +0.653***  (L1-L1)
+    welfare_legislation_stock_risk rule_of_law_risk               +0.653***  (L2-L2)
+    welfare_legislation_stock_risk civil_liberties_risk           +0.634***  (L2-L2)
+    rule_of_law_risk               civic_space_risk               +0.625**   (L2-L2)
+    aquatic_share_of_flesh         meat_supply_kg                 -0.621**   (L1-L1)
+    rule_of_law_risk               welfare_legislation_flow_risk  +0.620**   (L2-L2)
+    welfare_legislation_flow_risk  civil_liberties_risk           +0.601**   (L2-L2)
+
+  mean |rho| within a layer 0.522, across layers 0.291
+  Layers are meant to group variables that belong together, so the
+  first number should exceed the second. It is a weak test and the
+  paper should present it as descriptive.
+
+==========================================================================
+2. PRINCIPAL COMPONENTS
+==========================================================================
+  2022 cross-section, n=24, 12 standardised variables
+    PC1:  47.8%  cumulative  47.8%
+    PC2:  19.8%  cumulative  67.6%
+    PC3:  11.4%  cumulative  78.9%
+    PC4:   7.1%  cumulative  86.0%
+    PC5:   4.8%  cumulative  90.8%
+    4 components carry more than 85% of the variance
+  With 24 observations on 12 variables these proportions are estimated
+  imprecisely and the paper should not read meaning into a difference
+  of two or three percentage points between components.
+
+  PC1 loadings, largest first:
+    civil_liberties_risk             +0.374  (L2 governance capacity)
+    rule_of_law_risk                 +0.367  (L2 governance capacity)
+    animal_protein_share             -0.362  (L1 animal-use exposure)
+    civic_space_risk                 +0.314  (L2 governance capacity)
+    aquatic_share_of_flesh           +0.309  (L1 animal-use exposure)
+    meat_supply_kg                   -0.308  (L1 animal-use exposure)
+    welfare_legislation_stock_risk   +0.288  (L2 governance capacity)
+    welfare_legislation_flow_risk    +0.265  (L2 governance capacity)
+    farmed_animals_per_capita        -0.262  (L1 animal-use exposure)
+    precision_ag_intensity           +0.207  (L3 AI amplification)
+    ai_research_intensity            +0.189  (L3 AI amplification)
+    animal_welfare_research_risk     +0.071  (L3 AI amplification)
+  A component is not a construct. PC1 is named in the paper only if
+  the variables loading on it share something stateable.
+
+==========================================================================
+3. CLUSTERING ON THE LAYER SCORES
+==========================================================================
+  Three dimensions, 24 points. The published version clustered on the
+  wide file, which has more columns than countries.
+
+  k   silhouette  Calinski-Harabasz  Davies-Bouldin
+  2       0.5041              25.09           0.851
+  3       0.4440              21.99           0.849
+  4       0.3303              19.95           0.905
+  5       0.3258              20.34           0.930
+  6       0.3414              22.95           0.737
+  7       0.3354              21.46           0.716
+
+  highest silhouette at k=2 (0.5041)
+  Silhouette selects k mechanically. With 24 points a solution at one k
+  is rarely much better than at the next, and the paper should report
+  the whole column rather than only the winner.
+
+  higher risk    n=6  AWPRI 0.555  L1 0.376  L2 0.684  L3 0.606
+                 CN, IN, KE, NG, TH, VN
+  lower risk     n=18  AWPRI 0.434  L1 0.614  L2 0.255  L3 0.432
+                 AR, AU, BR, CA, DE, DK, ES, FR, GB, IT, KR, MX, NL, NZ, PL, SE, US, ZA
+
+==========================================================================
+4. WHERE THE CROSS-COUNTRY SPREAD COMES FROM
+==========================================================================
+  AWPRI is a weighted sum of the twelve variables, so the covariance
+  of AWPRI with itself decomposes exactly: each variable's share is
+  w_i * cov(x_i, AWPRI) / var(AWPRI), and the shares sum to one. This
+  is arithmetic, not estimation. It says which variables the spread in
+  the index comes from, which is a real and reportable thing, and it
+  does not say that those variables cause anything.
+
+  2022, n=24, shares sum to 1.0002
+  variable                         layer    weight      sd    share
+  rule_of_law_risk                 L2       0.0667   0.357   0.1594
+  ai_research_intensity            L3       0.1111   0.239   0.1577
+  civil_liberties_risk             L2       0.0667   0.269   0.1476
+  animal_welfare_research_risk     L3       0.1111   0.236   0.1439
+  aquatic_share_of_flesh           L1       0.0833   0.288   0.1257
+  civic_space_risk                 L2       0.0667   0.221   0.1232
+  welfare_legislation_stock_risk   L2       0.0667   0.234   0.1164
+  welfare_legislation_flow_risk    L2       0.0667   0.247   0.1108
+  precision_ag_intensity           L3       0.1111   0.252   0.0255
+  farmed_animals_per_capita        L1       0.0833   0.285  -0.0117
+  meat_supply_kg                   L1       0.0833   0.275  -0.0253
+  animal_protein_share             L1       0.0833   0.265  -0.0730
+
+  by layer:
+    L1 animal-use exposure    0.0157
+    L2 governance capacity    0.6574
+    L3 AI amplification       0.3271
+  Each layer takes one third of the weight by construction. A layer
+  whose share exceeds a third does so because its variables spread the
+  countries out more, not because it was weighted more heavily.
+
+==========================================================================
+5. WHAT MOVED EACH COUNTRY, 2010 TO 2022
+==========================================================================
+  Same identity, applied within a country over time. The change in
+  AWPRI is the weighted sum of the changes in the twelve variables, so
+  the contributions add up to the change exactly. A fixed-effects
+  regression of AWPRI on these variables returns this and calls it an
+  estimate; it is not one.
+
+  contributions reconstruct the change to 0.0001 (rounding)
+  country            change  largest single contributor
+  India             +0.1465  precision_ag_intensity (+0.1061)
+  Nigeria           +0.1016  precision_ag_intensity (+0.0622)
+  Denmark           +0.0773  ai_research_intensity (+0.0401)
+  Poland            +0.0689  farmed_animals_per_capita (+0.0321)
+  South Africa      +0.0612  precision_ag_intensity (+0.0277)
+  Italy             +0.0583  precision_ag_intensity (+0.0545)
+  South Korea       +0.0486  ai_research_intensity (+0.0518)
+  Vietnam           +0.0461  ai_research_intensity (+0.0299)
+  United Kingdom    +0.0422  ai_research_intensity (+0.0220)
+  France            +0.0316  precision_ag_intensity (+0.0157)
+  Sweden            +0.0310  ai_research_intensity (+0.0382)
+  Canada            +0.0303  precision_ag_intensity (+0.0202)
+  China             +0.0242  animal_welfare_research_risk (+0.0188)
+  Netherlands       +0.0234  ai_research_intensity (+0.0393)
+  New Zealand       +0.0183  welfare_legislation_flow_risk (+0.0082)
+  Spain             +0.0125  precision_ag_intensity (+0.0296)
+  Mexico            +0.0123  ai_research_intensity (-0.0492)
+  Australia         +0.0103  ai_research_intensity (+0.0110)
+  Brazil            +0.0097  ai_research_intensity (-0.0236)
+  United States     +0.0069  animal_welfare_research_risk (+0.0351)
+  Thailand          +0.0000  animal_welfare_research_risk (-0.0383)
+  Germany           -0.0017  ai_research_intensity (+0.0323)
+  Argentina         -0.0197  ai_research_intensity (-0.0188)
+  Kenya             -0.0218  ai_research_intensity (+0.0176)
+
+  how often each variable is the largest mover:
+    ai_research_intensity            12 of 24
+    precision_ag_intensity            7 of 24
+    animal_welfare_research_risk      3 of 24
+    farmed_animals_per_capita         1 of 24
+    welfare_legislation_flow_risk     1 of 24
+  Within-year normalisation means every change is relative. A country
+  can rise here while improving in absolute terms, if others improved
+  faster. The paper has to say this wherever a change is interpreted.
+
+==========================================================================
+6. TREND EXTRAPOLATION TO 2030
+==========================================================================
+  OLS on year, per country, thirteen points each, with 95% prediction
+  intervals. This is an extrapolation of relative position on the
+  assumption that nothing changes, and it is reported as one. It is
+  not a forecast of animal welfare and the word forecast is avoided.
+
+  10 of 24 countries have a trend significantly different from zero at p<.05
+
+  2030, highest projected first, with the interval:
+  China            0.736  [0.682, 0.789]  width 0.106  slope +0.00263
+  Vietnam          0.735  [0.568, 0.903]  width 0.336  slope +0.00905*
+  South Korea      0.655  [0.562, 0.749]  width 0.187  slope +0.01021***
+  Thailand         0.644  [0.509, 0.779]  width 0.269  slope +0.00334
+  India            0.635  [0.578, 0.691]  width 0.114  slope +0.00932***
+  United States    0.552  [0.488, 0.615]  width 0.127  slope +0.00374*
+  Italy            0.499  [0.415, 0.583]  width 0.168  slope +0.00680**
+  Australia        0.485  [0.427, 0.543]  width 0.115  slope +0.00128
+  Brazil           0.473  [0.406, 0.540]  width 0.135  slope -0.00080
+  Poland           0.472  [0.405, 0.538]  width 0.133  slope +0.00646**
+  Mexico           0.471  [0.418, 0.525]  width 0.106  slope +0.00031
+  France           0.464  [0.401, 0.527]  width 0.126  slope +0.00375*
+  Canada           0.464  [0.385, 0.542]  width 0.157  slope +0.00147
+  Spain            0.442  [0.373, 0.511]  width 0.139  slope -0.00106
+  Netherlands      0.433  [0.365, 0.501]  width 0.137  slope +0.00349*
+  United Kingdom   0.421  [0.396, 0.446]  width 0.050  slope +0.00429***
+  Nigeria          0.403  [0.274, 0.531]  width 0.258  slope +0.00123
+  New Zealand      0.395  [0.267, 0.523]  width 0.256  slope +0.00045
+  Argentina        0.391  [0.273, 0.509]  width 0.236  slope -0.00361
+  Denmark          0.389  [0.312, 0.465]  width 0.153  slope +0.00462*
+  South Africa     0.376  [0.288, 0.463]  width 0.175  slope -0.00017
+  Germany          0.353  [0.317, 0.390]  width 0.073  slope -0.00041
+  Sweden           0.329  [0.259, 0.399]  width 0.140  slope +0.00330
+  Kenya            0.301  [0.179, 0.424]  width 0.246  slope -0.00100
+
+  median interval width 0.139 on a scale of 0 to 1. Intervals this wide are the finding: eight
+  years out, the trend does not separate most of these countries.
+
+==========================================================================
+written to data/ml/
+  correlations.csv                    3,243 bytes
+  correlation_pairs.csv               4,591 bytes
+  pca_loadings.csv                    1,310 bytes
+  pca_scores_2022.csv                 1,531 bytes
+  clusters_2022.csv                   1,849 bytes
+  cluster_diagnostics.json              785 bytes
+  variable_contributions.csv            634 bytes
+  layer_contributions_2022.csv           51 bytes
+  change_decomposition.csv            4,657 bytes
+  projection_2030.csv                21,109 bytes
+
+  files the published pipeline wrote and this one does not:
+    feature_importance.csv, rf_model.pkl, panel_regression.csv
+      the two tautologies, replaced by variable_contributions.csv and
+      change_decomposition.csv
+    forecasts_2030.csv, kmeans_model.pkl, model_metadata.pkl
+      replaced by projection_2030.csv and cluster_diagnostics.json
+    build_site.py and nowcast.py read the old names and need updating

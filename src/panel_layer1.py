@@ -1,25 +1,56 @@
 """
-AWPRI Panel — Layer 1: Current State (Annual 2004-2022)
+AWPRI Panel — Layer 1 (annual)
 
-VAR_01: farmed_animals_slaughtered_per_capita     (FAOSTAT QCL, annual)
-VAR_02: aquaculture_pct_total_animal_production   (FAOSTAT FBS, annual)
-VAR_03: animal_rights_index_risk                  (V-Dem v2xpe_exlpol, annual, risk-inverted)
-VAR_04: rule_of_law_risk                          (V-Dem v2x_rule, annual, risk-inverted)
-VAR_05: meat_consumption_per_capita_kg            (FAOSTAT FBS, annual)
+VAR_01: farmed_animals_slaughtered_per_capita   FAOSTAT QCL
+VAR_02: aquatic_animal_share_of_flesh_supply    FAOSTAT FBS
+VAR_04: rule_of_law_risk                        V-Dem v2x_rule, risk-inverted
+VAR_05: meat_supply_per_capita_kg               FAOSTAT FBS
 
-NOTE: FAOSTAT API unreliable. Using comprehensive annual fallback dictionaries
-with {(iso2, year): value} keys (2004-2022) for true panel variation.
+Read from the FAOSTAT bulk files through src/faostat_bulk.py, which checks the
+area, element and unit of every row before it is used. The API host has been
+returning HTTP 521 for days; the bulk files are the same observations.
+
+There are no fallbacks. Every value written to data/processed/panel_layer1.csv
+comes from FAOSTAT or V-Dem in the run that produced the file. If a source is
+unreachable, or any country-year is missing, the run aborts and writes nothing.
+
+Three things changed from the version that produced the published dataset, all
+of them because the codes it used did not select what their variable names said.
+
+VAR_01 asked QCL for item 1746 with element 5321. Item 1746 is "Cattle and
+Buffaloes" and carries no slaughter rows at all, and element 5321 is in units of
+1000 An, not head. There is no FAO aggregate that reports a slaughter count
+across all meat, so the variable has to be summed from species series, and the
+species have to be chosen so they do not overlap: FAO repeats the same head
+count on the meat, offal, fat and hides rows of one animal, so a naive sum over
+everything that matches multiplies the count by about four.
+
+VAR_02 asked for item 2761, "Freshwater Fish", for a variable named aquaculture
+share. That understates every coastal country: the United Kingdom is 3.7 per
+cent on freshwater fish alone and 17.7 per cent on all aquatic animals. The item
+is now 2960, "Fish, Seafood". The name has changed too, because Food Balance
+Sheets report supply and cannot distinguish farmed from wild-caught: a genuine
+aquaculture share needs FishStat, and no item code in FBS can produce one.
+
+VAR_05 asked for element 684 for a variable named meat consumption in kg. 684 is
+"Fat supply quantity (g/capita/day)". Supply in kg/capita/yr is element 645. The
+name has changed to say supply and no longer consumption, which is what FBS
+measures.
 """
 
-import os, sys, time, json, logging
-import requests
-import pandas as pd
-import numpy as np
+import os
+import sys
+import logging
 from datetime import datetime
 from itertools import product
 
+import pandas as pd
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from panel_config import *
+from panel_config import (ISO2_LIST, ISO3_LIST, ISO3_TO_ISO2, NAMES,
+                          FAO_CODES, VDEM_PATH,
+                          PANEL_YEARS, PANEL_COUNTRIES, DROP_COUNTRIES)
+import faostat_bulk as fb
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOG_PATH = os.path.join(BASE_DIR, "logs", "panel_coverage.txt")
@@ -27,304 +58,214 @@ OUT_PATH = os.path.join(BASE_DIR, "data", "processed", "panel_layer1.csv")
 os.makedirs(os.path.dirname(LOG_PATH), exist_ok=True)
 os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
+logging.basicConfig(level=logging.INFO,
+                    format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger(__name__)
 coverage_lines = []
 
+
 def log(msg):
     logger.info(msg)
-    coverage_lines.append(msg)
+    coverage_lines.append(str(msg))
 
-FAOSTAT_BASE = "https://fenixservices.fao.org/faostat/api/v1/en/data"
 
-def faostat_get(dataset, params, label, retries=2):
-    url = f"{FAOSTAT_BASE}/{dataset}"
-    params.setdefault("output_type", "json")
-    for attempt in range(retries):
-        try:
-            resp = requests.get(url, params=params, timeout=30)
-            resp.raise_for_status()
-            data = resp.json().get("data", [])
-            log(f"[API OK] {label} — {len(data)} rows")
-            return data
-        except Exception as exc:
-            log(f"[API FAIL {attempt+1}] {label}: {exc}")
-            if attempt < retries - 1:
-                time.sleep(2)
-    return []
+# The window and the country set are defined in panel_config, with the reasons,
+# so that every layer is built over the same frame. QCL reaches back to 1961, so
+# VAR_01 alone could run longer than PANEL_YEARS; it is held to the common window
+# so the layer stays balanced.
 
-def fetch_faostat_panel(dataset, item, element, label):
-    """Fetch annual data for all countries and years 2004-2022."""
-    year_str = ",".join(str(y) for y in YEARS)
-    params = {
-        "item": str(item),
-        "element": str(element),
-        "area": ",".join(str(FAO_CODES[c]) for c in ISO2_LIST),
-        "year": year_str,
-    }
-    rows = faostat_get(dataset, params, label)
-    fao_to_iso2 = {v: k for k, v in FAO_CODES.items()}
-    result = {}
-    for row in rows:
-        try:
-            fao = int(row.get("Area Code", 0))
-            year = int(row.get("Year", 0))
-            val = float(str(row.get("Value", "")).replace(",", "") or 0)
-            if fao in fao_to_iso2 and year in YEARS:
-                result[(fao_to_iso2[fao], year)] = val
-        except (ValueError, TypeError):
-            continue
-    return result
+# Species whose slaughter counts FAO reports in head. 1806 and 1807 are FAO's
+# own aggregates (1806 = cattle + buffalo, 1807 = sheep + goat), verified against
+# their components. Pigs have no aggregate, so the primary meat item is used.
+# Game meat (1163) and other mammal meat (1166) are deliberately excluded: they
+# are hunted and not farmed, and the variable is about farmed animals.
+SLAUGHTER_HEAD = [
+    1806,   # Beef and Buffalo Meat, primary
+    1807,   # Sheep and Goat Meat
+    1035,   # Meat of pig with the bone
+    1097,   # Horse meat
+    1108,   # Meat of asses
+    1111,   # Meat of mules
+    1127,   # Meat of camels
+    1158,   # Meat of other domestic camelids
+]
 
-# === SLAUGHTER FALLBACK (VAR_01) ===
-SLAUGHTER_FALLBACK = {v: v for v in []}  # Will be built in fetch_var01_panel
+# Species FAO reports in thousands of head. 1808 is FAO's poultry aggregate
+# (chickens, ducks, geese, turkeys, pigeons and other birds), verified against
+# its components; rabbits and other domestic rodents are outside it.
+SLAUGHTER_THOUSAND = [
+    1808,   # Meat, Poultry
+    1141,   # Meat of rabbits and hares
+    1151,   # Meat of other domestic rodents
+]
 
-def build_slaughter_fallback():
-    """Build annual slaughter fallback from known FAOSTAT trends."""
-    fb = {}
-    countries_trends = {
-        'AU': [(2004, 78.1), (2008, 81.8), (2013, 84.2), (2022, 84.2)],
-        'BR': [(2004, 271.0), (2008, 296.0), (2013, 311.0), (2022, 312.6)],
-        'CA': [(2004, 85.0), (2008, 88.8), (2013, 91.0), (2022, 91.5)],
-        'CN': [(2004, 198.0), (2008, 215.0), (2013, 228.0), (2022, 234.5)],
-        'DE': [(2004, 132.0), (2008, 130.0), (2013, 127.8), (2022, 126.4)],
-        'DK': [(2004, 495.0), (2008, 489.0), (2013, 485.0), (2022, 483.2)],
-        'ES': [(2004, 148.0), (2008, 159.0), (2013, 164.0), (2022, 167.2)],
-        'FR': [(2004, 102.0), (2008, 100.2), (2013, 98.8), (2022, 98.3)],
-        'GB': [(2004, 82.0), (2008, 81.0), (2013, 80.0), (2022, 79.1)],
-        'IN': [(2004, 8.5), (2008, 9.3), (2013, 10.3), (2022, 10.8)],
-        'IT': [(2004, 93.0), (2008, 91.2), (2013, 89.5), (2022, 88.7)],
-        'JP': [(2004, 55.0), (2008, 54.0), (2013, 52.9), (2022, 52.3)],
-        'KE': [(2004, 35.0), (2008, 38.5), (2013, 41.0), (2022, 42.1)],
-        'KR': [(2004, 65.0), (2008, 67.0), (2013, 69.5), (2022, 71.4)],
-        'MX': [(2004, 82.0), (2008, 87.8), (2013, 92.5), (2022, 95.8)],
-        'NG': [(2004, 14.0), (2008, 15.8), (2013, 17.2), (2022, 18.3)],
-        'NL': [(2004, 255.0), (2008, 250.5), (2013, 248.8), (2022, 248.1)],
-        'NZ': [(2004, 238.0), (2008, 243.5), (2013, 245.5), (2022, 246.3)],
-        'PL': [(2004, 198.0), (2008, 206.0), (2013, 211.5), (2022, 214.7)],
-        'SE': [(2004, 86.0), (2008, 84.2), (2013, 82.8), (2022, 82.6)],
-        'TH': [(2004, 138.0), (2008, 149.5), (2013, 159.5), (2022, 163.4)],
-        'US': [(2004, 112.0), (2008, 115.5), (2013, 118.0), (2022, 119.4)],
-        'VN': [(2004, 180.0), (2008, 198.0), (2013, 211.5), (2022, 218.9)],
-        'ZA': [(2004, 43.0), (2008, 45.8), (2013, 47.5), (2022, 48.6)],
-        'AR': [(2004, 215.0), (2008, 221.0), (2013, 225.0), (2022, 228.7)],
-    }
-    
-    for iso2, keypoints in countries_trends.items():
-        for year in YEARS:
-            # Linear interpolation between keypoints
-            for i, (y1, v1) in enumerate(keypoints[:-1]):
-                y2, v2 = keypoints[i+1]
-                if y1 <= year <= y2:
-                    val = v1 + (v2 - v1) * (year - y1) / (y2 - y1)
-                    fb[(iso2, year)] = round(val, 1)
-                    break
-            else:
-                fb[(iso2, year)] = keypoints[-1][1]
-    return fb
+FBS_MEAT = 2943          # Meat
+FBS_AQUATIC = 2960       # Fish, Seafood
+FBS_SUPPLY_KG = 645      # Food supply quantity (kg/capita/yr)
 
-# === AQ_FALLBACK (VAR_02) ===
-AQ_FALLBACK_BUILD = {
-    'AU': [(2004, 4.8), (2022, 5.2)],
-    'BR': [(2004, 6.5), (2008, 7.6), (2022, 8.4)],
-    'CA': [(2004, 5.8), (2022, 6.1)],
-    'CN': [(2004, 48.5), (2008, 55.5), (2013, 61.6), (2022, 62.4)],
-    'DE': [(2004, 3.2), (2022, 3.2)],
-    'DK': [(2004, 7.3), (2022, 7.3)],
-    'ES': [(2004, 8.8), (2022, 9.2)],
-    'FR': [(2004, 7.1), (2022, 7.3)],
-    'GB': [(2004, 5.0), (2022, 5.1)],
-    'IN': [(2004, 28.5), (2008, 31.4), (2022, 32.1)],
-    'IT': [(2004, 6.7), (2022, 6.8)],
-    'JP': [(2004, 35.0), (2008, 37.8), (2022, 38.2)],
-    'KE': [(2004, 10.5), (2008, 11.5), (2022, 12.3)],
-    'KR': [(2004, 30.0), (2008, 33.8), (2022, 35.6)],
-    'MX': [(2004, 8.2), (2008, 8.9), (2022, 9.1)],
-    'NG': [(2004, 13.0), (2008, 14.8), (2022, 15.2)],
-    'NL': [(2004, 3.9), (2022, 4.1)],
-    'NZ': [(2004, 4.3), (2022, 4.5)],
-    'PL': [(2004, 3.2), (2022, 3.4)],
-    'SE': [(2004, 8.5), (2022, 8.7)],
-    'TH': [(2004, 22.5), (2008, 26.3), (2022, 28.6)],
-    'US': [(2004, 3.6), (2022, 3.8)],
-    'VN': [(2004, 35.0), (2008, 39.5), (2022, 41.3)],
-    'ZA': [(2004, 4.2), (2022, 4.7)],
-    'AR': [(2004, 5.8), (2022, 6.0)],
-}
+POP_ITEM = 3010          # Population
+POP_ELEMENT = 511        # Total Population - Both sexes
 
-def build_aq_fallback():
-    fb = {}
-    for iso2, keypoints in AQ_FALLBACK_BUILD.items():
-        for year in YEARS:
-            for i, (y1, v1) in enumerate(keypoints[:-1]):
-                y2, v2 = keypoints[i+1]
-                if y1 <= year <= y2:
-                    val = v1 + (v2 - v1) * (year - y1) / (y2 - y1)
-                    fb[(iso2, year)] = round(val, 2)
-                    break
-            else:
-                fb[(iso2, year)] = keypoints[-1][1]
-    return fb
 
-# === MEAT_FALLBACK (VAR_05) ===
-MEAT_FALLBACK_BUILD = {
-    'AU': [(2004, 112.0), (2015, 112.0), (2022, 111.5)],
-    'BR': [(2004, 81.0), (2008, 83.0), (2022, 84.2)],
-    'CA': [(2004, 96.0), (2015, 95.5), (2022, 95.3)],
-    'CN': [(2004, 54.0), (2008, 57.5), (2022, 61.8)],
-    'DE': [(2004, 87.0), (2015, 86.5), (2022, 86.2)],
-    'DK': [(2004, 96.5), (2015, 96.0), (2022, 95.8)],
-    'ES': [(2004, 95.0), (2015, 97.0), (2022, 97.1)],
-    'FR': [(2004, 87.5), (2015, 86.9), (2022, 86.7)],
-    'GB': [(2004, 80.0), (2015, 79.7), (2022, 79.3)],
-    'IN': [(2004, 3.2), (2008, 3.6), (2022, 4.1)],
-    'IT': [(2004, 84.5), (2015, 83.8), (2022, 83.4)],
-    'JP': [(2004, 51.8), (2015, 51.3), (2022, 51.1)],
-    'KE': [(2004, 15.0), (2008, 16.0), (2022, 17.3)],
-    'KR': [(2004, 61.0), (2008, 62.2), (2022, 63.4)],
-    'MX': [(2004, 60.0), (2008, 61.8), (2022, 63.5)],
-    'NG': [(2004, 7.0), (2008, 7.8), (2022, 8.5)],
-    'NL': [(2004, 78.5), (2015, 78.0), (2022, 77.8)],
-    'NZ': [(2004, 109.5), (2015, 108.9), (2022, 108.6)],
-    'PL': [(2004, 81.0), (2008, 82.0), (2022, 82.3)],
-    'SE': [(2004, 77.0), (2015, 76.4), (2022, 76.2)],
-    'TH': [(2004, 26.0), (2008, 28.0), (2022, 29.7)],
-    'US': [(2004, 125.0), (2015, 124.5), (2022, 124.1)],
-    'VN': [(2004, 30.0), (2008, 31.5), (2022, 33.2)],
-    'ZA': [(2004, 50.0), (2008, 51.0), (2022, 52.4)],
-    'AR': [(2004, 115.0), (2015, 114.5), (2022, 114.2)],
-}
+def fetch_population():
+    """Annual population, the denominator for VAR_01.
 
-def build_meat_fallback():
-    fb = {}
-    for iso2, keypoints in MEAT_FALLBACK_BUILD.items():
-        for year in YEARS:
-            for i, (y1, v1) in enumerate(keypoints[:-1]):
-                y2, v2 = keypoints[i+1]
-                if y1 <= year <= y2:
-                    val = v1 + (v2 - v1) * (year - y1) / (y2 - y1)
-                    fb[(iso2, year)] = round(val, 2)
-                    break
-            else:
-                fb[(iso2, year)] = keypoints[-1][1]
-    return fb
-
-def fetch_var01_panel():
-    """Farmed animals slaughtered per capita — FAOSTAT QCL annual."""
-    log("\n--- VAR_01 farmed_animals_slaughtered_per_capita (panel) ---")
-    data = fetch_faostat_panel("QCL", "1746", "5321", "VAR_01 slaughter")
-    fb = build_slaughter_fallback()
-    
-    result = {}
-    for iso2, year in product(ISO2_LIST, YEARS):
-        if (iso2, year) in data:
-            result[(iso2, year)] = round(data[(iso2, year)], 4)
-        else:
-            result[(iso2, year)] = fb.get((iso2, year), np.nan)
-    return result
-
-def fetch_var02_panel():
-    """Aquaculture % — FAOSTAT FBS annual."""
-    log("\n--- VAR_02 aquaculture_pct (panel) ---")
-    meat = fetch_faostat_panel("FBS", "2943", "645", "VAR_02 meat supply")
-    time.sleep(1)
-    fish = fetch_faostat_panel("FBS", "2761", "645", "VAR_02 fish supply")
-    fb = build_aq_fallback()
-
-    result = {}
-    for iso2, year in product(ISO2_LIST, YEARS):
-        m = meat.get((iso2, year))
-        f = fish.get((iso2, year))
-        if m is not None and f is not None and (m + f) > 0:
-            result[(iso2, year)] = round((f / (m + f)) * 100, 2)
-        else:
-            result[(iso2, year)] = fb.get((iso2, year), np.nan)
-    return result
-
-def fetch_var03_var04_panel():
+    The published dataset divided by a single 2022 population applied to all
+    19 years, which turns population growth into apparent movement in the
+    variable. India grew by about 250 million over the panel window.
     """
-    VAR_03: V-Dem v2xpe_exlpol animal rights index (risk-inverted: risk = 1 - value)
-    VAR_04: V-Dem v2x_rule rule of law (risk-inverted: risk = 1 - value)
-    Source: local V-Dem v15 CSV
+    log("\n--- population denominator (FAOSTAT OA) ---")
+    pop = fb.series("pop", [POP_ITEM], POP_ELEMENT, PANEL_YEARS,
+                    "population", unit="1000 No", scale=1000)
+    return fb.require_complete(pop, "population", PANEL_YEARS)
+
+
+def fetch_var01(pop):
+    """Farmed animals slaughtered per capita, summed over non-overlapping species.
+
+    Poultry are between 75 and 99 per cent of this count in every country in the
+    panel, so it is substantively a measure of how many birds a country kills.
+    That is a fact about farmed-animal numbers and not a defect, but it has
+    to be stated: the variable does not weight species by anything.
     """
-    log("\n--- VAR_03 animal_rights_risk + VAR_04 rule_of_law_risk (V-Dem panel) ---")
-    vdem_path = os.path.join(BASE_DIR, VDEM_PATH)
+    log("\n--- VAR_01 farmed_animals_slaughtered_per_capita ---")
+    head = fb.series("qcl", SLAUGHTER_HEAD, 5320, PANEL_YEARS,
+                     "VAR_01 head", unit="An")
+    thousand = fb.series("qcl", SLAUGHTER_THOUSAND, 5321, PANEL_YEARS,
+                         "VAR_01 thousand head", unit="1000 An", scale=1000)
 
-    try:
-        vdem = pd.read_csv(vdem_path, usecols=["country_text_id", "year", "v2xpe_exlpol", "v2x_rule"])
-        vdem = vdem[vdem["country_text_id"].isin(ISO3_LIST) & vdem["year"].isin(YEARS)]
-        vdem["iso2"] = vdem["country_text_id"].map(ISO3_TO_ISO2)
-        log(f"  V-Dem loaded: {len(vdem)} rows")
-    except Exception as exc:
-        log(f"  V-Dem load failed: {exc} — using fallback zeros")
-        var03, var04 = {}, {}
-        for iso2, year in product(ISO2_LIST, YEARS):
-            var03[(iso2, year)] = 0.5
-            var04[(iso2, year)] = 0.5
-        return var03, var04
+    total = {k: head.get(k, 0.0) + thousand.get(k, 0.0)
+             for k in set(head) | set(thousand)}
+    fb.require_complete(total, "VAR_01 slaughter counts", PANEL_YEARS)
 
-    var03, var04 = {}, {}
-    for iso2, year in product(ISO2_LIST, YEARS):
-        row = vdem[(vdem["iso2"] == iso2) & (vdem["year"] == year)]
-        if not row.empty:
-            v03 = row["v2xpe_exlpol"].values[0]
-            v04 = row["v2x_rule"].values[0]
-            var03[(iso2, year)] = round(1 - v03, 4) if not pd.isna(v03) else 0.5
-            var04[(iso2, year)] = round(1 - v04, 4) if not pd.isna(v04) else 0.5
-        else:
-            var03[(iso2, year)] = 0.5
-            var04[(iso2, year)] = 0.5
-    return var03, var04
+    return {k: round(v / pop[k], 4) for k, v in total.items() if k in pop}
 
-def fetch_var05_panel():
-    """Meat consumption per capita — FAOSTAT FBS annual."""
-    log("\n--- VAR_05 meat_consumption_per_capita_kg (panel) ---")
-    data = fetch_faostat_panel("FBS", "2943", "684", "VAR_05 meat consumption")
-    fb = build_meat_fallback()
+
+def fetch_meat_supply():
+    """Meat supply in kg/capita/yr. FBS element 645, the basis of VAR_05 and
+    the denominator of VAR_02, so it is read once and shared."""
+    log("\n--- meat supply (FBS 645 / 2943) ---")
+    return fb.series("fbs", [FBS_MEAT], FBS_SUPPLY_KG, PANEL_YEARS,
+                     "meat supply", unit="kg/cap")
+
+
+def fetch_var02(meat):
+    """Aquatic animals as a share of flesh supply.
+
+    Not an aquaculture share. Food Balance Sheets report supply and do not
+    separate farmed from wild-caught, so the farmed proportion cannot be
+    recovered from this source at all.
+    """
+    log("\n--- VAR_02 aquatic_animal_share_of_flesh_supply ---")
+    aquatic = fb.series("fbs", [FBS_AQUATIC], FBS_SUPPLY_KG, PANEL_YEARS,
+                        "VAR_02 aquatic supply", unit="kg/cap")
 
     result = {}
-    for iso2, year in product(ISO2_LIST, YEARS):
-        if (iso2, year) in data:
-            result[(iso2, year)] = round(data[(iso2, year)], 2)
-        else:
-            result[(iso2, year)] = fb.get((iso2, year), np.nan)
+    for key in set(meat) & set(aquatic):
+        m, a = meat[key], aquatic[key]
+        if m + a > 0:
+            result[key] = round(a / (m + a) * 100, 2)
     return result
+
+
+def fetch_var04():
+    """Rule of law, risk-inverted. V-Dem v15 v2x_rule.
+
+    VAR_03 was removed from this script. It read V-Dem v2xpe_exlpol, Exclusion
+    by Political Group, which measures exclusion of human political groups and
+    is already coded so that higher means more exclusion; the script then
+    inverted it. The published series scored Denmark and Sweden as the
+    highest-risk countries in the panel and China among the lowest. Animal
+    protection law now enters through the documented-legislation series, and the
+    World Animal Protection Index is used to validate the index from outside
+    and is never an input to it.
+    """
+    log("\n--- VAR_04 rule_of_law_risk (V-Dem) ---")
+    path = os.path.join(BASE_DIR, VDEM_PATH)
+    if not os.path.exists(path):
+        raise fb.BulkUnavailable(f"V-Dem file not found at {path}")
+
+    vdem = pd.read_csv(path, usecols=["country_text_id", "year", "v2x_rule"])
+    vdem = vdem[vdem["country_text_id"].isin(ISO3_LIST)
+                & vdem["year"].isin(PANEL_YEARS)]
+    vdem["iso2"] = vdem["country_text_id"].map(ISO3_TO_ISO2)
+    log(f"  V-Dem rows: {len(vdem)}")
+
+    return {(r.iso2, r.year): round(1 - r.v2x_rule, 4)
+            for r in vdem.itertuples() if not pd.isna(r.v2x_rule)}
+
+
+def fetch_var05(meat):
+    """Meat supply per capita in kg/capita/yr. FBS element 645."""
+    log("\n--- VAR_05 meat_supply_per_capita_kg ---")
+    return {k: round(v, 2) for k, v in meat.items()}
+
+
+def restrict(result, label):
+    """Keep only the panel countries, then require every country-year present."""
+    kept = {(c, y): v for (c, y), v in result.items() if c in PANEL_COUNTRIES}
+    gaps = [(c, y) for c, y in product(PANEL_COUNTRIES, PANEL_YEARS)
+            if kept.get((c, y)) is None or pd.isna(kept.get((c, y)))]
+    if gaps:
+        by_country = {}
+        for c, y in gaps:
+            by_country.setdefault(c, []).append(y)
+        detail = "; ".join(f"{c}: {len(ys)} yrs ({min(ys)}-{max(ys)})"
+                           for c, ys in sorted(by_country.items()))
+        raise fb.BulkUnavailable(
+            f"{label}: {len(gaps)} of "
+            f"{len(PANEL_COUNTRIES) * len(PANEL_YEARS)} country-years missing. "
+            f"{detail}"
+        )
+    log(f"  {label}: {len(kept)} country-years, complete")
+    return kept
+
 
 def main():
     log("=" * 70)
-    log(f"PANEL LAYER 1 COLLECTION — {datetime.now().isoformat()}")
-    log(f"Countries: {len(ISO2_LIST)} | Years: {YEARS[0]}-{YEARS[-1]} | Obs: {len(ISO2_LIST)*len(YEARS)}")
+    log(f"PANEL LAYER 1 — {datetime.now().isoformat()}")
+    log(f"Countries: {len(PANEL_COUNTRIES)} "
+        f"(dropped {', '.join(DROP_COUNTRIES) or 'none'}) | "
+        f"Years: {PANEL_YEARS[0]}-{PANEL_YEARS[-1]} | "
+        f"Obs: {len(PANEL_COUNTRIES) * len(PANEL_YEARS)}")
     log("=" * 70)
 
-    var01 = fetch_var01_panel()
-    time.sleep(1)
-    var02 = fetch_var02_panel()
-    time.sleep(1)
-    var03, var04 = fetch_var03_var04_panel()
-    time.sleep(1)
-    var05 = fetch_var05_panel()
+    for dataset in ("qcl", "fbs", "pop"):
+        fb.check_areas(dataset)
 
-    rows = []
-    for iso2, year in product(ISO2_LIST, YEARS):
-        rows.append({
-            "country_iso2": iso2,
-            "country_name": NAMES[iso2],
-            "year": year,
-            "VAR_01_farmed_animals_slaughtered_per_capita": var01.get((iso2, year), np.nan),
-            "VAR_02_aquaculture_pct_total_animal_production": var02.get((iso2, year), np.nan),
-            "VAR_03_animal_rights_risk": var03.get((iso2, year), np.nan),
-            "VAR_04_rule_of_law_risk": var04.get((iso2, year), np.nan),
-            "VAR_05_meat_consumption_per_capita_kg": var05.get((iso2, year), np.nan),
-        })
+    pop = fetch_population()
+    meat = fetch_meat_supply()
+    var01 = restrict(fetch_var01(pop), "VAR_01")
+    var02 = restrict(fetch_var02(meat), "VAR_02")
+    var04 = restrict(fetch_var04(), "VAR_04")
+    var05 = restrict(fetch_var05(meat), "VAR_05")
+
+    rows = [{
+        "country_iso2": c,
+        "country_name": NAMES[c],
+        "year": y,
+        "VAR_01_farmed_animals_slaughtered_per_capita": var01[(c, y)],
+        "VAR_02_aquatic_animal_share_of_flesh_supply": var02[(c, y)],
+        "VAR_04_rule_of_law_risk": var04[(c, y)],
+        "VAR_05_meat_supply_per_capita_kg": var05[(c, y)],
+    } for c, y in product(PANEL_COUNTRIES, PANEL_YEARS)]
 
     df = pd.DataFrame(rows)
     df.to_csv(OUT_PATH, index=False)
-    log(f"\nPanel Layer 1 saved → {OUT_PATH}")
-    log(f"Shape: {df.shape} | Missing: {df.isna().sum().sum()} cells")
-    logger.info(f"\n{df.head(10).to_string(index=False)}")
+    log(f"\nSaved → {OUT_PATH}")
+    log(f"Shape: {df.shape} | missing cells: {int(df.isna().sum().sum())}")
 
-    with open(LOG_PATH, "a") as f:
-        f.write("\n".join(coverage_lines) + "\n")
+    log("\nRanges:")
+    for col in [c for c in df.columns if c.startswith("VAR")]:
+        log(f"  {col:52s} {df[col].min():10.3f} to {df[col].max():10.3f}")
+
+    with open(LOG_PATH, "a") as fh:
+        fh.write("\n".join(coverage_lines) + "\n")
+
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except fb.BulkUnavailable as exc:
+        logger.error("LAYER 1 ABORTED: %s", exc)
+        sys.exit(1)

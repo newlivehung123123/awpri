@@ -1,4 +1,19 @@
 __pycache__/
 *.pyc
 .DS_Store
-data/raw/
+# Notes and one-off push scripts from the withdrawn Streamlit dashboard. Kept on
+# disk and not deleted, but they describe an app that no longer exists.
+archive/
+# Raw downloads stay out of the repository: the FAOLEX complete collection alone
+# is an 84.7 MB zip and a 333 MB extract, and the FAOSTAT bulk files are large
+# too. They are all retrievable from the URLs recorded in the collection scripts.
+#
+# Two exceptions. The FAOLEX events table and its coverage denominator are the
+# derived files behind VAR_03 and VAR_06, they are 664 KB and 43 KB, and every
+# row carries a FAOLEX record id and a public URL. Without them nobody can check
+# a legislation count instrument by instrument, which is what the review asked
+# for. The wildcard form is needed because git cannot re-include a file whose
+# parent directory is excluded outright.
+data/raw/*
+!data/raw/faolex_events.csv
+!data/raw/faolex_totals.csv

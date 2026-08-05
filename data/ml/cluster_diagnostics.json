@@ -1,0 +1,41 @@
+{
+  "k_selected": 2,
+  "n": 24,
+  "features": [
+    "L1_score",
+    "L2_score",
+    "L3_score"
+  ],
+  "by_k": {
+    "2": {
+      "silhouette": 0.5041,
+      "calinski_harabasz": 25.085,
+      "davies_bouldin": 0.8506
+    },
+    "3": {
+      "silhouette": 0.444,
+      "calinski_harabasz": 21.987,
+      "davies_bouldin": 0.8489
+    },
+    "4": {
+      "silhouette": 0.3303,
+      "calinski_harabasz": 19.951,
+      "davies_bouldin": 0.9047
+    },
+    "5": {
+      "silhouette": 0.3258,
+      "calinski_harabasz": 20.339,
+      "davies_bouldin": 0.93
+    },
+    "6": {
+      "silhouette": 0.3414,
+      "calinski_harabasz": 22.953,
+      "davies_bouldin": 0.7369
+    },
+    "7": {
+      "silhouette": 0.3354,
+      "calinski_harabasz": 21.461,
+      "davies_bouldin": 0.7162
+    }
+  }
+}

@@ -1,291 +1,358 @@
 """
-AWPRI Nowcasting Engine
-=======================
-Given a country ISO2 code and optional year, returns:
-- Current AWPRI score + confidence interval
-- Risk archetype (cluster)
-- Variable-by-variable risk breakdown
-- Global percentile rank
-- Comparison to regional and global averages
-- Key risk drivers (top 3 variables above mean)
-- Key strengths (top 3 variables below mean)
+AWPRI — the country profile the dashboard and the paper both read from
+
+Given a country and a year this returns everything said about that country in
+one place: its index value, where it sits in the panel, which variables put it
+there, and what an extrapolation of its own trend implies for 2030.
+
+What changed, and why
+---------------------
+The version this replaces did three things the review was right to object to.
+
+It reported a confidence interval around the index value, computed as 1.96
+times the country's own standard deviation over the panel window. AWPRI is an
+arithmetic function of 12 observed quantities; there is no estimator and
+therefore no sampling distribution to put an interval around. What that number
+actually described was how much the country had moved since 2010, which is a
+different thing entirely and is now reported under its own name. The 2030
+figures do carry an interval, because those come from a fitted trend and the
+interval is the trend's own prediction interval.
+
+It ranked "key risk drivers" by how far each variable sat above the panel mean,
+unweighted. Layer 2 holds five variables and Layer 3 holds three, so a Layer 3
+variable moves the index by 0.111 per unit and a Layer 2 variable by 0.067. An
+unweighted ranking therefore over-states Layer 2 and under-states Layer 3, and
+the published claim that one variable was the "dominant risk driver" came out
+of exactly this arithmetic. Drivers are now weighted, and the weighted
+contributions sum to the country's distance from the panel mean exactly, which
+the code asserts.
+
+It carried its own copies of the variable labels and layer names, which is how
+the dashboard came to describe a different index from the manuscript. Labels,
+layers, weights, welfare pathways and regions now come from panel_meta.
 
 Usage:
     from src.nowcast import Nowcaster
     nc = Nowcaster()
-    result = nc.nowcast("VN")
-    print(result)
+    print(nc.nowcast("VN"))
 """
 
-import os, sys, json
-import pandas as pd
+import os
+import sys
+import json
+
 import numpy as np
-import joblib
+import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from panel_config import NAMES, YEARS
+from panel_config import NAMES, PANEL_YEARS
+from panel_meta import (COLS, LABELS, LAYER_OF, LAYER_NAME, LAYER_COLS,
+                        SUPPORT_OF, PATHWAY_OF, WEIGHT_OF, REGIONS)
 
-BASE_DIR   = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-NORM_PATH  = os.path.join(BASE_DIR, "data", "final", "panel_awpri_normalized.csv")
-ML_DIR     = os.path.join(BASE_DIR, "data", "ml")
-MODEL_PATH = os.path.join(ML_DIR, "model_metadata.pkl")
-RF_PATH    = os.path.join(ML_DIR, "rf_model.pkl")
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+NORM_PATH = os.path.join(BASE_DIR, "data", "final", "panel_awpri_normalized.csv")
+RAW_PATH = os.path.join(BASE_DIR, "data", "final", "panel_awpri_raw.csv")
+ML_DIR = os.path.join(BASE_DIR, "data", "ml")
 CLUSTER_PATH = os.path.join(ML_DIR, "clusters_2022.csv")
-FORECAST_PATH = os.path.join(ML_DIR, "forecasts_2030.csv")
+DIAG_PATH = os.path.join(ML_DIR, "cluster_diagnostics.json")
+PROJECTION_PATH = os.path.join(ML_DIR, "projection_2030.csv")
+CONTRIB_PATH = os.path.join(ML_DIR, "variable_contributions.csv")
 
-ALL_VARS = [
-    "farmed_animals_per_capita", "aquaculture_pct", "animal_rights_risk",
-    "rule_of_law_risk", "animal_rights_delta_risk", "plant_protein_risk",
-    "civic_space_risk", "civil_liberties_risk", "ai_governance_risk",
-    "meat_consumption_kg", "public_concern_risk", "ai_aw_research_risk",
-    "ai_sentience_risk", "speciesist_bias_ratio", "patent_intensity",
-]
-
-VAR_LABELS = {
-    "farmed_animals_per_capita": "Farmed Animals (per capita)",
-    "aquaculture_pct":           "Aquaculture % of Production",
-    "animal_rights_risk":        "Animal Rights Framework",
-    "rule_of_law_risk":          "Rule of Law",
-    "animal_rights_delta_risk":  "Animal Rights Trend",
-    "plant_protein_risk":        "Plant Protein Ratio",
-    "civic_space_risk":          "Civic Space & NGO Freedom",
-    "civil_liberties_risk":      "Civil Liberties",
-    "ai_governance_risk":        "AI Governance Framework",
-    "meat_consumption_kg":       "Meat Consumption (kg/capita)",
-    "public_concern_risk":       "Public Concern for Animals",
-    "ai_aw_research_risk":       "AI Welfare Research Output",
-    "ai_sentience_risk":         "AI Sentience Research Output",
-    "speciesist_bias_ratio":     "Speciesist Bias in AI Research",
-    "patent_intensity":          "Livestock AI Patent Intensity",
+# What the k-means labels are allowed to be called. The clustering picks k by
+# silhouette and panel_ml names the groups from their rank, so these are the
+# names that can arrive; anything else means panel_ml changed and this did not.
+TIER_STYLE = {
+    "higher risk":  ("#c0392b", "the higher-risk group"),
+    "lower risk":   ("#2e7d32", "the lower-risk group"),
+    "middle":       ("#f39c12", "the middle group"),
+    "highest risk": ("#8e2b20", "the highest-risk group"),
+    "high risk":    ("#c0392b", "the high-risk group"),
+    "upper middle": ("#e67e22", "the upper-middle group"),
+    "lower middle": ("#f1c40f", "the lower-middle group"),
+    "low risk":     ("#43a047", "the low-risk group"),
+    "lowest risk":  ("#1b5e20", "the lowest-risk group"),
 }
 
-VAR_LAYERS = {
-    "farmed_animals_per_capita": "L1 — Current State",
-    "aquaculture_pct":           "L1 — Current State",
-    "animal_rights_risk":        "L1 — Current State",
-    "rule_of_law_risk":          "L1 — Current State",
-    "meat_consumption_kg":       "L1 — Current State",
-    "animal_rights_delta_risk":  "L2 — Policy Trajectory",
-    "plant_protein_risk":        "L2 — Policy Trajectory",
-    "civic_space_risk":          "L2 — Policy Trajectory",
-    "civil_liberties_risk":      "L2 — Policy Trajectory",
-    "public_concern_risk":       "L2 — Policy Trajectory",
-    "ai_governance_risk":        "L3 — AI Amplification",
-    "ai_aw_research_risk":       "L3 — AI Amplification",
-    "ai_sentience_risk":         "L3 — AI Amplification",
-    "speciesist_bias_ratio":     "L3 — AI Amplification",
-    "patent_intensity":          "L3 — AI Amplification",
-}
-
-RISK_TIER_LABELS = {
-    "Critical Risk":  ("🔴", "Critical", "#d32f2f"),
-    "High Risk":      ("🟠", "High",     "#f57c00"),
-    "Moderate Risk":  ("🟡", "Moderate", "#fbc02d"),
-    "Lower Risk":     ("🟢", "Lower",    "#388e3c"),
-    "Minimal Risk":   ("🟢", "Minimal",  "#1b5e20"),
-}
-
-REGIONS = {
-    "AU": "Oceania",   "NZ": "Oceania",
-    "GB": "Europe",    "DE": "Europe",    "FR": "Europe",
-    "NL": "Europe",    "SE": "Europe",    "DK": "Europe",
-    "IT": "Europe",    "ES": "Europe",    "PL": "Europe",
-    "CA": "N.America", "US": "N.America",
-    "BR": "L.America", "AR": "L.America", "MX": "L.America",
-    "CN": "Asia",      "JP": "Asia",      "KR": "Asia",
-    "IN": "Asia",      "TH": "Asia",      "VN": "Asia",
-    "KE": "Africa",    "NG": "Africa",    "ZA": "Africa",
-}
+# The index value is a position in the panel, not an absolute quantity, and the
+# wording has to say so or a reader takes 0.7 to mean 70 per cent of some
+# maximum harm. Thirds of the within-year distribution, named as thirds.
+def panel_third(v):
+    return ("upper third of the panel" if v > 2 / 3 else
+            "middle third of the panel" if v > 1 / 3 else
+            "lower third of the panel")
 
 
 class Nowcaster:
     def __init__(self):
-        self.norm     = pd.read_csv(NORM_PATH)
+        self.norm = pd.read_csv(NORM_PATH)
+        self.raw = pd.read_csv(RAW_PATH)
         self.clusters = pd.read_csv(CLUSTER_PATH)
-        self.forecasts = pd.read_csv(FORECAST_PATH)
-        self.metadata = joblib.load(MODEL_PATH)
-        self.rf       = joblib.load(RF_PATH)
-        self.latest_year = self.norm["year"].max()
-        print(f"Nowcaster ready — {len(self.norm['country_iso2'].unique())} countries, "
-              f"latest year: {self.latest_year}")
+        self.projection = pd.read_csv(PROJECTION_PATH)
+        self.contrib = pd.read_csv(CONTRIB_PATH)
+        with open(DIAG_PATH) as fh:
+            self.diagnostics = json.load(fh)
 
-    def nowcast(self, iso2: str, year: int = None) -> dict:
+        missing = [c for c in COLS if c not in self.norm.columns]
+        if missing:
+            raise SystemExit(
+                f"the normalised panel is missing {missing}; it was built by an "
+                f"older version of panel_assemble and nothing downstream will be "
+                f"right until it is rebuilt"
+            )
+        self.latest_year = int(self.norm["year"].max())
+        self.countries = sorted(self.norm["country_iso2"].unique())
+
+    # ── the pieces ───────────────────────────────────────────────────────────
+
+    def _decompose(self, row, year_df):
+        """Split a country's distance from the panel mean across the 12.
+
+        contribution_i = w_i * (x_i - mean_i), and because AWPRI is exactly the
+        weighted sum of the 12, these sum to AWPRI - mean(AWPRI) with no
+        residual. That identity is what makes it safe to call these drivers.
         """
-        Returns full risk profile for a country at a given year.
-        Defaults to most recent year if year not specified.
+        out = {}
+        for col in COLS:
+            mean = float(year_df[col].mean())
+            value = float(row[col])
+            out[col] = {
+                "value": round(value, 4),
+                "panel_mean": round(mean, 4),
+                "weight": round(WEIGHT_OF[col], 4),
+                "contribution": round(WEIGHT_OF[col] * (value - mean), 4),
+                "raw": self._raw_value(row["country_iso2"], int(row["year"]), col),
+                "label": LABELS[col],
+                "layer": LAYER_OF[col],
+                "layer_name": LAYER_NAME[LAYER_OF[col]],
+                "pathway": PATHWAY_OF[col],
+                "pathway_support": SUPPORT_OF[col],
+                "position": panel_third(value),
+            }
+        total = sum(WEIGHT_OF[c] * (float(row[c]) - float(year_df[c].mean()))
+                    for c in COLS)
+        gap = float(row["AWPRI_score"]) - float(year_df["AWPRI_score"].mean())
+        # The panel is stored at four decimal places, so the identity closes to
+        # rounding and not exactly. Anything past 5e-4 is a real disagreement
+        # between the weights here and the ones the assembly used.
+        if abs(total - gap) > 5e-4:
+            raise SystemExit(
+                f"decomposition does not close for {row['country_iso2']}: the "
+                f"12 contributions sum to {total:.6f} and the gap from the "
+                f"panel mean is {gap:.6f}"
+            )
+        return out
+
+    def _raw_value(self, iso2, year, col):
+        """The variable in its own units, for the tooltip that says what it is."""
+        hit = self.raw[(self.raw["country_iso2"] == iso2) &
+                       (self.raw["year"] == year)]
+        if hit.empty or col not in hit.columns:
+            return None
+        v = hit.iloc[0][col]
+        return None if pd.isna(v) else round(float(v), 4)
+
+    def _projection(self, iso2):
+        rows = self.projection[self.projection["country_iso2"] == iso2]
+        if rows.empty:
+            return None
+        end = rows[rows["year"] == rows["year"].max()].iloc[0]
+        significant = float(end["slope_p"]) < 0.05
+        return {
+            "year": int(end["year"]),
+            "projected": round(float(end["projected"]), 4),
+            "lower_95": round(float(end["lower_95"]), 4),
+            "upper_95": round(float(end["upper_95"]), 4),
+            "slope_per_year": round(float(end["slope_per_year"]), 5),
+            "slope_p": round(float(end["slope_p"]), 4),
+            "r_squared": round(float(end["r_squared"]), 4),
+            "method": str(end["method"]),
+            "distinguishable_from_flat": significant,
+            "reading": (
+                "the fitted trend is distinguishable from no trend at the five "
+                "per cent level" if significant else
+                "the fitted trend is not distinguishable from no trend, so the "
+                "the interval and not the central line is the result"
+            ),
+        }
+
+    def _observed_range(self, iso2):
+        """How far the country has actually moved over the panel window.
+
+        This is what the published version mislabelled a confidence interval.
         """
+        hist = self.norm[self.norm["country_iso2"] == iso2].sort_values("year")
+        s = hist["AWPRI_score"].astype(float)
+        return {
+            "min": round(float(s.min()), 4),
+            "max": round(float(s.max()), 4),
+            "first_year": int(hist["year"].min()),
+            "last_year": int(hist["year"].max()),
+            "change": round(float(s.iloc[-1] - s.iloc[0]), 4),
+        }
+
+    # ── the profile ──────────────────────────────────────────────────────────
+
+    def nowcast(self, iso2, year=None):
         iso2 = iso2.upper()
-        if year is None:
-            year = self.latest_year
+        year = self.latest_year if year is None else int(year)
 
-        row = self.norm[
-            (self.norm["country_iso2"] == iso2) &
-            (self.norm["year"] == year)
-        ]
+        hit = self.norm[(self.norm["country_iso2"] == iso2) &
+                        (self.norm["year"] == year)]
+        if hit.empty:
+            return {"error": f"no row for {iso2} in {year}; the panel covers "
+                             f"{len(self.countries)} countries over "
+                             f"{min(PANEL_YEARS)}-{max(PANEL_YEARS)}"}
+        row = hit.iloc[0]
 
-        if row.empty:
-            return {"error": f"No data for {iso2} in {year}"}
-
-        row = row.iloc[0]
-        awpri = float(row["AWPRI_score"])
-        l1    = float(row["L1_score"])
-        l2    = float(row["L2_score"])
-        l3    = float(row["L3_score"])
-
-        # Global rank at this year
         year_df = self.norm[self.norm["year"] == year].sort_values(
             "AWPRI_score", ascending=False).reset_index(drop=True)
-        year_df.index += 1
-        rank = int(year_df[year_df["country_iso2"] == iso2].index[0])
-        n_countries = len(year_df)
-        percentile = round((1 - rank / n_countries) * 100, 1)
+        n = len(year_df)
+        rank = int(year_df.index[year_df["country_iso2"] == iso2][0]) + 1
 
-        # Global and regional averages
-        global_avg = float(year_df["AWPRI_score"].mean())
-        region = REGIONS.get(iso2, "Unknown")
-        region_countries = [c for c, r in REGIONS.items() if r == region]
-        region_df = year_df[year_df["country_iso2"].isin(region_countries)]
-        region_avg = float(region_df["AWPRI_score"].mean())
+        region = REGIONS[iso2]
+        peers = [c for c, r in REGIONS.items() if r == region]
+        region_df = year_df[year_df["country_iso2"].isin(peers)]
 
-        # Variable breakdown
-        var_scores = {}
-        for var in ALL_VARS:
-            if var in row.index:
-                var_scores[var] = {
-                    "score":       round(float(row[var]), 4),
-                    "label":       VAR_LABELS[var],
-                    "layer":       VAR_LAYERS[var],
-                    "global_mean": round(float(self.norm[
-                        self.norm["year"] == year][var].mean()), 4),
-                    "risk_level":  (
-                        "High"     if float(row[var]) > 0.66 else
-                        "Moderate" if float(row[var]) > 0.33 else
-                        "Low"
-                    ),
-                }
+        variables = self._decompose(row, year_df)
+        ordered = sorted(variables.items(),
+                         key=lambda kv: kv[1]["contribution"], reverse=True)
+        raises = [v for v in ordered if v[1]["contribution"] > 0][:3]
+        lowers = [v for v in reversed(ordered) if v[1]["contribution"] < 0][:3]
 
-        # Key risk drivers (vars most above global mean)
-        drivers = sorted(
-            [(v, d["score"] - d["global_mean"]) for v, d in var_scores.items()],
-            key=lambda x: x[1], reverse=True
-        )[:3]
-
-        # Key strengths (vars most below global mean)
-        strengths = sorted(
-            [(v, d["global_mean"] - d["score"]) for v, d in var_scores.items()],
-            key=lambda x: x[1], reverse=True
-        )[:3]
-
-        # Cluster / archetype
-        cluster_row = self.clusters[self.clusters["country_iso2"] == iso2]
-        archetype = cluster_row["risk_archetype"].values[0] if not cluster_row.empty else "Unknown"
-
-        # Confidence interval (simple ±5% based on panel std)
-        country_hist = self.norm[self.norm["country_iso2"] == iso2]["AWPRI_score"]
-        ci_half = max(0.03, float(country_hist.std()) * 1.96)
-        ci_lower = round(max(0.0, awpri - ci_half), 4)
-        ci_upper = round(min(1.0, awpri + ci_half), 4)
-
-        # Historical trajectory
-        hist = self.norm[self.norm["country_iso2"] == iso2].sort_values("year")
-        trajectory = {
-            int(r["year"]): round(float(r["AWPRI_score"]), 4)
-            for _, r in hist.iterrows()
-        }
-
-        # 2030 forecast
-        fc_row = self.forecasts[
-            (self.forecasts["country_iso2"] == iso2) &
-            (self.forecasts["year"] == 2030)
-        ]
-        forecast_2030 = None
-        if not fc_row.empty:
-            forecast_2030 = {
-                "score":    round(float(fc_row["AWPRI_forecast"].values[0]), 4),
-                "lower_95": round(float(fc_row["lower_95"].values[0]), 4),
-                "upper_95": round(float(fc_row["upper_95"].values[0]), 4),
-                "trend":    fc_row["trend"].values[0],
+        layers = {}
+        for lab, cols in LAYER_COLS.items():
+            score = float(row[f"{lab}_score"])
+            # A country sitting at 1.0 on a variable is the worst in the panel
+            # that year and cannot register further deterioration on it. China
+            # is at the ceiling on four of the five governance variables, which
+            # is a real limit on what the index can say about it.
+            ceiling = [c for c in cols if float(row[c]) >= 0.9999]
+            layers[lab] = {
+                "name": LAYER_NAME[lab],
+                "score": round(score, 4),
+                "panel_mean": round(float(year_df[f"{lab}_score"].mean()), 4),
+                "contribution": round(sum(variables[c]["contribution"]
+                                          for c in cols), 4),
+                "n_variables": len(cols),
+                "at_panel_ceiling": ceiling,
             }
 
-        tier = RISK_TIER_LABELS.get(archetype, ("⚪", "Unknown", "#9e9e9e"))
+        cluster = self.clusters[self.clusters["country_iso2"] == iso2]
+        archetype = (str(cluster.iloc[0]["risk_archetype"])
+                     if not cluster.empty else None)
+        if archetype is not None and archetype not in TIER_STYLE:
+            raise SystemExit(
+                f"panel_ml labelled a cluster '{archetype}', which this module "
+                f"has no styling for; the two have drifted apart again"
+            )
+        colour, phrase = TIER_STYLE.get(archetype, ("#9e9e9e", "unclassified"))
+
+        hist = self.norm[self.norm["country_iso2"] == iso2].sort_values("year")
 
         return {
-            "country_iso2":   iso2,
-            "country_name":   NAMES.get(iso2, iso2),
-            "year":           year,
-            "awpri_score":    round(awpri, 4),
-            "ci_lower":       ci_lower,
-            "ci_upper":       ci_upper,
-            "rank":           rank,
-            "n_countries":    n_countries,
-            "percentile":     percentile,
-            "risk_archetype": archetype,
-            "risk_tier":      tier,
-            "region":         region,
-            "layer_scores": {
-                "L1_current_state":    round(l1, 4),
-                "L2_policy_trajectory": round(l2, 4),
-                "L3_ai_amplification": round(l3, 4),
+            "country_iso2": iso2,
+            "country_name": NAMES.get(iso2, iso2),
+            "year": year,
+            "region": region,
+            "awpri_score": round(float(row["AWPRI_score"]), 4),
+            "rank": rank,
+            "n_countries": n,
+            "rank_reading": f"{rank} of {n} on exposure and governance risk, "
+                            f"highest first",
+            "panel_mean": round(float(year_df["AWPRI_score"].mean()), 4),
+            "region_mean": round(float(region_df["AWPRI_score"].mean()), 4),
+            "n_in_region": len(region_df),
+            "observed_range": self._observed_range(iso2),
+            "layer_scores": layers,
+            "cluster": {
+                "archetype": archetype,
+                "phrase": phrase,
+                "colour": colour,
+                "k": self.diagnostics["k_selected"],
+                "basis": "k-means on the three layer scores in "
+                         f"{self.latest_year}, k chosen by silhouette",
             },
-            "global_avg":     round(global_avg, 4),
-            "region_avg":     round(region_avg, 4),
-            "var_scores":     var_scores,
-            "key_risk_drivers": [
-                {"var": v, "label": VAR_LABELS[v], "above_mean": round(d, 4)}
-                for v, d in drivers
+            "variables": variables,
+            "raises_score": [
+                {"variable": c, "label": d["label"], "layer": d["layer"],
+                 "contribution": d["contribution"]} for c, d in raises
             ],
-            "key_strengths": [
-                {"var": v, "label": VAR_LABELS[v], "below_mean": round(d, 4)}
-                for v, d in strengths
+            "lowers_score": [
+                {"variable": c, "label": d["label"], "layer": d["layer"],
+                 "contribution": d["contribution"]} for c, d in lowers
             ],
-            "trajectory":    trajectory,
-            "forecast_2030": forecast_2030,
+            "trajectory": {int(r["year"]): round(float(r["AWPRI_score"]), 4)
+                           for _, r in hist.iterrows()},
+            "projection": self._projection(iso2),
+            "caveat": (
+                "AWPRI is a composite of animal-use exposure and governance "
+                "capacity. A high value means many animals are used under weak "
+                "governance, not that a country's welfare outcomes have been "
+                "measured. Values are min-max positions within the panel year, "
+                "so they move when the panel changes and are not comparable to "
+                "an absolute scale."
+            ),
         }
 
-    def compare(self, iso2_list: list, year: int = None) -> pd.DataFrame:
-        """Compare multiple countries side by side."""
-        if year is None:
-            year = self.latest_year
+    def compare(self, iso2_list, year=None):
         rows = []
         for iso2 in iso2_list:
             r = self.nowcast(iso2, year)
-            if "error" not in r:
-                rows.append({
-                    "country":   r["country_name"],
-                    "iso2":      r["country_iso2"],
-                    "AWPRI":     r["awpri_score"],
-                    "rank":      r["rank"],
-                    "archetype": r["risk_archetype"],
-                    "L1":        r["layer_scores"]["L1_current_state"],
-                    "L2":        r["layer_scores"]["L2_policy_trajectory"],
-                    "L3":        r["layer_scores"]["L3_ai_amplification"],
-                    "forecast_2030": r["forecast_2030"]["score"] if r["forecast_2030"] else None,
-                })
+            if "error" in r:
+                continue
+            rows.append({
+                "country": r["country_name"],
+                "iso2": r["country_iso2"],
+                "region": r["region"],
+                "AWPRI": r["awpri_score"],
+                "rank": r["rank"],
+                "group": r["cluster"]["archetype"],
+                "L1": r["layer_scores"]["L1"]["score"],
+                "L2": r["layer_scores"]["L2"]["score"],
+                "L3": r["layer_scores"]["L3"]["score"],
+                "2030": r["projection"]["projected"] if r["projection"] else None,
+            })
         return pd.DataFrame(rows)
+
+    def table(self, year=None):
+        """The whole panel for one year, which is what the site's table needs."""
+        return self.compare(self.countries, year).sort_values(
+            "AWPRI", ascending=False).reset_index(drop=True)
+
+
+def main():
+    nc = Nowcaster()
+    print(f"{len(nc.countries)} countries, {min(PANEL_YEARS)}-{max(PANEL_YEARS)}, "
+          f"latest {nc.latest_year}\n")
+
+    r = nc.nowcast("VN")
+    print(f"{r['country_name']}  {r['awpri_score']}  "
+          f"rank {r['rank']}/{r['n_countries']}  "
+          f"panel mean {r['panel_mean']}  {r['cluster']['phrase']}")
+    o = r["observed_range"]
+    print(f"observed {o['first_year']}-{o['last_year']}: {o['min']} to "
+          f"{o['max']}, net {o['change']:+.4f}")
+    for lab, d in r["layer_scores"].items():
+        print(f"  {lab} {d['name']:22s} {d['score']:.4f} "
+              f"(panel {d['panel_mean']:.4f}, contributes "
+              f"{d['contribution']:+.4f})")
+
+    print("\nraises the score above the panel mean")
+    for d in r["raises_score"]:
+        print(f"  +{d['contribution']:.4f}  {d['label']} [{d['layer']}]")
+    print("lowers it")
+    for d in r["lowers_score"]:
+        print(f"  {d['contribution']:+.4f}  {d['label']} [{d['layer']}]")
+
+    p = r["projection"]
+    print(f"\n{p['year']}: {p['projected']} [{p['lower_95']}, {p['upper_95']}]  "
+          f"slope {p['slope_per_year']:+.5f}/yr p={p['slope_p']:.3f}")
+    print(f"  {p['reading']}")
+
+    print("\n" + nc.compare(["CN", "VN", "GB", "SE"]).to_string(index=False))
+    print("\nfull panel")
+    print(nc.table().to_string(index=False))
 
 
 if __name__ == "__main__":
-    nc = Nowcaster()
-
-    # Test single country
-    print("\n=== VIETNAM NOWCAST ===")
-    result = nc.nowcast("VN")
-    print(f"Country: {result['country_name']}")
-    print(f"AWPRI: {result['awpri_score']} [{result['ci_lower']}-{result['ci_upper']}]")
-    print(f"Rank: {result['rank']}/{result['n_countries']} (top {100-result['percentile']:.0f}%)")
-    print(f"Archetype: {result['risk_tier'][0]} {result['risk_archetype']}")
-    print(f"Layers: L1={result['layer_scores']['L1_current_state']} "
-          f"L2={result['layer_scores']['L2_policy_trajectory']} "
-          f"L3={result['layer_scores']['L3_ai_amplification']}")
-    print(f"2030 Forecast: {result['forecast_2030']}")
-    print(f"\nKey Risk Drivers:")
-    for d in result["key_risk_drivers"]:
-        print(f"  ↑ {d['label']}: +{d['above_mean']:.3f} above global mean")
-    print(f"\nKey Strengths:")
-    for s in result["key_strengths"]:
-        print(f"  ↓ {s['label']}: -{s['below_mean']:.3f} below global mean")
-
-    # Test comparison
-    print("\n=== COMPARISON: CN vs GB vs VN ===")
-    comp = nc.compare(["CN", "GB", "VN"])
-    print(comp.to_string(index=False))
+    main()

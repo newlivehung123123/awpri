@@ -1,0 +1,207 @@
+==============================================================================
+FAOLEX LEGISLATION EVENTS — 2026-08-04T22:56:22
+© FAO. FAOLEX Database. Complete Collection. License: CC BY-NC-SA 3.0 IGO. Extracted from: www.fao.org/faolex/opendata.
+Inclusion rule: FAOLEX keyword field contains 'animal welfare'
+==============================================================================
+
+--- 1. the file ---
+  HTTP 200, 84.7 MB to fetch, last modified Thu, 02 Apr 2026 10:23:53 GMT
+  15.7 MB (19%)
+  78.6 MB (93%)
+  downloaded 84.7 MB → data/raw/FAOLEX_All.zip
+  extracting FAOLEX_All.csv (333.4 MB)
+  extracted → data/raw/faolex_all.csv (333.4 MB)
+  encoding utf-8, delimiter ',' (counts {',': 18, ';': 0, '\t': 0, '|': 0}), header 266 chars
+
+--- 2. one pass over the collection ---
+
+  column resolution:
+    record_id      <- '\ufeffď»żRecord Id'
+    record_url     <- 'Record URL'
+    doc_url        <- 'Document URL'
+    title          <- 'Title'
+    date_original  <- 'Date of text'
+    date_amended   <- 'Last amended date'
+    country        <- 'Country/Territory'
+    region_org     <- 'Regional organizations'
+    subdivision    <- 'Territorial subdivision'
+    type_of_text   <- 'Type of text'
+    repealed       <- 'Repealed'
+    subject        <- 'Primary subjects'
+    domain         <- 'Domain'
+    keywords       <- 'Keywords'
+
+  read 220,261 records, 2032 distinct country names, 1,191 with no readable date
+  3,657 carry the keyword 'animal welfare'
+
+  every keyword token in the file containing 'welfare':
+     4,003  animal welfare
+
+--- 3. countries ---
+    AU Australia       <- 'australia'  (3,488 records)
+    BR Brazil          <- 'brazil'  (4,444 records)
+    CA Canada          <- 'canada'  (5,155 records)
+    FR France          <- 'france'  (4,067 records)
+    DE Germany         <- 'germany'  (3,054 records)
+    IN India           <- 'india'  (1,643 records)
+    IT Italy           <- 'italy'  (3,193 records)
+    NZ New Zealand     <- 'new zealand'  (1,018 records)
+    KR South Korea     <- 'republic of korea'  (542 records)
+    ES Spain           <- 'spain'  (4,558 records)
+    SE Sweden          <- 'sweden'  (562 records)
+    GB United Kingdom  <- 'united kingdom of great britain and northern ireland'  (5,957 records)
+    US United States   <- 'united states of america'  (2,315 records)
+    AR Argentina       <- 'argentina'  (3,725 records)
+    CN China           <- 'china'  (4,000 records)
+    DK Denmark         <- 'denmark'  (1,813 records)
+    KE Kenya           <- 'kenya'  (1,406 records)
+    MX Mexico          <- 'mexico'  (3,353 records)
+    NG Nigeria         <- 'nigeria'  (750 records)
+    PL Poland          <- 'poland'  (1,661 records)
+    ZA South Africa    <- 'south africa'  (1,496 records)
+    TH Thailand        <- 'thailand'  (595 records)
+    VN Vietnam         <- 'viet nam'  (1,462 records)
+ABORTED: 1 panel countries have no FAOLEX name: NL (Netherlands). Names in the file that begin similarly: ['netherlands  kingdom of the', 'netherlands  kingdom of the  aruba  netherlands  cura ao', 'netherlands  kingdom of the  aruba  netherlands  cura ao  sint maarten  netherlands', 'netherlands  kingdom of the  aruba  netherlands  netherlands antilles  netherlands', 'netherlands  kingdom of the  belgium', 'netherlands  kingdom of the  france', 'netherlands  kingdom of the  netherlands antilles  netherlands', 'netherlands  kingdom of the  netherlands antilles  netherlands  aruba  netherlands', 'netherlands  kingdom of the  venezuela  bolivarian republic of  netherlands antilles  netherlands', 'netherlands antilles  netherlands']. FAOLEX holds 2032 distinct country names in total. Add the right spelling to COUNTRY_ALIASES; do not let a country through with no rows.
+==============================================================================
+FAOLEX LEGISLATION EVENTS — 2026-08-04T23:00:14
+© FAO. FAOLEX Database. Complete Collection. License: CC BY-NC-SA 3.0 IGO. Extracted from: www.fao.org/faolex/opendata.
+Inclusion rule: FAOLEX keyword field contains 'animal welfare'
+==============================================================================
+
+--- 1. the file ---
+  zip already present (84.7 MB), skipping download
+  extract already present (333.4 MB)
+  encoding utf-8, delimiter ',' (counts {',': 18, ';': 0, '\t': 0, '|': 0}), header 266 chars
+
+--- 2. one pass over the collection ---
+
+  column resolution:
+    record_id      <- '\ufeffď»żRecord Id'
+    record_url     <- 'Record URL'
+    doc_url        <- 'Document URL'
+    title          <- 'Title'
+    date_original  <- 'Date of text'
+    date_amended   <- 'Last amended date'
+    country        <- 'Country/Territory'
+    region_org     <- 'Regional organizations'
+    subdivision    <- 'Territorial subdivision'
+    type_of_text   <- 'Type of text'
+    repealed       <- 'Repealed'
+    subject        <- 'Primary subjects'
+    domain         <- 'Domain'
+    keywords       <- 'Keywords'
+
+  read 220,261 records, 256 distinct country names, 1,191 with no readable date
+  3,657 carry the keyword 'animal welfare'
+
+  every keyword token in the file containing 'welfare':
+     4,003  animal welfare
+
+--- 3. countries ---
+    AU Australia       <- 'australia'  (3,540 records)
+    BR Brazil          <- 'brazil'  (4,544 records)
+    CA Canada          <- 'canada'  (5,239 records)
+    FR France          <- 'france'  (4,391 records)
+    DE Germany         <- 'germany'  (3,292 records)
+    IN India           <- 'india'  (1,713 records)
+    IT Italy           <- 'italy'  (3,287 records)
+    NL Netherlands     <- 'netherlands kingdom of the'  (663 records)
+    NZ New Zealand     <- 'new zealand'  (1,057 records)
+    KR South Korea     <- 'republic of korea'  (579 records)
+    ES Spain           <- 'spain'  (4,619 records)
+    SE Sweden          <- 'sweden'  (604 records)
+    GB United Kingdom  <- 'united kingdom of great britain and northern ireland'  (6,057 records)
+    US United States   <- 'united states of america'  (2,531 records)
+    AR Argentina       <- 'argentina'  (3,829 records)
+    CN China           <- 'china'  (4,289 records)
+    DK Denmark         <- 'denmark'  (1,926 records)
+    KE Kenya           <- 'kenya'  (1,422 records)
+    MX Mexico          <- 'mexico'  (3,433 records)
+    NG Nigeria         <- 'nigeria'  (787 records)
+    PL Poland          <- 'poland'  (1,724 records)
+    ZA South Africa    <- 'south africa'  (1,541 records)
+    TH Thailand        <- 'thailand'  (632 records)
+    VN Vietnam         <- 'viet nam'  (1,522 records)
+    EU European Union   <- 'european union'  (5,604 records)
+
+  1,340 of 3,657 matched instruments belong to a panel country or the EU; they produce 1,340 country rows, so 0 are listed for more than one of them
+
+  matched instruments by type of text:
+     2,192  Regulation
+     1,194  Legislation
+       194  Policy
+        41  Miscellaneous
+        16  Agreement
+        11  Regulation, Policy
+         7  Constitution
+         2  Legislation, Regulation
+
+  matched instruments by domain:
+     3,123  Livestock
+     1,025  Wild species and ecosystems
+       588  Food and nutrition
+       309  Fisheries and aquaculture
+       242  Agricultural and rural development
+       237  Environment
+       215  Cultivated plants
+       177  Water
+       142  General
+       106  Land and soil
+        97  Forestry
+        67  Waste and hazardous substances
+        35  Sea
+        25  Energy
+        12  Air and atmosphere
+         9  Mineral resources
+
+  in the panel window 2010-2022: 497 instruments across 23 of 24 countries
+
+  per country: total in FAOLEX | before 2010 | 2010-2022 | years with at least one
+    AU Australia          98     51     39   11/13
+    BR Brazil             80     21     29    9/13
+    CA Canada             90     56     34   11/13
+    FR France             57     39     17   10/13
+    DE Germany            63     45     15    8/13
+    IN India              55     38     13    8/13
+    IT Italy              57     26     29   10/13
+    NL Netherlands        35     26      9    5/13
+    NZ New Zealand        27     20      7    4/13
+    KR South Korea         9      3      4    3/13
+    ES Spain             131     82     43   11/13
+    SE Sweden             31     12     18   11/13
+    GB United Kingdom    154     78     64   12/13
+    US United States      30     19     10    4/13
+    AR Argentina          36     13     22   12/13
+    CN China               8      3      5    4/13
+    DK Denmark            65     14     45   10/13
+    KE Kenya              19      4     12    7/13
+    MX Mexico            118     75     41   13/13
+    NG Nigeria            16      6      8    7/13
+    PL Poland             43     24     16    7/13
+    ZA South Africa       33     18     14    6/13
+    TH Thailand            8      1      3    3/13
+    VN Vietnam             4      2      0    0/13
+
+  no instrument in the window at all: VN (Vietnam)
+
+  country-years with at least one instrument: 186/312 (60%)
+
+  of the 497 in the window, 218 are sub-national
+    GB United Kingdom     49   77% of its instruments in the window
+    AU Australia          34   87% of its instruments in the window
+    MX Mexico             32   78% of its instruments in the window
+    CA Canada             31   91% of its instruments in the window
+    BR Brazil             26   90% of its instruments in the window
+    ES Spain              13   30% of its instruments in the window
+    IN India               8   62% of its instruments in the window
+    DE Germany             7   47% of its instruments in the window
+    IT Italy               6   21% of its instruments in the window
+    AR Argentina           5   23% of its instruments in the window
+
+  European Union instruments: 73 in total, 35 in the window. These bind 9 panel countries (DE, DK, ES, FR, GB, IT, NL, PL, SE) and FAOLEX does not count them under those countries. If they are not attributed, those countries are recorded as legislating less than they do; if they are, all nine move together and the layer loses most of its between-country variation among them. The paper has to report the index both ways.
+
+Saved → data/raw/faolex_events.csv  1340 rows x 14 cols
+Saved → data/raw/faolex_totals.csv  1984 rows, the coverage denominator
+
+Retrieved 2026-08-04T16:00:16+00:00 from https://faolex.fao.org/docs/opendata/FAOLEX_All.zip
+==============================================================================

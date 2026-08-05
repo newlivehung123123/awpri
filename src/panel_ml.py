@@ -1,551 +1,550 @@
 """
-AWPRI Panel — ML Model
-======================
-1. PCA — dimensionality reduction + variance explanation
-2. K-Means clustering — country risk archetypes
-3. Random Forest — predict AWPRI from variables (feature importance)
-4. Panel Fixed Effects regression — which variables drive risk change
-5. ARIMA forecasting — project AWPRI to 2030 per country
+AWPRI — multivariate analysis of the rebuilt panel
 
-Outputs saved to data/ml/
+24 countries, 2010 to 2022, 12 variables in three layers. This replaces the
+version written against the published 15-variable dataset, which named eight
+columns that no longer exist and, more seriously, ran two analyses that could
+not have told anyone anything.
+
+The tautology this file used to contain
+---------------------------------------
+AWPRI is the mean of three layer scores, each of which is the mean of its
+variables. It is therefore an exact linear function of the 12 normalised
+columns, with weights 1/12 on each Layer 1 variable, 1/15 on each Layer 2
+variable and 1/9 on each Layer 3 variable. Regressing AWPRI on those 12
+columns returns R-squared of 0.9999999 and recovers those weights to three
+decimal places; the residual is rounding to four decimals in the stored file.
+
+The published pipeline did exactly that twice: once with a random forest,
+reported as feature importance, and once as a within-country fixed-effects OLS,
+reported as which variables drive risk change. Neither estimated anything. A
+variable looked important in those outputs when it sat in a layer with few
+variables in it, because that is where the weight is. The three Layer 3
+variables carry 1/9 each and the five Layer 2 variables carry 1/15 each, so
+Layer 3 was always going to come top. That is where the manuscript's claim about
+a dominant risk driver comes from, and it is a statement about the weighting
+scheme and not about animal welfare.
+
+Both are replaced here by decompositions that say in their names what they are.
+A decomposition of an identity is a legitimate and useful thing to report. A
+regression on an identity is not.
+
+What is kept
+------------
+The correlation structure among the 12 variables, the principal components,
+and the clustering are all descriptions of how the variables covary. Those are
+real findings and none of them depends on AWPRI being predictable.
+
+Clustering is run on the three layer scores and not on the 208-column wide
+file. With 24 countries the wide file has nine times as many columns as rows and
+every pair of points in it is nearly equidistant, so a k-means solution fitted
+there is an artefact of the dimension. The published clustering was run that way.
+
+Projection
+----------
+The published pipeline fitted an ARIMA per country to 13 annual points and
+projected to 2030. A run of 13 points does not identify an ARIMA order, and the
+quantity being projected is min-max normalised within year, so it is a position
+relative to the other 23 countries and not an absolute level: if every
+country improved by the same amount the projected series would be flat. What is
+reported here is an ordinary least squares trend with prediction intervals,
+labelled as an extrapolation of relative position under the assumption that
+nothing changes. It is not a forecast of animal welfare and the paper should not
+call it one.
+
+Regions
+-------
+The published grouping used six ad hoc regions with Australia and New Zealand in
+an "Oceania" category of its own, which the review flagged. This uses the World
+Bank regional classification, in which Australia and New Zealand fall under East
+Asia and Pacific. Six of the seven World Bank regions have at least one country
+in the panel; Middle East and North Africa has none, and the paper should say so
+and not leave it to be noticed.
 """
 
-import os, sys, warnings
-import pandas as pd
-import numpy as np
-import matplotlib
-matplotlib.use('Agg')
-import matplotlib.pyplot as plt
-import matplotlib.cm as cm
+import os
+import sys
+import json
+import logging
+import warnings
 from datetime import datetime
 
-warnings.filterwarnings('ignore')
+import numpy as np
+import pandas as pd
+from scipy import stats
 
-# ── ML libraries ──────────────────────────────────────────────────────────────
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
 from sklearn.preprocessing import StandardScaler
 from sklearn.decomposition import PCA
 from sklearn.cluster import KMeans
-from sklearn.metrics import silhouette_score
-from sklearn.ensemble import RandomForestRegressor, GradientBoostingRegressor
-from sklearn.model_selection import cross_val_score, TimeSeriesSplit
-from sklearn.linear_model import LinearRegression
-import os
-os.environ['LOKY_MAX_CPU_COUNT'] = '1'  # Disable loky for sandbox
-import joblib
+from sklearn.metrics import (silhouette_score, calinski_harabasz_score,
+                             davies_bouldin_score)
+import statsmodels.api as sm
 
-# statsmodels for panel regression and ARIMA
-try:
-    import statsmodels.api as sm
-    from statsmodels.tsa.arima.model import ARIMA
-    from statsmodels.tsa.stattools import adfuller
-    STATSMODELS_OK = True
-except (ImportError, PermissionError) as e:
-    STATSMODELS_OK = False
-    print(f"WARNING: statsmodels unavailable ({type(e).__name__}). Panel regression and ARIMA will be skipped.")
+warnings.filterwarnings("ignore", category=FutureWarning)
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from panel_config import NAMES, ISO2_LIST, YEARS
+from panel_config import NAMES, PANEL_YEARS, PANEL_COUNTRIES
+from panel_meta import REGIONS
+from panel_assemble import (ALL_VARS, SHORT_NAMES, LAYER1_VARS, LAYER2_VARS,
+                            LAYER3_VARS)
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ML_DIR   = os.path.join(BASE_DIR, "data", "ml")
-FIG_DIR  = os.path.join(ML_DIR, "figures")
+ML_DIR = os.path.join(BASE_DIR, "data", "ml")
+FIG_DIR = os.path.join(ML_DIR, "figures")
+NORM_PATH = os.path.join(BASE_DIR, "data", "final", "panel_awpri_normalized.csv")
+LOG_PATH = os.path.join(BASE_DIR, "logs", "panel_ml.log")
 os.makedirs(ML_DIR, exist_ok=True)
 os.makedirs(FIG_DIR, exist_ok=True)
+os.makedirs(os.path.dirname(LOG_PATH), exist_ok=True)
 
-NORM_PATH = os.path.join(BASE_DIR, "data", "final", "panel_awpri_normalized.csv")
-WIDE_PATH = os.path.join(BASE_DIR, "data", "final", "panel_awpri_wide.csv")
+COLS = [SHORT_NAMES[v] for v in ALL_VARS]
+LAYERS = {"L1": LAYER1_VARS, "L2": LAYER2_VARS, "L3": LAYER3_VARS}
+LAYER_OF = {SHORT_NAMES[v]: lab for lab, vs in LAYERS.items() for v in vs}
+LAYER_TITLE = {"L1": "animal-use exposure", "L2": "governance capacity",
+               "L3": "AI amplification"}
+REPORT_YEAR = 2022
+BASE_YEAR = 2010
+PROJECT_TO = 2030
 
-# ── Variable groups ───────────────────────────────────────────────────────────
-TIME_VARYING = [
-    "farmed_animals_per_capita",
-    "aquaculture_pct",
-    "animal_rights_risk",
-    "rule_of_law_risk",
-    "animal_rights_delta_risk",
-    "plant_protein_risk",
-    "civic_space_risk",
-    "civil_liberties_risk",
-    "ai_governance_risk",
-]
+# The weight each variable carries in AWPRI by construction: one third to each
+# layer, split equally within it. These are the numbers a regression of AWPRI on
+# its own components recovers, which is the reason no such regression is run.
+WEIGHTS = {SHORT_NAMES[v]: 1.0 / (3 * len(vs))
+           for lab, vs in LAYERS.items() for v in vs}
 
-TIME_INVARIANT = [
-    "meat_consumption_kg",
-    "public_concern_risk",
-    "ai_aw_research_risk",
-    "ai_sentience_risk",
-    "speciesist_bias_ratio",
-    "patent_intensity",
-]
 
-ALL_VARS = TIME_VARYING + TIME_INVARIANT
 
-# Country region mapping for visualization
-REGIONS = {
-    "AU": "Oceania",   "NZ": "Oceania",
-    "GB": "Europe",    "DE": "Europe",    "FR": "Europe",
-    "NL": "Europe",    "SE": "Europe",    "DK": "Europe",
-    "IT": "Europe",    "ES": "Europe",    "PL": "Europe",
-    "CA": "N.America", "US": "N.America",
-    "BR": "L.America", "AR": "L.America", "MX": "L.America",
-    "CN": "Asia",      "JP": "Asia",      "KR": "Asia",
-    "IN": "Asia",      "TH": "Asia",      "VN": "Asia",
-    "KE": "Africa",    "NG": "Africa",    "ZA": "Africa",
-}
+# force=True because importing panel_assemble configures the root logger first,
+# which would otherwise make this call a no-op and leave the log file empty.
+logging.basicConfig(level=logging.INFO, format="%(message)s", force=True,
+                    handlers=[logging.FileHandler(LOG_PATH, mode="a"),
+                              logging.StreamHandler(sys.stdout)])
+logger = logging.getLogger(__name__)
 
-REGION_COLORS = {
-    "Europe":    "#2196F3",
-    "N.America": "#4CAF50",
-    "L.America": "#FF9800",
-    "Asia":      "#F44336",
-    "Oceania":   "#9C27B0",
-    "Africa":    "#795548",
-}
 
-# ── Load data ─────────────────────────────────────────────────────────────────
+def log(msg):
+    logger.info(msg)
 
-def load_data():
+
+def stars(p):
+    return "***" if p < .001 else "**" if p < .01 else "*" if p < .05 else ""
+
+
+def tier_name(rank, k):
+    """Name the rank-th of k clusters, highest risk first.
+
+    The names have to make sense at whatever k the diagnostics select. Calling
+    the lower of two clusters "higher risk" because it happens to be second,
+    which is what a fixed list of superlatives does, is a labelling artefact
+    that would then appear on the dashboard.
+    """
+    if k == 2:
+        return ["higher risk", "lower risk"][rank]
+    if k == 3:
+        return ["higher risk", "middle", "lower risk"][rank]
+    fixed = ["highest risk", "high risk", "upper middle", "lower middle",
+             "low risk", "lowest risk"]
+    if k <= len(fixed):
+        return (fixed[:k - 1] + [fixed[-1]])[rank]
+    return f"risk tier {rank + 1} of {k}"
+
+
+# ------------------------------------------------------------------- load ----
+
+def load_panel():
     norm = pd.read_csv(NORM_PATH)
-    wide = pd.read_csv(WIDE_PATH)
-    print(f"Loaded norm: {norm.shape} | wide: {wide.shape}")
-    return norm, wide
+    missing = [c for c in COLS if c not in norm.columns]
+    if missing:
+        raise SystemExit(
+            f"{NORM_PATH} does not contain {missing}. This script is written "
+            f"against the rebuilt 12-variable panel; run panel_assemble.py "
+            f"first."
+        )
+    if norm[COLS].isna().any().any():
+        raise SystemExit("the normalised panel has null cells; not analysing it")
+    log(f"  {len(norm)} rows, {norm['country_iso2'].nunique()} countries, "
+        f"{norm['year'].min()} to {norm['year'].max()}, {len(COLS)} variables")
 
-# ── 1. PCA ────────────────────────────────────────────────────────────────────
+    unplaced = [c for c in norm["country_iso2"].unique() if c not in REGIONS]
+    if unplaced:
+        raise SystemExit(f"no World Bank region recorded for {unplaced}")
+    present = sorted(set(REGIONS[c] for c in norm["country_iso2"].unique()))
+    log(f"  World Bank regions represented: {len(present)} of 7 "
+        f"({', '.join(present)}); Middle East & North Africa has no panel country")
+    return norm
+
+
+# ------------------------------------------------- 1. correlation structure ---
+
+def run_correlations(norm):
+    log("\n" + "=" * 74)
+    log("1. CORRELATION STRUCTURE")
+    log("=" * 74)
+    log("  Spearman, 2022 cross-section, n=24. Pairs above |0.6| only: with 66")
+    log("  pairs at n=24 some will clear p<.05 by chance, so the table is read")
+    log("  for structure and not for individual significance.")
+
+    d = norm[norm["year"] == REPORT_YEAR]
+    corr = d[COLS].corr(method="spearman")
+    rows = []
+    for i, a in enumerate(COLS):
+        for b in COLS[i + 1:]:
+            r, p = stats.spearmanr(d[a], d[b])
+            rows.append({"var_a": a, "var_b": b, "layer_a": LAYER_OF[a],
+                         "layer_b": LAYER_OF[b], "spearman": round(r, 4),
+                         "p": round(p, 4), "n": len(d)})
+    tab = pd.DataFrame(rows).sort_values("spearman", key=abs, ascending=False)
+    for _, r in tab[tab["spearman"].abs() > 0.6].iterrows():
+        log(f"    {r['var_a']:30s} {r['var_b']:30s} {r['spearman']:+.3f}"
+            f"{stars(r['p']):3s}  ({r['layer_a']}-{r['layer_b']})")
+
+    within = tab[tab["layer_a"] == tab["layer_b"]]["spearman"].abs().mean()
+    across = tab[tab["layer_a"] != tab["layer_b"]]["spearman"].abs().mean()
+    log(f"\n  mean |rho| within a layer {within:.3f}, across layers {across:.3f}")
+    log("  Layers are meant to group variables that belong together, so the")
+    log("  first number should exceed the second. It is a weak test and the")
+    log("  paper should present it as descriptive.")
+
+    corr.to_csv(os.path.join(ML_DIR, "correlations.csv"))
+    tab.to_csv(os.path.join(ML_DIR, "correlation_pairs.csv"), index=False)
+    return corr
+
+
+# ------------------------------------------------------------------- 2. PCA ---
 
 def run_pca(norm):
-    print("\n" + "="*60)
-    print("1. PRINCIPAL COMPONENT ANALYSIS")
-    print("="*60)
+    log("\n" + "=" * 74)
+    log("2. PRINCIPAL COMPONENTS")
+    log("=" * 74)
 
-    # Use 2022 cross-section for PCA (most recent, all vars available)
-    df_2022 = norm[norm["year"] == 2022][["country_iso2"] + ALL_VARS].copy()
-    df_2022 = df_2022.dropna()
-
-    X = df_2022[ALL_VARS].values
-    countries = df_2022["country_iso2"].values
-
+    d = norm[norm["year"] == REPORT_YEAR].reset_index(drop=True)
     scaler = StandardScaler()
-    X_scaled = scaler.fit_transform(X)
+    X = scaler.fit_transform(d[COLS].values)
+    pca = PCA().fit(X)
+    scores = pca.transform(X)
 
-    # Run PCA
-    pca = PCA()
-    X_pca = pca.fit_transform(X_scaled)
+    ev = pca.explained_variance_ratio_
+    cum = np.cumsum(ev)
+    log(f"  {REPORT_YEAR} cross-section, n={len(d)}, {len(COLS)} standardised "
+        f"variables")
+    for i in range(min(5, len(ev))):
+        log(f"    PC{i+1}: {ev[i]*100:5.1f}%  cumulative {cum[i]*100:5.1f}%")
+    k85 = int(np.argmax(cum > 0.85)) + 1
+    log(f"    {k85} components carry more than 85% of the variance")
+    log("  With 24 observations on 12 variables these proportions are estimated")
+    log("  imprecisely and the paper should not read meaning into a difference")
+    log("  of two or three percentage points between components.")
 
-    # Variance explained
-    var_exp = pca.explained_variance_ratio_
-    cum_var = np.cumsum(var_exp)
+    loadings = pd.DataFrame(pca.components_[:4].T, index=COLS,
+                            columns=[f"PC{i+1}" for i in range(4)])
+    loadings["layer"] = [LAYER_OF[c] for c in COLS]
+    log("\n  PC1 loadings, largest first:")
+    for var in loadings["PC1"].abs().sort_values(ascending=False).index:
+        log(f"    {var:32s} {loadings.loc[var,'PC1']:+.3f}  "
+            f"({LAYER_OF[var]} {LAYER_TITLE[LAYER_OF[var]]})")
+    log("  A component is not a construct. PC1 is named in the paper only if")
+    log("  the variables loading on it share something stateable.")
 
-    print(f"\nVariance explained by component:")
-    n_components = None
-    for i, (v, cv) in enumerate(zip(var_exp, cum_var)):
-        print(f"  PC{i+1}: {v*100:.1f}% (cumulative: {cv*100:.1f}%)")
-        if cv > 0.85 and n_components is None:
-            print(f"  → {i+1} components explain >85% variance")
-            n_components = i + 1
-
-    # Component loadings
-    loadings = pd.DataFrame(
-        pca.components_[:4].T,
-        index=ALL_VARS,
-        columns=[f"PC{i+1}" for i in range(4)]
-    )
-    print(f"\nTop variable loadings on PC1 (dominant risk dimension):")
-    pc1_sorted = loadings["PC1"].abs().sort_values(ascending=False)
-    for var, loading in pc1_sorted.head(6).items():
-        direction = "↑ risk" if loadings.loc[var, "PC1"] > 0 else "↓ risk"
-        print(f"  {var}: {loadings.loc[var, 'PC1']:.3f} ({direction})")
-
-    # Save loadings
     loadings.to_csv(os.path.join(ML_DIR, "pca_loadings.csv"))
+    out = d[["country_iso2", "country_name"]].copy()
+    for i in range(4):
+        out[f"PC{i+1}"] = scores[:, i].round(4)
+    out["region"] = out["country_iso2"].map(REGIONS)
+    out.to_csv(os.path.join(ML_DIR, "pca_scores_2022.csv"), index=False)
 
-    # Plot: scree + biplot
-    fig, axes = plt.subplots(1, 2, figsize=(14, 6))
+    fig, ax = plt.subplots(figsize=(9, 7))
+    ax.scatter(scores[:, 0], scores[:, 1], s=42, c="#333", zorder=3)
+    for i, c in enumerate(d["country_iso2"]):
+        ax.annotate(c, (scores[i, 0], scores[i, 1]), fontsize=8,
+                    xytext=(0, 6), textcoords="offset points", ha="center")
+    ax.axhline(0, color="gray", lw=.5)
+    ax.axvline(0, color="gray", lw=.5)
+    ax.set_xlabel(f"PC1 ({ev[0]*100:.1f}% of variance)")
+    ax.set_ylabel(f"PC2 ({ev[1]*100:.1f}% of variance)")
+    ax.set_title(f"AWPRI variables, principal components, {REPORT_YEAR}")
+    fig.tight_layout()
+    fig.savefig(os.path.join(FIG_DIR, "pca.png"), dpi=150)
+    plt.close(fig)
+    return pca, scaler, loadings
 
-    # Scree plot
-    axes[0].bar(range(1, len(var_exp)+1), var_exp*100, alpha=0.7, color="#2196F3")
-    axes[0].plot(range(1, len(cum_var)+1), cum_var*100, "r-o", markersize=4)
-    axes[0].axhline(85, color="gray", linestyle="--", alpha=0.5, label="85% threshold")
-    axes[0].set_xlabel("Principal Component")
-    axes[0].set_ylabel("Variance Explained (%)")
-    axes[0].set_title("PCA Scree Plot")
-    axes[0].legend()
 
-    # PC1 vs PC2 scatter
-    region_colors = [REGION_COLORS[REGIONS[c]] for c in countries]
-    scatter = axes[1].scatter(X_pca[:, 0], X_pca[:, 1], c=region_colors, s=120, zorder=5)
-    for i, iso2 in enumerate(countries):
-        axes[1].annotate(iso2, (X_pca[i, 0], X_pca[i, 1]),
-                        fontsize=8, ha="center", va="bottom", xytext=(0, 5),
-                        textcoords="offset points")
-    # Legend
-    for region, color in REGION_COLORS.items():
-        axes[1].scatter([], [], c=color, label=region, s=60)
-    axes[1].legend(fontsize=8, loc="upper right")
-    axes[1].set_xlabel(f"PC1 ({var_exp[0]*100:.1f}% variance)")
-    axes[1].set_ylabel(f"PC2 ({var_exp[1]*100:.1f}% variance)")
-    axes[1].set_title("Countries in PCA Space (2022)")
-    axes[1].axhline(0, color="gray", alpha=0.3)
-    axes[1].axvline(0, color="gray", alpha=0.3)
+# ------------------------------------------------------------ 3. clustering ---
 
-    plt.tight_layout()
-    plt.savefig(os.path.join(FIG_DIR, "pca.png"), dpi=150, bbox_inches="tight")
-    plt.close()
-    print(f"\nPCA figure saved → data/ml/figures/pca.png")
+def run_clustering(norm):
+    log("\n" + "=" * 74)
+    log("3. CLUSTERING ON THE LAYER SCORES")
+    log("=" * 74)
+    log("  Three dimensions, 24 points. The published version clustered on the")
+    log("  wide file, which has more columns than countries.")
 
-    # Save PCA scores
-    pca_scores = pd.DataFrame(X_pca[:, :4],
-                               columns=[f"PC{i+1}" for i in range(4)])
-    pca_scores.insert(0, "country_iso2", countries)
-    pca_scores.to_csv(os.path.join(ML_DIR, "pca_scores_2022.csv"), index=False)
+    d = norm[norm["year"] == REPORT_YEAR].reset_index(drop=True)
+    X = d[["L1_score", "L2_score", "L3_score"]].values
 
-    return pca, scaler, X_pca, countries, n_components
-
-# ── 2. K-Means Clustering ─────────────────────────────────────────────────────
-
-def run_clustering(norm, pca, scaler):
-    print("\n" + "="*60)
-    print("2. K-MEANS CLUSTERING — RISK ARCHETYPES")
-    print("="*60)
-
-    df_2022 = norm[norm["year"] == 2022][["country_iso2"] + ALL_VARS].dropna()
-    X = df_2022[ALL_VARS].values
-    countries = df_2022["country_iso2"].values
-    X_scaled = scaler.transform(X)
-    X_pca = pca.transform(X_scaled)[:, :4]
-
-    # Find optimal k using silhouette score
-    sil_scores = {}
+    log("\n  k   silhouette  Calinski-Harabasz  Davies-Bouldin")
+    diag = {}
     for k in range(2, 8):
-        km = KMeans(n_clusters=k, random_state=42, n_init=20)
-        labels = km.fit_predict(X_pca)
-        sil_scores[k] = silhouette_score(X_pca, labels)
-        print(f"  k={k}: silhouette={sil_scores[k]:.4f}")
+        lab = KMeans(n_clusters=k, random_state=42, n_init=50).fit_predict(X)
+        diag[k] = (silhouette_score(X, lab), calinski_harabasz_score(X, lab),
+                   davies_bouldin_score(X, lab))
+        log(f"  {k}   {diag[k][0]:10.4f}  {diag[k][1]:17.2f}  {diag[k][2]:14.3f}")
+    best_k = max(diag, key=lambda k: diag[k][0])
+    log(f"\n  highest silhouette at k={best_k} ({diag[best_k][0]:.4f})")
+    log("  Silhouette selects k mechanically. With 24 points a solution at one k")
+    log("  is rarely much better than at the next, and the paper should report")
+    log("  the whole column and not only the winner.")
 
-    best_k = max(sil_scores, key=sil_scores.get)
-    print(f"\nOptimal k={best_k} (silhouette={sil_scores[best_k]:.4f})")
+    km = KMeans(n_clusters=best_k, random_state=42, n_init=50).fit(X)
+    d["cluster"] = km.labels_
 
-    # Fit final model
-    km_final = KMeans(n_clusters=best_k, random_state=42, n_init=20)
-    labels = km_final.fit_predict(X_pca)
+    order = (d.groupby("cluster")["AWPRI_score"].mean()
+             .sort_values(ascending=False).index.tolist())
+    names = {cid: tier_name(i, best_k) for i, cid in enumerate(order)}
+    d["risk_archetype"] = d["cluster"].map(names)
 
-    # Cluster profiles
-    df_2022 = df_2022.copy()
-    df_2022["cluster"] = labels
-    df_2022["AWPRI_score"] = norm[norm["year"]==2022]["AWPRI_score"].values
+    log("")
+    for cid in order:
+        g = d[d["cluster"] == cid]
+        log(f"  {names[cid]:14s} n={len(g)}  AWPRI {g['AWPRI_score'].mean():.3f}"
+            f"  L1 {g['L1_score'].mean():.3f}  L2 {g['L2_score'].mean():.3f}"
+            f"  L3 {g['L3_score'].mean():.3f}")
+        log(f"                 {', '.join(sorted(g['country_iso2']))}")
 
-    print(f"\nCluster profiles (mean AWPRI score):")
-    cluster_means = df_2022.groupby("cluster")["AWPRI_score"].agg(["mean","count"])
-    cluster_means = cluster_means.sort_values("mean", ascending=False)
+    out = d[["country_iso2", "country_name", "cluster", "risk_archetype",
+             "AWPRI_score", "L1_score", "L2_score", "L3_score"]].copy()
+    out["region"] = out["country_iso2"].map(REGIONS)
+    out.to_csv(os.path.join(ML_DIR, "clusters_2022.csv"), index=False)
 
-    # Label clusters by risk level
-    cluster_labels = {}
-    risk_levels = ["Critical Risk", "High Risk", "Moderate Risk", "Lower Risk", "Minimal Risk"]
-    for i, (cluster_id, row) in enumerate(cluster_means.iterrows()):
-        label = risk_levels[min(i, len(risk_levels)-1)]
-        cluster_labels[cluster_id] = label
-        countries_in = df_2022[df_2022["cluster"]==cluster_id]["country_iso2"].tolist()
-        print(f"  Cluster {cluster_id} — {label}: AWPRI={row['mean']:.3f} | {countries_in}")
+    with open(os.path.join(ML_DIR, "cluster_diagnostics.json"), "w") as fh:
+        json.dump({"k_selected": best_k, "n": len(d),
+                   "features": ["L1_score", "L2_score", "L3_score"],
+                   "by_k": {str(k): {"silhouette": round(v[0], 4),
+                                     "calinski_harabasz": round(v[1], 3),
+                                     "davies_bouldin": round(v[2], 4)}
+                            for k, v in diag.items()}}, fh, indent=2)
+    return d, best_k
 
-    df_2022["risk_archetype"] = df_2022["cluster"].map(cluster_labels)
 
-    # Save clustering results
-    cluster_out = df_2022[["country_iso2", "cluster", "risk_archetype", "AWPRI_score"]].copy()
-    cluster_out["country_name"] = cluster_out["country_iso2"].map(NAMES)
-    cluster_out.to_csv(os.path.join(ML_DIR, "clusters_2022.csv"), index=False)
+# ---------------------------------------------- 4. contribution to the level ---
 
-    # Plot clusters
-    X_pca_full = pca.transform(scaler.transform(X))[:, :2]
-    colors = cm.Set1(np.linspace(0, 0.8, best_k))
+def run_contributions(norm):
+    """What the random forest was doing, done honestly and named correctly."""
+    log("\n" + "=" * 74)
+    log("4. WHERE THE CROSS-COUNTRY SPREAD COMES FROM")
+    log("=" * 74)
+    log("  AWPRI is a weighted sum of the 12 variables, so the covariance")
+    log("  of AWPRI with itself decomposes exactly: each variable's share is")
+    log("  w_i * cov(x_i, AWPRI) / var(AWPRI), and the shares sum to one. This")
+    log("  is arithmetic, not estimation. It says which variables the spread in")
+    log("  the index comes from, which is a real and reportable thing, and it")
+    log("  does not say that those variables cause anything.")
 
-    fig, ax = plt.subplots(figsize=(12, 8))
-    for cluster_id in range(best_k):
-        mask = labels == cluster_id
-        ax.scatter(X_pca_full[mask, 0], X_pca_full[mask, 1],
-                  c=[colors[cluster_id]], s=150, label=cluster_labels[cluster_id],
-                  zorder=5, edgecolors="white", linewidth=1)
-        for i in np.where(mask)[0]:
-            ax.annotate(countries[i], (X_pca_full[i, 0], X_pca_full[i, 1]),
-                       fontsize=9, ha="center", va="bottom",
-                       xytext=(0, 6), textcoords="offset points")
+    d = norm[norm["year"] == REPORT_YEAR]
+    y = d["AWPRI_score"]
+    vy = y.var(ddof=0)
+    rows = []
+    for col in COLS:
+        w = WEIGHTS[col]
+        share = w * np.cov(d[col], y, ddof=0)[0, 1] / vy
+        rows.append({"variable": col, "layer": LAYER_OF[col],
+                     "construction_weight": round(w, 4),
+                     "sd_across_countries": round(d[col].std(ddof=0), 4),
+                     "variance_share": round(share, 4)})
+    tab = pd.DataFrame(rows).sort_values("variance_share", ascending=False)
+    log(f"\n  {REPORT_YEAR}, n={len(d)}, shares sum to "
+        f"{tab['variance_share'].sum():.4f}")
+    log(f"  {'variable':32s} {'layer':6s} {'weight':>8s} {'sd':>7s} {'share':>8s}")
+    for _, r in tab.iterrows():
+        log(f"  {r['variable']:32s} {r['layer']:6s} "
+            f"{r['construction_weight']:8.4f} {r['sd_across_countries']:7.3f} "
+            f"{r['variance_share']:8.4f}")
 
-    ax.set_xlabel("PC1 (Governance & Welfare Capacity)")
-    ax.set_ylabel("PC2 (Agricultural Intensity)")
-    ax.set_title("AWPRI Country Risk Archetypes — K-Means Clustering (2022)")
-    ax.legend(loc="upper right", fontsize=9)
-    ax.axhline(0, color="gray", alpha=0.3)
-    ax.axvline(0, color="gray", alpha=0.3)
-    plt.tight_layout()
-    plt.savefig(os.path.join(FIG_DIR, "clusters.png"), dpi=150, bbox_inches="tight")
-    plt.close()
-    print(f"\nClustering figure saved → data/ml/figures/clusters.png")
+    lay = tab.groupby("layer")["variance_share"].sum()
+    log("\n  by layer:")
+    for lab in ["L1", "L2", "L3"]:
+        log(f"    {lab} {LAYER_TITLE[lab]:22s} {lay.get(lab, 0):.4f}")
+    log("  Each layer takes one third of the weight by construction. A layer")
+    log("  whose share exceeds a third does so because its variables spread the")
+    log("  countries out more, not because it was weighted more heavily.")
 
-    # Save model
-    joblib.dump(km_final, os.path.join(ML_DIR, "kmeans_model.pkl"))
-    joblib.dump({"pca": pca, "scaler": scaler, "cluster_labels": cluster_labels,
-                 "best_k": best_k, "all_vars": ALL_VARS},
-                os.path.join(ML_DIR, "model_metadata.pkl"))
+    tab.to_csv(os.path.join(ML_DIR, "variable_contributions.csv"), index=False)
+    lay.round(4).to_csv(os.path.join(ML_DIR, "layer_contributions_2022.csv"))
 
-    return km_final, labels, cluster_labels, df_2022
+    fig, ax = plt.subplots(figsize=(9, 6))
+    cmap = {"L1": "#4a4a4a", "L2": "#8a8a8a", "L3": "#c4c4c4"}
+    t = tab.iloc[::-1]
+    ax.barh(range(len(t)), t["variance_share"],
+            color=[cmap[l] for l in t["layer"]], edgecolor="white")
+    ax.set_yticks(range(len(t)))
+    ax.set_yticklabels(t["variable"], fontsize=8)
+    ax.set_xlabel(f"share of the cross-country variance of AWPRI, {REPORT_YEAR}")
+    ax.set_title("Decomposition of the index, not an estimated importance")
+    fig.tight_layout()
+    fig.savefig(os.path.join(FIG_DIR, "variable_contributions.png"), dpi=150)
+    plt.close(fig)
+    return tab
 
-# ── 3. Random Forest — Feature Importance ────────────────────────────────────
 
-def run_random_forest(norm):
-    print("\n" + "="*60)
-    print("3. RANDOM FOREST — FEATURE IMPORTANCE")
-    print("="*60)
+# ---------------------------------------------- 5. contribution to the change ---
 
-    # Use full panel (all years, all countries)
-    df = norm[["country_iso2", "year"] + ALL_VARS + ["AWPRI_score"]].dropna()
+def run_change_decomposition(norm):
+    """What the fixed-effects regression was doing, done honestly."""
+    log("\n" + "=" * 74)
+    log(f"5. WHAT MOVED EACH COUNTRY, {BASE_YEAR} TO {REPORT_YEAR}")
+    log("=" * 74)
+    log("  Same identity, applied within a country over time. The change in")
+    log("  AWPRI is the weighted sum of the changes in the 12 variables, so")
+    log("  the contributions add up to the change exactly. A fixed-effects")
+    log("  regression of AWPRI on these variables returns this and calls it an")
+    log("  estimate; it is not one.")
 
-    X = df[ALL_VARS].values
-    y = df["AWPRI_score"].values
+    a = norm[norm["year"] == BASE_YEAR].set_index("country_iso2")
+    b = norm[norm["year"] == REPORT_YEAR].set_index("country_iso2")
+    rows = []
+    for c in PANEL_COUNTRIES:
+        delta = {col: WEIGHTS[col] * (b.loc[c, col] - a.loc[c, col])
+                 for col in COLS}
+        total = b.loc[c, "AWPRI_score"] - a.loc[c, "AWPRI_score"]
+        check = sum(delta.values())
+        top = max(delta, key=lambda k: abs(delta[k]))
+        rows.append({"country_iso2": c, "country_name": NAMES[c],
+                     "region": REGIONS[c],
+                     f"AWPRI_{BASE_YEAR}": round(a.loc[c, "AWPRI_score"], 4),
+                     f"AWPRI_{REPORT_YEAR}": round(b.loc[c, "AWPRI_score"], 4),
+                     "change": round(total, 4),
+                     "sum_of_contributions": round(check, 4),
+                     "largest_contributor": top,
+                     "largest_contribution": round(delta[top], 4),
+                     **{f"d_{k}": round(v, 4) for k, v in delta.items()}})
+    tab = pd.DataFrame(rows).sort_values("change", ascending=False)
 
-    # Time-series cross-validation
-    tscv = TimeSeriesSplit(n_splits=5)
+    gap = (tab["change"] - tab["sum_of_contributions"]).abs().max()
+    log(f"\n  contributions reconstruct the change to {gap:.4f} (rounding)")
+    log(f"  {'country':16s} {'change':>8s}  largest single contributor")
+    for _, r in tab.iterrows():
+        log(f"  {r['country_name']:16s} {r['change']:+8.4f}  "
+            f"{r['largest_contributor']} ({r['largest_contribution']:+.4f})")
 
-    rf = RandomForestRegressor(
-        n_estimators=500,
-        max_depth=6,
-        min_samples_leaf=5,
-        random_state=42,
-        n_jobs=1  # Disable parallel processing for sandbox compatibility
-    )
+    counts = tab["largest_contributor"].value_counts()
+    log("\n  how often each variable is the largest mover:")
+    for var, n in counts.items():
+        log(f"    {var:32s} {n:2d} of {len(tab)}")
+    log("  Within-year normalisation means every change is relative. A country")
+    log("  can rise here while improving in absolute terms, if others improved")
+    log("  faster. The paper has to say this wherever a change is interpreted.")
 
-    cv_scores = cross_val_score(rf, X, y, cv=tscv, scoring="r2")
-    print(f"  Cross-validated R²: {cv_scores.mean():.4f} ± {cv_scores.std():.4f}")
+    tab.to_csv(os.path.join(ML_DIR, "change_decomposition.csv"), index=False)
+    return tab
 
-    # Fit on full data for feature importance
-    rf.fit(X, y)
-    importances = pd.Series(rf.feature_importances_, index=ALL_VARS)
-    importances = importances.sort_values(ascending=False)
 
-    print(f"\nFeature importance ranking:")
-    for var, imp in importances.items():
-        bar = "█" * int(imp * 100)
-        tv = "TV" if var in TIME_VARYING else "TI"
-        print(f"  [{tv}] {var}: {imp:.4f} {bar}")
+# ------------------------------------------------------------ 6. projection ---
 
-    # Save
-    importances.to_csv(os.path.join(ML_DIR, "feature_importance.csv"), header=["importance"])
-    joblib.dump(rf, os.path.join(ML_DIR, "rf_model.pkl"))
+def run_projection(norm):
+    log("\n" + "=" * 74)
+    log(f"6. TREND EXTRAPOLATION TO {PROJECT_TO}")
+    log("=" * 74)
+    log("  OLS on year, per country, 13 points each, with 95% prediction")
+    log("  intervals. This is an extrapolation of relative position on the")
+    log("  assumption that nothing changes, and it is reported as one. It is")
+    log("  not a forecast of animal welfare and the word forecast is avoided.")
 
-    # Plot
-    fig, ax = plt.subplots(figsize=(10, 7))
-    colors = ["#2196F3" if v in TIME_VARYING else "#FF9800" for v in importances.index]
-    bars = ax.barh(range(len(importances)), importances.values, color=colors, alpha=0.85)
-    ax.set_yticks(range(len(importances)))
-    ax.set_yticklabels(importances.index, fontsize=9)
-    ax.set_xlabel("Feature Importance (Random Forest)")
-    ax.set_title("AWPRI Variable Importance\n(Blue=Time-varying, Orange=Time-invariant)")
-    ax.invert_yaxis()
-    for bar, val in zip(bars, importances.values):
-        ax.text(val + 0.002, bar.get_y() + bar.get_height()/2,
-               f"{val:.3f}", va="center", fontsize=8)
-    plt.tight_layout()
-    plt.savefig(os.path.join(FIG_DIR, "feature_importance.png"), dpi=150, bbox_inches="tight")
-    plt.close()
-    print(f"\nFeature importance figure saved → data/ml/figures/feature_importance.png")
+    years = np.array(PANEL_YEARS, dtype=float)
+    future = np.arange(REPORT_YEAR + 1, PROJECT_TO + 1, dtype=float)
+    rows, sig = [], 0
+    for c in PANEL_COUNTRIES:
+        s = (norm[norm["country_iso2"] == c].sort_values("year")
+             ["AWPRI_score"].values)
+        X = sm.add_constant(years)
+        fit = sm.OLS(s, X).fit()
+        slope, p = fit.params[1], fit.pvalues[1]
+        if p < 0.05:
+            sig += 1
+        pred = fit.get_prediction(sm.add_constant(future))
+        mean = pred.predicted_mean
+        lo, hi = pred.conf_int(obs=True).T
+        for i, yr in enumerate(future):
+            rows.append({"country_iso2": c, "country_name": NAMES[c],
+                         "region": REGIONS[c], "year": int(yr),
+                         "projected": round(float(np.clip(mean[i], 0, 1)), 4),
+                         "lower_95": round(float(np.clip(lo[i], 0, 1)), 4),
+                         "upper_95": round(float(np.clip(hi[i], 0, 1)), 4),
+                         "slope_per_year": round(float(slope), 5),
+                         "slope_p": round(float(p), 4),
+                         "r_squared": round(float(fit.rsquared), 4),
+                         "method": "OLS linear trend, 2010-2022"})
+    proj = pd.DataFrame(rows)
 
-    return rf, importances
+    end = proj[proj["year"] == PROJECT_TO].sort_values("projected",
+                                                       ascending=False)
+    log(f"\n  {sig} of {len(PANEL_COUNTRIES)} countries have a trend "
+        f"significantly different from zero at p<.05")
+    log(f"\n  {PROJECT_TO}, highest projected first, with the interval:")
+    for _, r in end.iterrows():
+        width = r["upper_95"] - r["lower_95"]
+        log(f"  {r['country_name']:16s} {r['projected']:.3f}  "
+            f"[{r['lower_95']:.3f}, {r['upper_95']:.3f}]  width {width:.3f}"
+            f"  slope {r['slope_per_year']:+.5f}{stars(r['slope_p'])}")
+    log(f"\n  median interval width {(end['upper_95']-end['lower_95']).median():.3f}"
+        f" on a scale of 0 to 1. Intervals this wide are the finding: eight")
+    log("  years out, the trend does not separate most of these countries.")
 
-# ── 4. Panel Fixed Effects Regression ────────────────────────────────────────
+    proj.to_csv(os.path.join(ML_DIR, "projection_2030.csv"), index=False)
 
-def run_panel_regression(norm):
-    print("\n" + "="*60)
-    print("4. PANEL FIXED EFFECTS REGRESSION")
-    print("="*60)
+    fig, ax = plt.subplots(figsize=(11, 7))
+    for c in PANEL_COUNTRIES:
+        h = norm[norm["country_iso2"] == c].sort_values("year")
+        f = proj[proj["country_iso2"] == c]
+        ax.plot(h["year"], h["AWPRI_score"], color="#999", lw=.8, alpha=.8)
+        ax.plot(f["year"], f["projected"], color="#333", lw=.8, ls="--")
+        ax.fill_between(f["year"], f["lower_95"], f["upper_95"],
+                        color="#bbb", alpha=.12, lw=0)
+        ax.annotate(c, (PROJECT_TO, f["projected"].iloc[-1]), fontsize=7,
+                    xytext=(3, 0), textcoords="offset points", va="center")
+    ax.axvline(REPORT_YEAR, color="#666", lw=.6)
+    ax.set_xlabel("year")
+    ax.set_ylabel("AWPRI, relative position within the panel")
+    ax.set_title(f"Observed {BASE_YEAR}-{REPORT_YEAR}, "
+                 f"linear extrapolation to {PROJECT_TO} with 95% intervals")
+    fig.tight_layout()
+    fig.savefig(os.path.join(FIG_DIR, "projection_2030.png"), dpi=150)
+    plt.close(fig)
+    return proj
 
-    if not STATSMODELS_OK:
-        print("  SKIPPED — statsmodels not available")
-        return None
 
-    df = norm[["country_iso2", "year"] + TIME_VARYING + ["AWPRI_score"]].dropna().copy()
-
-    # Demean within country (within-estimator = fixed effects)
-    df_fe = df.copy()
-    for col in TIME_VARYING + ["AWPRI_score"]:
-        country_means = df_fe.groupby("country_iso2")[col].transform("mean")
-        df_fe[f"{col}_dm"] = df_fe[col] - country_means
-
-    y = df_fe["AWPRI_score_dm"].values
-    X_cols = [f"{v}_dm" for v in TIME_VARYING]
-    X = sm.add_constant(df_fe[X_cols].values)
-
-    model = sm.OLS(y, X).fit(cov_type="HC3")
-
-    print(f"\n  Fixed Effects OLS Results:")
-    print(f"  R² (within): {model.rsquared:.4f}")
-    print(f"  N observations: {len(y)}")
-    print(f"\n  Coefficients (demeaned):")
-    for i, var in enumerate(TIME_VARYING):
-        coef = model.params[i+1]
-        pval = model.pvalues[i+1]
-        sig = "***" if pval < 0.01 else "**" if pval < 0.05 else "*" if pval < 0.1 else ""
-        direction = "↑ risk" if coef > 0 else "↓ risk"
-        print(f"  {var}: β={coef:.4f} p={pval:.3f} {sig} ({direction})")
-
-    # Save results
-    results_df = pd.DataFrame({
-        "variable": TIME_VARYING,
-        "coefficient": model.params[1:],
-        "p_value": model.pvalues[1:],
-        "significant": model.pvalues[1:] < 0.05
-    })
-    results_df.to_csv(os.path.join(ML_DIR, "panel_regression.csv"), index=False)
-
-    return model
-
-# ── 5. ARIMA Forecasting to 2030 ─────────────────────────────────────────────
-
-def run_forecasting(norm):
-    print("\n" + "="*60)
-    print("5. ARIMA FORECASTING TO 2030")
-    print("="*60)
-
-    if not STATSMODELS_OK:
-        print("  SKIPPED — statsmodels not available")
-        return None
-
-    forecast_years = list(range(2023, 2031))
-    all_forecasts = []
-
-    fig, axes = plt.subplots(5, 5, figsize=(22, 18))
-    axes_flat = axes.flatten()
-
-    for idx, iso2 in enumerate(ISO2_LIST):
-        country_data = norm[norm["country_iso2"] == iso2].sort_values("year")
-        ts = country_data["AWPRI_score"].values
-        years = country_data["year"].values
-
-        ax = axes_flat[idx]
-
-        try:
-            # Test stationarity
-            adf_result = adfuller(ts, autolag="AIC")
-            is_stationary = adf_result[1] < 0.05
-            d = 0 if is_stationary else 1
-
-            # Fit ARIMA
-            model = ARIMA(ts, order=(1, d, 1))
-            fitted = model.fit()
-            forecast = fitted.forecast(steps=len(forecast_years))
-            conf_int = fitted.get_forecast(steps=len(forecast_years)).conf_int()
-
-            # Clamp forecasts to [0,1]
-            forecast = np.clip(forecast, 0, 1)
-            lower = np.clip(conf_int.iloc[:, 0].values, 0, 1)
-            upper = np.clip(conf_int.iloc[:, 1].values, 0, 1)
-
-            # Direction
-            trend = "↑" if forecast[-1] > ts[-1] else "↓"
-            change = forecast[-1] - ts[-1]
-
-            print(f"  {iso2}: 2022={ts[-1]:.3f} → 2030={forecast[-1]:.3f} "
-                  f"({trend}{abs(change):.3f}) ARIMA(1,{d},1)")
-
-            for yr, fc in zip(forecast_years, forecast):
-                all_forecasts.append({
-                    "country_iso2": iso2,
-                    "country_name": NAMES[iso2],
-                    "year": yr,
-                    "AWPRI_forecast": round(fc, 4),
-                    "lower_95": round(lower[forecast_years.index(yr)], 4),
-                    "upper_95": round(upper[forecast_years.index(yr)], 4),
-                    "trend": trend,
-                })
-
-            # Plot
-            ax.plot(years, ts, "b-o", markersize=3, linewidth=1.5, label="Historical")
-            ax.plot(forecast_years, forecast, "r--o", markersize=3,
-                   linewidth=1.5, label="Forecast")
-            ax.fill_between(forecast_years, lower, upper, alpha=0.2, color="red")
-            ax.axvline(2022, color="gray", linestyle=":", alpha=0.5)
-
-        except Exception as e:
-            print(f"  {iso2}: ARIMA failed ({e}) — using linear trend")
-            # Fallback: linear trend
-            z = np.polyfit(range(len(ts)), ts, 1)
-            p = np.poly1d(z)
-            forecast = np.clip([p(len(ts) + i) for i in range(len(forecast_years))], 0, 1)
-            ax.plot(years, ts, "b-o", markersize=3, linewidth=1.5)
-            ax.plot(forecast_years, forecast, "r--", linewidth=1.5)
-            for yr, fc in zip(forecast_years, forecast):
-                all_forecasts.append({
-                    "country_iso2": iso2,
-                    "country_name": NAMES[iso2],
-                    "year": yr,
-                    "AWPRI_forecast": round(fc, 4),
-                    "lower_95": round(max(0, fc - 0.05), 4),
-                    "upper_95": round(min(1, fc + 0.05), 4),
-                    "trend": "↑" if forecast[-1] > ts[-1] else "↓",
-                })
-
-        ax.set_title(f"{iso2} — {NAMES[iso2]}", fontsize=8, fontweight="bold")
-        ax.set_ylim(0, 1)
-        ax.tick_params(labelsize=6)
-        ax.grid(alpha=0.3)
-
-    plt.suptitle("AWPRI Forecasts to 2030 — All 25 Countries", fontsize=14, fontweight="bold")
-    plt.tight_layout()
-    plt.savefig(os.path.join(FIG_DIR, "forecasts_2030.png"), dpi=150, bbox_inches="tight")
-    plt.close()
-
-    # Save forecast data
-    forecast_df = pd.DataFrame(all_forecasts)
-    forecast_df.to_csv(os.path.join(ML_DIR, "forecasts_2030.csv"), index=False)
-    print(f"\nForecasting figures saved → data/ml/figures/forecasts_2030.png")
-    print(f"Forecast data saved → data/ml/forecasts_2030.csv")
-
-    # Print 2030 leaderboard
-    f2030 = forecast_df[forecast_df["year"] == 2030].sort_values(
-        "AWPRI_forecast", ascending=False).reset_index(drop=True)
-    f2030.index += 1
-    print(f"\n2030 Projected Rankings:")
-    for i, r in f2030.iterrows():
-        print(f"  {i:2d}. {r['country_iso2']} {r['AWPRI_forecast']:.4f} {r['trend']}")
-
-    return forecast_df
-
-# ── Main ──────────────────────────────────────────────────────────────────────
+# -------------------------------------------------------------------- main ---
 
 def main():
-    print("="*60)
-    print(f"AWPRI ML MODEL — {datetime.now().isoformat()}")
-    print("="*60)
+    log("=" * 74)
+    log(f"AWPRI multivariate analysis  {datetime.now():%Y-%m-%d %H:%M:%S}")
+    log("=" * 74)
+    norm = load_panel()
 
-    norm, wide = load_data()
+    run_correlations(norm)
+    run_pca(norm)
+    clusters, best_k = run_clustering(norm)
+    run_contributions(norm)
+    run_change_decomposition(norm)
+    run_projection(norm)
 
-    # 1. PCA
-    pca, scaler, X_pca, countries, n_components = run_pca(norm)
+    log("\n" + "=" * 74)
+    log("written to data/ml/")
+    for f in ["correlations.csv", "correlation_pairs.csv", "pca_loadings.csv",
+              "pca_scores_2022.csv", "clusters_2022.csv",
+              "cluster_diagnostics.json", "variable_contributions.csv",
+              "layer_contributions_2022.csv", "change_decomposition.csv",
+              "projection_2030.csv"]:
+        p = os.path.join(ML_DIR, f)
+        log(f"  {f:32s} {os.path.getsize(p):>8,d} bytes")
+    log("\n  files the published pipeline wrote and this one does not:")
+    log("    feature_importance.csv, rf_model.pkl, panel_regression.csv")
+    log("      the two tautologies, replaced by variable_contributions.csv and")
+    log("      change_decomposition.csv")
+    log("    forecasts_2030.csv, kmeans_model.pkl, model_metadata.pkl")
+    log("      replaced by projection_2030.csv and cluster_diagnostics.json")
 
-    # 2. Clustering
-    km_model, labels, cluster_labels, cluster_df = run_clustering(norm, pca, scaler)
-
-    # 3. Random Forest
-    rf_model, importances = run_random_forest(norm)
-
-    # 4. Panel regression
-    panel_model = run_panel_regression(norm)
-
-    # 5. Forecasting
-    forecast_df = run_forecasting(norm)
-
-    print("\n" + "="*60)
-    print("ML MODEL COMPLETE")
-    print(f"Outputs saved to: data/ml/")
-    print("  pca_loadings.csv")
-    print("  pca_scores_2022.csv")
-    print("  clusters_2022.csv")
-    print("  feature_importance.csv")
-    print("  panel_regression.csv")
-    print("  forecasts_2030.csv")
-    print("  kmeans_model.pkl")
-    print("  rf_model.pkl")
-    print("  model_metadata.pkl")
-    print("  figures/pca.png")
-    print("  figures/clusters.png")
-    print("  figures/feature_importance.png")
-    print("  figures/forecasts_2030.png")
-    print("="*60)
 
 if __name__ == "__main__":
     main()

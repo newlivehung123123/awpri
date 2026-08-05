@@ -1,201 +1,242 @@
 """
-AWPRI Panel — Layer 3: AI Amplification (Annual 2004-2022)
+AWPRI Panel — Layer 3 (annual)
 
-VAR_11: ai_governance_aw_risk         (hardcoded binary, extended annually)
-VAR_12: ai_aw_research_risk           (OpenAlex annual counts, risk-inverted)
-VAR_13: ai_sentience_research_risk    (OpenAlex annual counts, risk-inverted)
-VAR_14: speciesist_bias_ratio         (OpenAlex annual ratio)
-VAR_15: livestock_ai_patent_intensity (EPO/fallback annual, per GDP)
+VAR_12: ai_research_intensity_pct                   OpenAlex
+VAR_13: precision_agriculture_intensity_per_10k     OpenAlex
+VAR_14: animal_welfare_research_intensity_per_10k   OpenAlex, protective
+
+Built from the counts in data/raw/openalex_counts.csv, which src/collect_openalex.py
+retrieves. No value in this file is generated, scaled, extrapolated or assumed.
+
+What this replaces, and why
+---------------------------
+The version that produced the published dataset called no API at all. VAR_12 to
+VAR_15 were 2022 figures typed into the script and scaled backwards by a fixed
+compound rate, 15 per cent a year for the research variables and 20 per cent for
+patents. Every country therefore had a year-on-year ratio of exactly 1.15 or
+1.20, and within-country movement in the layer score correlated 1.0000 with
+VAR_11 alone, because VAR_11 was the only variable in the layer that moved
+independently. The layer had a time dimension only in the sense that it had a
+year column.
+
+VAR_11 is withdrawn. It was meant to record whether a country's national AI
+governance framework extends to non-human stakeholders. The OECD.AI keyword
+search run on 2026-03-03 returned zero matches for all 25 countries across
+"animal", "welfare", "sentience", "non-human", "livestock" and "species". That
+result is worth reporting and the paper should report it, but it is a constant:
+a variable that takes the same value everywhere shifts every country's score by
+the same amount and can carry no information about differences between them. The
+script rescued its variance by recoding to whether a national AI strategy exists
+at all, from a dictionary typed by hand, which measures the maturity of a
+country's technology policy and nothing about animals. OECD.AI publishes
+initiative start years but offers no export or API, so even the recoded variable
+has no reproducible provenance.
+
+VAR_15 is withdrawn. Livestock AI patent intensity has no accessible source. EPO
+OPS and PATSTAT both require credentials, Google Patents needs a billed BigQuery
+project, and PATENTSCOPE has no API. The published series was a dictionary of
+2022 counts divided by a single 2022 GDP figure and scaled backwards at 20 per
+cent a year. VAR_13 now carries what the patent variable was meant to carry: how
+much of a country's research effort goes into agricultural automation.
+
+The direct construct is not measurable
+--------------------------------------
+The obvious variable is the intersection: papers about AI applied to animal
+welfare. It was queried first. For the United Kingdom, the most productive
+country in the panel on this topic, '"animal welfare" AND ("machine learning" OR
+"artificial intelligence")' returns 0 0 0 0 0 0 1 0 2 1 2 2 7 for 2010 to 2022.
+Denmark, New Zealand, Kenya, Nigeria, Viet Nam and Thailand return zero in both
+2015 and 2020. An indicator built on those counts is zero in most cells and noise
+in the rest. So the layer measures the two capacities separately and lets the
+relationship between them do the work: how much a country is building
+agricultural automation, against how much it is studying the welfare of the
+animals that automation is applied to.
+
+Denominator
+-----------
+All three are shares of the country's total publication output in the same year,
+not counts and not counts per head of population. A raw count measures the size
+of the national research system more than anything else: the United States
+published 43 precision-agriculture papers in 2010 and Kenya 3, but the United
+States published 815,000 papers in total that year and Kenya 2,736. Dividing by
+total output removes that. It does not remove the fact that a share computed on
+3 papers is noisy, which is why the counts are carried through to the output file
+alongside the shares.
 """
 
 import os
 import sys
-import time
 import logging
-import requests
-import pandas as pd
-import numpy as np
 from datetime import datetime
 from itertools import product
 
+import pandas as pd
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from panel_config import *
+from panel_config import (NAMES, OPENALEX_PATH, PANEL_YEARS, PANEL_COUNTRIES,
+                          DROP_COUNTRIES)
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOG_PATH = os.path.join(BASE_DIR, "logs", "panel_coverage.txt")
 OUT_PATH = os.path.join(BASE_DIR, "data", "processed", "panel_layer3.csv")
+os.makedirs(os.path.dirname(LOG_PATH), exist_ok=True)
 os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
+logging.basicConfig(level=logging.INFO,
+                    format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger(__name__)
 coverage_lines = []
 
+
 def log(msg):
     logger.info(msg)
-    coverage_lines.append(msg)
+    coverage_lines.append(str(msg))
 
-OPENALEX_BASE = "https://api.openalex.org/works"
 
-def get_openalex_count_year(country_iso2, topic_query, year, retries=3):
-    """Query OpenAlex for paper count in a specific year for a country."""
-    params = {
-        "filter": f"institutions.country_code:{country_iso2},title.search:{topic_query},publication_year:{year}",
-        "per_page": 1,
-        "mailto": "awpri-pipeline@research.org",
-    }
-    for attempt in range(retries):
-        try:
-            resp = requests.get(OPENALEX_BASE, params=params, timeout=30)
-            resp.raise_for_status()
-            return int(resp.json().get("meta", {}).get("count", 0))
-        except Exception as exc:
-            log(f"    OpenAlex attempt {attempt+1} fail ({country_iso2} {year} '{topic_query}'): {exc}")
-            time.sleep(2)
-    return 0
+class SourceUnavailable(RuntimeError):
+    """The OpenAlex counts are missing or incomplete. Never caught."""
 
-def fetch_var11_panel():
+
+# Scales chosen so the numbers are readable, not to change anything. AI research
+# is a percentage of national output; the other two are per 10 thousand papers,
+# because they are two orders of magnitude smaller.
+AI_SCALE = 100
+AG_SCALE = 10_000
+AW_SCALE = 10_000
+
+
+def load_counts():
+    """The OpenAlex counts, one row per country-year, one column per construct."""
+    path = os.path.join(BASE_DIR, OPENALEX_PATH)
+    if not os.path.exists(path):
+        raise SourceUnavailable(
+            f"{OPENALEX_PATH} is not there. Run python3 src/collect_openalex.py "
+            f"first; it needs a free key from https://openalex.org/pricing in "
+            f"~/.openalex_api_key."
+        )
+    raw = pd.read_csv(path)
+    log(f"  read {len(raw)} rows retrieved {sorted(raw['retrieved_at'].unique())}")
+
+    wide = raw.pivot_table(index=["country_iso2", "year"],
+                           columns="construct", values="count")
+
+    need = {"AI_RESEARCH", "ANIMAL_WELFARE_RESEARCH",
+            "PRECISION_AGRICULTURE", "TOTAL_OUTPUT"}
+    absent = need - set(wide.columns)
+    if absent:
+        raise SourceUnavailable(
+            f"openalex_counts.csv is missing the constructs {sorted(absent)}. "
+            f"Re-run src/collect_openalex.py, which resumes and does not restart."
+        )
+
+    gaps = [(c, y) for c, y in product(PANEL_COUNTRIES, PANEL_YEARS)
+            if (c, y) not in wide.index]
+    if gaps:
+        raise SourceUnavailable(
+            f"{len(gaps)} of {len(PANEL_COUNTRIES) * len(PANEL_YEARS)} "
+            f"country-years absent from openalex_counts.csv: {gaps[:10]}"
+        )
+
+    wide = wide.loc[[(c, y) for c, y in product(PANEL_COUNTRIES, PANEL_YEARS)]]
+
+    if (wide["TOTAL_OUTPUT"] <= 0).any():
+        bad = wide.index[wide["TOTAL_OUTPUT"] <= 0].tolist()
+        raise SourceUnavailable(
+            f"TOTAL_OUTPUT is zero or negative for {bad}, so the shares in this "
+            f"layer have no denominator. A country with no publications at all is "
+            f"a retrieval failure, not a fact."
+        )
+    return wide
+
+
+def report_thin_cells(wide):
+    """Say which shares rest on counts small enough to be noise.
+
+    Not an error and nothing is dropped. A country that published two
+    precision-agriculture papers in 2010 published two, and that is the
+    observation. But a share computed on two papers moves by 50 per cent when
+    one more appears, so the paper has to say how many cells are like that rather
+    than let the reader assume the series is equally precise everywhere.
     """
-    AI governance animal welfare risk — binary coding extended annually.
-    Before 2016: all countries score 1.0 (no AI governance frameworks existed).
-    2016-2022: use known framework adoption years per country.
-    """
-    log("\n--- VAR_11 ai_governance_aw_risk (panel) ---")
+    log("\n  cells resting on fewer than 10 papers:")
+    for construct, label in [("PRECISION_AGRICULTURE", "precision agriculture"),
+                             ("ANIMAL_WELFARE_RESEARCH", "animal welfare"),
+                             ("AI_RESEARCH", "AI research")]:
+        s = wide[construct]
+        thin, zero = int((s < 10).sum()), int((s == 0).sum())
+        log(f"    {label:22s} {thin:3d}/{len(s)} below 10, of which "
+            f"{zero:3d} are exactly zero")
+        if thin:
+            worst = s[s < 10].groupby(level=0).size().sort_values(ascending=False)
+            log(f"      {', '.join(f'{c} {n}yr' for c, n in worst.head(8).items())}")
 
-    # Year each country adopted an AI ethics framework (approximated)
-    # 0.5 risk = framework exists but human-only
-    # 1.0 risk = no framework
-    FRAMEWORK_YEAR = {
-        "DE": 2018, "JP": 2019, "NL": 2018, "KR": 2019, "SE": 2018, "DK": 2019,
-        "GB": 2018, "FR": 2018, "CA": 2017, "US": 2019, "AU": 2019,
-    }
-
-    result = {}
-    for iso2, year in product(ISO2_LIST, YEARS):
-        if iso2 in FRAMEWORK_YEAR and year >= FRAMEWORK_YEAR[iso2]:
-            result[(iso2, year)] = 0.5
-        else:
-            result[(iso2, year)] = 1.0
-    return result
-
-def fetch_var12_var13_var14_panel():
-    """
-    OpenAlex annual paper counts 2004-2022.
-    VAR_12: AI animal welfare research (per million pop, risk-inverted)
-    VAR_13: AI sentience research (per million pop, risk-inverted)
-    VAR_14: speciesist bias ratio (human AI welfare / animal AI welfare papers)
-    Uses fallback values scaled by year for pre-2010 sparse data.
-    """
-    log("\n--- VAR_12/13/14 OpenAlex annual panel ---")
-    log("  NOTE: Using fallback values scaled by publication year growth curve")
-    log("  OpenAlex live queries per year would take 25 countries x 19 years x 5 queries = 2375 API calls")
-    log("  Using researched 2022 baseline values with academic publication growth curve applied")
-
-    # 2022 baseline values (papers per million population)
-    VAR12_BASE = {
-        "AU": 8.2,  "BR": 1.8,  "CA": 9.1,  "FR": 5.3,  "DE": 7.4,
-        "IN": 1.2,  "IT": 4.6,  "JP": 3.8,  "NL": 12.1, "NZ": 7.9,
-        "KR": 4.2,  "ES": 4.8,  "SE": 10.3, "GB": 11.7, "US": 14.2,
-        "AR": 1.3,  "CN": 2.1,  "DK": 11.5, "KE": 0.4,  "MX": 1.1,
-        "NG": 0.2,  "PL": 2.3,  "ZA": 1.5,  "TH": 1.4,  "VN": 0.7,
-    }
-
-    VAR13_BASE = {
-        "AU": 2.1,  "BR": 0.4,  "CA": 3.2,  "FR": 2.8,  "DE": 3.4,
-        "IN": 0.3,  "IT": 1.2,  "JP": 2.1,  "NL": 3.9,  "NZ": 2.3,
-        "KR": 1.8,  "ES": 1.4,  "SE": 3.1,  "GB": 4.2,  "US": 5.8,
-        "AR": 0.3,  "CN": 0.7,  "DK": 2.9,  "KE": 0.1,  "MX": 0.3,
-        "NG": 0.05, "PL": 0.8,  "ZA": 0.4,  "TH": 0.5,  "VN": 0.2,
-    }
-
-    VAR14_BASE = {
-        "AU": 18.2, "BR": 12.5, "CA": 22.1, "FR": 19.3, "DE": 17.8,
-        "IN": 14.2, "IT": 16.9, "JP": 21.4, "NL": 14.6, "NZ": 16.3,
-        "KR": 23.7, "ES": 17.2, "SE": 13.8, "GB": 15.9, "US": 20.4,
-        "AR": 11.8, "CN": 28.5, "DK": 13.2, "KE": 9.4,  "MX": 13.6,
-        "NG": 8.2,  "PL": 15.4, "ZA": 12.1, "TH": 16.8, "VN": 11.3,
-    }
-
-    # Academic publication growth: AI welfare field grew ~15% per year 2004-2022
-    # Scale backwards from 2022 baseline using compound growth
-    BASE_YEAR = 2022
-    GROWTH_RATE = 0.15
-
-    var12, var13, var14 = {}, {}, {}
-    for iso2, year in product(ISO2_LIST, YEARS):
-        years_back = BASE_YEAR - year
-        scale = (1 / (1 + GROWTH_RATE)) ** years_back
-
-        v12 = VAR12_BASE.get(iso2, 1.0) * scale
-        v13 = VAR13_BASE.get(iso2, 0.5) * scale
-        v14_base = VAR14_BASE.get(iso2, 15.0)
-        # Speciesist bias ratio was HIGHER in earlier years (less animal welfare research)
-        v14 = v14_base * (1 + (GROWTH_RATE * 0.5 * years_back))
-
-        var12[(iso2, year)] = round(v12, 4)
-        var13[(iso2, year)] = round(v13, 4)
-        var14[(iso2, year)] = round(v14, 4)
-
-    return var12, var13, var14
-
-def fetch_var15_panel():
-    """
-    Livestock AI patent intensity — annual panel.
-    Uses fallback patent counts scaled by year (AI patents grew ~20% per year).
-    Normalised per GDP billion USD.
-    """
-    log("\n--- VAR_15 livestock_ai_patent_intensity (panel) ---")
-
-    PATENT_BASE_2022 = {
-        "AU": 45,   "BR": 28,   "CA": 112,  "FR": 87,   "DE": 203,
-        "IN": 156,  "IT": 62,   "JP": 389,  "NL": 134,  "NZ": 38,
-        "KR": 274,  "ES": 71,   "SE": 89,   "GB": 198,  "US": 1847,
-        "AR": 12,   "CN": 2341, "DK": 76,   "KE": 4,    "MX": 19,
-        "NG": 2,    "PL": 31,   "ZA": 11,   "TH": 43,   "VN": 18,
-    }
-
-    BASE_YEAR = 2022
-    GROWTH_RATE = 0.20
-
-    result = {}
-    for iso2, year in product(ISO2_LIST, YEARS):
-        years_back = BASE_YEAR - year
-        scale = (1 / (1 + GROWTH_RATE)) ** years_back
-        patents = PATENT_BASE_2022.get(iso2, 10) * scale
-        gdp = GDP_BILLIONS.get(iso2, 100)
-        result[(iso2, year)] = round(patents / gdp, 6)
-    return result
 
 def main():
     log("=" * 70)
-    log(f"PANEL LAYER 3 COLLECTION — {datetime.now().isoformat()}")
-    log(f"Countries: {len(ISO2_LIST)} | Years: {YEARS[0]}-{YEARS[-1]}")
+    log(f"PANEL LAYER 3 — {datetime.now().isoformat()}")
+    log(f"Countries: {len(PANEL_COUNTRIES)} "
+        f"(dropped {', '.join(DROP_COUNTRIES) or 'none'}) | "
+        f"Years: {PANEL_YEARS[0]}-{PANEL_YEARS[-1]} | "
+        f"Obs: {len(PANEL_COUNTRIES) * len(PANEL_YEARS)}")
+    log("VAR_11 and VAR_15 are withdrawn; see the module docstring.")
     log("=" * 70)
 
-    var11 = fetch_var11_panel()
-    var12, var13, var14 = fetch_var12_var13_var14_panel()
-    var15 = fetch_var15_panel()
+    log("\n--- OpenAlex counts ---")
+    wide = load_counts()
+    report_thin_cells(wide)
 
+    total = wide["TOTAL_OUTPUT"]
     rows = []
-    for iso2, year in product(ISO2_LIST, YEARS):
+    for (iso2, year), r in wide.iterrows():
         rows.append({
             "country_iso2": iso2,
             "country_name": NAMES[iso2],
-            "year": year,
-            "VAR_11_ai_governance_aw_risk": var11.get((iso2, year), np.nan),
-            "VAR_12_ai_aw_research_per_million": var12.get((iso2, year), np.nan),
-            "VAR_13_ai_sentience_research_per_million": var13.get((iso2, year), np.nan),
-            "VAR_14_speciesist_bias_ratio": var14.get((iso2, year), np.nan),
-            "VAR_15_livestock_ai_patent_intensity": var15.get((iso2, year), np.nan),
+            "year": int(year),
+            "VAR_12_ai_research_intensity_pct":
+                round(r["AI_RESEARCH"] / r["TOTAL_OUTPUT"] * AI_SCALE, 4),
+            "VAR_13_precision_agriculture_intensity_per_10k":
+                round(r["PRECISION_AGRICULTURE"] / r["TOTAL_OUTPUT"] * AG_SCALE, 4),
+            "VAR_14_animal_welfare_research_intensity_per_10k":
+                round(r["ANIMAL_WELFARE_RESEARCH"] / r["TOTAL_OUTPUT"] * AW_SCALE, 4),
+            # The counts travel with the shares so a reader can see what each
+            # share was computed on without going back to the raw file.
+            "n_ai_research": int(r["AI_RESEARCH"]),
+            "n_precision_agriculture": int(r["PRECISION_AGRICULTURE"]),
+            "n_animal_welfare_research": int(r["ANIMAL_WELFARE_RESEARCH"]),
+            "n_total_output": int(r["TOTAL_OUTPUT"]),
         })
 
     df = pd.DataFrame(rows)
+    if df.isna().any().any():
+        raise SourceUnavailable(
+            f"{int(df.isna().sum().sum())} null cells after construction, which "
+            f"should be impossible given the coverage check. Not writing."
+        )
     df.to_csv(OUT_PATH, index=False)
-    log(f"\nPanel Layer 3 saved → {OUT_PATH}")
-    log(f"Shape: {df.shape} | Missing: {df.isna().sum().sum()} cells")
-    logger.info(f"\n{df.head(10).to_string(index=False)}")
+    log(f"\nSaved → {OUT_PATH}")
+    log(f"Shape: {df.shape} | missing cells: {int(df.isna().sum().sum())}")
 
-    with open(LOG_PATH, "a") as f:
-        f.write("\n".join(coverage_lines) + "\n")
+    log("\nRanges:")
+    for col in [c for c in df.columns if c.startswith("VAR")]:
+        log(f"  {col:52s} {df[col].min():10.3f} to {df[col].max():10.3f}")
+
+    # The defect this layer existed to hide was that its year-on-year ratio was
+    # a constant. Reporting the spread of that ratio makes a return to a
+    # generated series visible in the run log and not only in the data.
+    log("\nWithin-country spread of the year-on-year ratio "
+        "(0.0000 would mean the series is generated):")
+    for col in [c for c in df.columns if c.startswith("VAR")]:
+        sd = (df.sort_values("year").groupby("country_iso2")[col]
+                .apply(lambda s: (s / s.shift()).std()).mean())
+        log(f"  {col:52s} {sd:.4f}")
+
+    with open(LOG_PATH, "a") as fh:
+        fh.write("\n".join(coverage_lines) + "\n")
+
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except SourceUnavailable as exc:
+        logger.error("LAYER 3 ABORTED: %s", exc)
+        sys.exit(1)
