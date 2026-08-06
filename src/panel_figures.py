@@ -257,32 +257,47 @@ def fig4_clusters(cross: pd.DataFrame) -> None:
 # ---------------------------------------------------------------- figure 5
 
 def fig5_trajectories(panel: pd.DataFrame, slopes: pd.DataFrame) -> None:
-    sig = slopes[slopes["significant"]]["country_iso2"].tolist()
-    flat = slopes[~slopes["significant"]]["country_iso2"].tolist()
+    """One panel per country, ordered by trend slope.
 
-    fig, axes = plt.subplots(1, 2, figsize=(10.0, 4.2), sharey=True)
-    for ax, group, title in (
-        (axes[0], sig, f"(A) Significant slope, p < 0.05 (n = {len(sig)})"),
-        (axes[1], flat, f"(B) Flat, p ≥ 0.05 (n = {len(flat)})"),
-    ):
-        greys = np.linspace(0.05, 0.72, len(group))
-        ends, names = [], []
-        for shade, iso in zip(greys, group):
-            g = panel[panel["country_iso2"] == iso].sort_values("year")
-            ax.plot(g["year"], g["AWPRI_score"], color=str(shade), linewidth=1.2)
-            ends.append(float(g["AWPRI_score"].iloc[-1]))
-            names.append((g["country_name"].iloc[0], str(shade), float(g["AWPRI_score"].iloc[-1])))
-        for y, (name, shade, y0) in zip(_declutter(ends, 0.0175), names):
-            ax.plot([2022, 2022.9], [y0, y], color=shade, linewidth=0.5)
-            ax.text(2023.0, y, name, fontsize=6.8, va="center", color=shade)
-        ax.set_title(title)
-        ax.set_xlabel("Year")
-        ax.set_xlim(2010, 2024.6)
-        ax.set_xticks(range(2010, 2023, 3))
+    Twenty-four series drawn on one pair of axes could not be read. Each
+    country is given its own frame instead, and the panel median is repeated
+    in every frame so the frames can be compared against a common reference.
+    """
+    order = slopes.sort_values("slope", ascending=False).reset_index(drop=True)
+    med = panel.groupby("year")["AWPRI_score"].median()
+
+    # Six rows of four, drawn at the width the manuscript places it at, so the
+    # panel type is not shrunk on the page.
+    nrow, ncol = 6, 4
+    fig, axes = plt.subplots(nrow, ncol, figsize=(6.9, 8.4),
+                             sharex=True, sharey=True)
+    for ax, (_, r) in zip(axes.ravel(), order.iterrows()):
+        g = panel[panel["country_iso2"] == r["country_iso2"]].sort_values("year")
+        ax.plot(med.index, med.values, color="0.80", linewidth=1.1)
+        ax.plot(g["year"], g["AWPRI_score"], color="0.05", linewidth=1.6)
+        if r["significant"]:
+            fit = stats.linregress(g["year"], g["AWPRI_score"])
+            ax.plot(g["year"], fit.intercept + fit.slope * g["year"],
+                    color="0.05", linewidth=0.9, linestyle="--")
+        ax.set_title(r["country_name"], fontsize=9, pad=3.0)
+        # A slope that rounds to zero is printed unsigned, so the panel does
+        # not carry a "+0.000" or a "−0.000".
+        label = ("0.000" if abs(r["slope"]) < 0.0005
+                 else f"{r['slope']:+.3f}".replace("-", "−"))
+        ax.text(0.06, 0.07, label + ("*" if r["significant"] else ""),
+                transform=ax.transAxes, fontsize=7.5)
+        ax.set_xlim(2010, 2022)
+        ax.set_ylim(0.15, 0.80)
+        ax.set_xticks([2010, 2016, 2022])
+        ax.set_yticks([0.2, 0.4, 0.6, 0.8])
+        ax.tick_params(labelsize=8)
         ax.spines[["top", "right"]].set_visible(False)
 
-    axes[0].set_ylabel("AWPRI score")
-    axes[0].set_ylim(0.15, 0.80)
+    for ax in axes[:, 0]:
+        ax.set_ylabel("AWPRI score", fontsize=9)
+    for ax in axes[-1, :]:
+        ax.set_xlabel("Year", fontsize=9)
+    fig.tight_layout(h_pad=0.9, w_pad=0.6)
     fig.savefig(OUT / "fig05_trajectories.png")
     plt.close(fig)
 
@@ -385,46 +400,54 @@ def fig8_pca(cross: pd.DataFrame) -> None:
 # ---------------------------------------------------------------- figure 9
 
 def fig9_projection(panel: pd.DataFrame) -> None:
+    """The observed 2022 score against the 2030 projection, one row per country.
+
+    Twenty-four projected paths with their prediction bands overlapped into a
+    single grey mass. The quantities the projection actually reports are the
+    2030 point and its interval, and those are drawn directly here.
+    """
     proj = pd.read_csv(ML / "projection_2030.csv")
-    fig, ax = plt.subplots(figsize=(9.6, 4.8))
+    obs = panel[panel["year"] == YEAR][["country_iso2", "AWPRI_score"]]
+    d = (proj[proj["year"] == 2030]
+         .merge(obs, on="country_iso2")
+         .sort_values("projected")
+         .reset_index(drop=True))
 
-    order = (proj[proj["year"] == 2030]
-             .sort_values("projected", ascending=False)["country_iso2"].tolist())
-    greys = np.linspace(0.05, 0.78, len(order))
+    fig, ax = plt.subplots(figsize=(6.8, 7.4))
+    for i, r in d.iterrows():
+        sig = r["slope_p"] < 0.05
+        ax.plot([r["lower_95"], r["upper_95"]], [i, i], color="0.80",
+                linewidth=4.5, solid_capstyle="butt", zorder=1)
+        ax.plot([r["AWPRI_score"], r["projected"]], [i, i], color="0.40",
+                linewidth=0.9, zorder=2)
+        ax.plot(r["AWPRI_score"], i, marker="o", markersize=5.0, zorder=3,
+                markerfacecolor="white", markeredgecolor="0.15",
+                markeredgewidth=1.0)
+        ax.plot(r["projected"], i, marker="o", markersize=5.8, zorder=3,
+                color="0.05" if sig else "0.58")
 
-    ends, names = [], []
-    for shade, iso in zip(greys, order):
-        obs = panel[panel["country_iso2"] == iso].sort_values("year")
-        pr = proj[proj["country_iso2"] == iso].sort_values("year")
-        sig = pr["slope_p"].iloc[0] < 0.05
-        ax.plot(obs["year"], obs["AWPRI_score"], color=str(shade), linewidth=1.0)
-        yr = np.r_[obs["year"].iloc[-1], pr["year"].values]
-        md = np.r_[obs["AWPRI_score"].iloc[-1], pr["projected"].values]
-        lo = np.r_[obs["AWPRI_score"].iloc[-1], pr["lower_95"].values]
-        hi = np.r_[obs["AWPRI_score"].iloc[-1], pr["upper_95"].values]
-        ax.plot(yr, md, color=str(shade), linewidth=1.4 if sig else 0.9,
-                linestyle="-" if sig else "--")
-        ax.fill_between(yr, lo, hi, color=str(shade), alpha=0.10, linewidth=0)
-        ends.append(float(pr["projected"].iloc[-1]))
-        names.append((pr["country_name"].iloc[0], str(shade), float(pr["projected"].iloc[-1])))
+    ax.set_yticks(range(len(d)))
+    ax.set_yticklabels(d["country_name"], fontsize=8.5)
+    ax.set_ylim(-1.6, len(d) - 0.3)
+    ax.set_xlabel("AWPRI score")
+    ax.tick_params(axis="y", length=0)
+    ax.grid(axis="x", color="0.90", linewidth=0.6)
+    ax.set_axisbelow(True)
+    ax.spines[["top", "right", "left"]].set_visible(False)
 
-    for y, (name, shade, y0) in zip(_declutter(ends, 0.026), names):
-        ax.plot([2030, 2030.7], [y0, y], color=shade, linewidth=0.5)
-        ax.text(2030.85, y, name, fontsize=6.6, va="center", color=shade)
-
-    ax.axvline(2022, color="black", linestyle=":", linewidth=1.2)
-    ax.text(2022.2, 0.94, "Projection onset", fontsize=8, color="0.35")
-    ax.set_xlabel("Year")
-    ax.set_ylabel("AWPRI score")
-    ax.set_xlim(2010, 2033.4)
-    ax.set_ylim(0.10, 1.0)
-    ax.spines[["top", "right"]].set_visible(False)
     handles = [
-        plt.Line2D([], [], color="0.25", linewidth=1.4, linestyle="-"),
-        plt.Line2D([], [], color="0.25", linewidth=0.9, linestyle="--"),
+        plt.Line2D([], [], marker="o", linestyle="none", markersize=5.0,
+                   markerfacecolor="white", markeredgecolor="0.15"),
+        plt.Line2D([], [], marker="o", linestyle="none", markersize=5.8,
+                   color="0.05"),
+        plt.Line2D([], [], marker="o", linestyle="none", markersize=5.8,
+                   color="0.58"),
+        plt.Line2D([], [], color="0.80", linewidth=4.5),
     ]
-    ax.legend(handles, ["slope significant, p < 0.05", "flat, p ≥ 0.05"],
-              fontsize=8.5, loc="lower left")
+    ax.legend(handles,
+              ["observed 2022", "projected 2030, slope p < 0.05",
+               "projected 2030, slope p ≥ 0.05", "95% prediction interval"],
+              fontsize=8, loc="lower right", frameon=False, handletextpad=0.6)
     fig.savefig(OUT / "fig09_projection.png")
     plt.close(fig)
 
