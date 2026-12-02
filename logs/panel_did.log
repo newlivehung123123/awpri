@@ -106,3 +106,119 @@ ROBUSTNESS
   treatment variable no longer exists in the panel, and the design was
   invalid for reasons that have nothing to do with which variables the
   index contains.
+==============================================================================
+AWPRI event study  2026-12-02 20:21:38
+==============================================================================
+  Regulation (EU) 2017/625 on official controls, in application 2019
+  treated: 8 member states plus GB; control: the remaining 15
+  outcomes exclude welfare_legislation_stock_risk, welfare_legislation_flow_risk, which an EU instrument
+  moves by construction through the FAOLEX record
+
+------------------------------------------------------------------------------
+
+  outcome: composite_ex_legislation    n = 360    clusters = 24
+     k   year      coef       se               95% CI
+    -9   2010   +0.0131   0.0123 [-0.0110, +0.0372]
+    -8   2011   +0.0045   0.0277 [-0.0498, +0.0589]
+    -7   2012   +0.0161   0.0177 [-0.0186, +0.0508]
+    -6   2013   +0.0061   0.0170 [-0.0271, +0.0393]
+    -5   2014   -0.0064   0.0150 [-0.0357, +0.0229]
+    -4   2015   +0.0046   0.0130 [-0.0210, +0.0301]
+    -3   2016   -0.0006   0.0143 [-0.0285, +0.0274]
+    -2   2017   -0.0041   0.0129 [-0.0295, +0.0212]
+    -1   2018   0 (ref)
+    +0   2019   +0.0106   0.0138 [-0.0165, +0.0377]
+    +1   2020   +0.0127   0.0146 [-0.0159, +0.0414]
+    +2   2021   +0.0152   0.0154 [-0.0151, +0.0454]
+    +3   2022   +0.0156   0.0158 [-0.0154, +0.0466]
+    +4   2023   +0.0091   0.0163 [-0.0227, +0.0410]
+    +5   2024   +0.0079   0.0182 [-0.0277, +0.0435]
+  mean post-treatment coefficient +0.0119
+  joint test that all nine leads are zero: F = 0.850, p = 0.5698
+
+------------------------------------------------------------------------------
+
+  outcome: governance_ex_legislation    n = 360    clusters = 24
+     k   year      coef       se               95% CI
+    -9   2010   +0.0108   0.0277 [-0.0434, +0.0651]
+    -8   2011   +0.0135   0.0296 [-0.0445, +0.0716]
+    -7   2012   +0.0145   0.0307 [-0.0456, +0.0746]
+    -6   2013   +0.0121   0.0295 [-0.0457, +0.0700]
+    -5   2014   -0.0072   0.0228 [-0.0518, +0.0374]
+    -4   2015   -0.0129   0.0208 [-0.0537, +0.0278]
+    -3   2016   -0.0037   0.0116 [-0.0266, +0.0191]
+    -2   2017   -0.0018   0.0055 [-0.0127, +0.0090]
+    -1   2018   0 (ref)
+    +0   2019   -0.0035   0.0083 [-0.0198, +0.0128]
+    +1   2020   +0.0026   0.0084 [-0.0139, +0.0192]
+    +2   2021   +0.0110   0.0134 [-0.0152, +0.0373]
+    +3   2022   +0.0103   0.0151 [-0.0192, +0.0398]
+    +4   2023   +0.0249   0.0191 [-0.0125, +0.0623]
+    +5   2024   +0.0153   0.0257 [-0.0351, +0.0656]
+  mean post-treatment coefficient +0.0101
+  joint test that all nine leads are zero: F = 0.406, p = 0.9055
+
+------------------------------------------------------------------------------
+
+  outcome: exposure    n = 360    clusters = 24
+     k   year      coef       se               95% CI
+    -9   2010   +0.0216   0.0170 [-0.0117, +0.0549]
+    -8   2011   +0.0109   0.0170 [-0.0224, +0.0442]
+    -7   2012   +0.0124   0.0161 [-0.0192, +0.0439]
+    -6   2013   +0.0146   0.0150 [-0.0148, +0.0440]
+    -5   2014   +0.0147   0.0142 [-0.0132, +0.0426]
+    -4   2015   +0.0106   0.0120 [-0.0130, +0.0342]
+    -3   2016   +0.0077   0.0097 [-0.0113, +0.0267]
+    -2   2017   +0.0021   0.0088 [-0.0152, +0.0194]
+    -1   2018   0 (ref)
+    +0   2019   +0.0008   0.0033 [-0.0057, +0.0072]
+    +1   2020   -0.0011   0.0049 [-0.0107, +0.0085]
+    +2   2021   +0.0007   0.0072 [-0.0134, +0.0147]
+    +3   2022   -0.0054   0.0074 [-0.0198, +0.0090]
+    +4   2023   -0.0036   0.0087 [-0.0207, +0.0135]
+    +5   2024   -0.0048   0.0114 [-0.0272, +0.0176]
+  mean post-treatment coefficient -0.0022
+  joint test that all nine leads are zero: F = 1.813, p = 0.1262
+
+------------------------------------------------------------------------------
+
+  outcome: ai_amplification    n = 360    clusters = 24
+     k   year      coef       se               95% CI
+    -9   2010   +0.0069   0.0431 [-0.0776, +0.0915]
+    -8   2011   -0.0108   0.0814 [-0.1704, +0.1488]
+    -7   2012   +0.0214   0.0504 [-0.0773, +0.1202]
+    -6   2013   -0.0085   0.0497 [-0.1059, +0.0890]
+    -5   2014   -0.0268   0.0496 [-0.1239, +0.0704]
+    -4   2015   +0.0161   0.0348 [-0.0522, +0.0843]
+    -3   2016   -0.0057   0.0434 [-0.0908, +0.0793]
+    -2   2017   -0.0126   0.0384 [-0.0878, +0.0626]
+    -1   2018   0 (ref)
+    +0   2019   +0.0346   0.0415 [-0.0467, +0.1159]
+    +1   2020   +0.0367   0.0418 [-0.0453, +0.1187]
+    +2   2021   +0.0337   0.0469 [-0.0582, +0.1257]
+    +3   2022   +0.0418   0.0452 [-0.0468, +0.1304]
+    +4   2023   +0.0061   0.0400 [-0.0724, +0.0845]
+    +5   2024   +0.0133   0.0482 [-0.0812, +0.1078]
+  mean post-treatment coefficient +0.0277
+  joint test that all nine leads are zero: F = 1.080, p = 0.4105
+
+==============================================================================
+ROBUSTNESS
+==============================================================================
+  Two things are judgment calls: whether the United Kingdom counts as
+  treated when it left the Union inside the post-period, and whether
+  the regulation is dated to 2019, when it entered application in
+  December, or to 2020, the first full year.
+
+  2017/625, GB dropped
+    mean post coefficient +0.0117, largest lead |coef| 0.0152, joint lead test p = 0.6148
+
+  2017/625, dated 2020
+    mean post coefficient +0.0015, largest lead |coef| 0.0170, joint lead test p = 0.4340
+
+  wrote /Users/newlivehung/Desktop/8. AWPRI pipeline/awpri-pipeline-2026/data/final/event_study.csv (90 coefficients)
+
+  The published DiD table should be removed and not updated. Its
+  treatment variable no longer exists in the panel, and the design was
+  invalid for reasons that have nothing to do with which variables the
+  index contains.

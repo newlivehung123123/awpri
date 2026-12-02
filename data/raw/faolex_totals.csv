@@ -5,6 +5,7 @@ argentina,AR,1898,1
 argentina,AR,1900,1
 argentina,AR,1905,1
 argentina,AR,1908,1
+argentina,AR,1916,1
 argentina,AR,1921,2
 argentina,AR,1946,2
 argentina,AR,1948,3
@@ -15,10 +16,11 @@ argentina,AR,1953,1
 argentina,AR,1954,5
 argentina,AR,1955,3
 argentina,AR,1956,1
-argentina,AR,1958,3
+argentina,AR,1958,4
 argentina,AR,1959,1
 argentina,AR,1960,6
 argentina,AR,1961,7
+argentina,AR,1962,1
 argentina,AR,1963,2
 argentina,AR,1964,1
 argentina,AR,1965,1
@@ -38,18 +40,18 @@ argentina,AR,1979,6
 argentina,AR,1980,10
 argentina,AR,1981,10
 argentina,AR,1982,5
-argentina,AR,1983,13
+argentina,AR,1983,12
 argentina,AR,1984,17
 argentina,AR,1985,25
-argentina,AR,1986,18
-argentina,AR,1987,11
+argentina,AR,1986,21
+argentina,AR,1987,12
 argentina,AR,1988,15
 argentina,AR,1989,14
 argentina,AR,1990,18
 argentina,AR,1991,32
 argentina,AR,1992,32
 argentina,AR,1993,37
-argentina,AR,1994,38
+argentina,AR,1994,39
 argentina,AR,1995,37
 argentina,AR,1996,55
 argentina,AR,1997,62
@@ -57,14 +59,14 @@ argentina,AR,1998,74
 argentina,AR,1999,66
 argentina,AR,2000,71
 argentina,AR,2001,77
-argentina,AR,2002,82
+argentina,AR,2002,83
 argentina,AR,2003,86
 argentina,AR,2004,121
-argentina,AR,2005,113
-argentina,AR,2006,151
+argentina,AR,2005,114
+argentina,AR,2006,152
 argentina,AR,2007,168
 argentina,AR,2008,131
-argentina,AR,2009,155
+argentina,AR,2009,156
 argentina,AR,2010,179
 argentina,AR,2011,215
 argentina,AR,2012,229
@@ -74,19 +76,20 @@ argentina,AR,2015,129
 argentina,AR,2016,137
 argentina,AR,2017,173
 argentina,AR,2018,110
-argentina,AR,2019,143
-argentina,AR,2020,52
-argentina,AR,2021,55
-argentina,AR,2022,72
-argentina,AR,2023,53
-argentina,AR,2024,25
-argentina,AR,2025,10
-argentina,AR,2026,3
+argentina,AR,2019,144
+argentina,AR,2020,56
+argentina,AR,2021,61
+argentina,AR,2022,79
+argentina,AR,2023,65
+argentina,AR,2024,42
+argentina,AR,2025,25
+argentina,AR,2026,56
 australia,AU,1841,1
 australia,AU,1853,1
 australia,AU,1879,2
 australia,AU,1884,1
 australia,AU,1885,1
+australia,AU,1886,1
 australia,AU,1887,1
 australia,AU,1893,1
 australia,AU,1895,1
@@ -146,7 +149,7 @@ australia,AU,1963,9
 australia,AU,1964,3
 australia,AU,1965,3
 australia,AU,1966,4
-australia,AU,1967,8
+australia,AU,1967,9
 australia,AU,1968,5
 australia,AU,1969,4
 australia,AU,1970,12
@@ -165,7 +168,7 @@ australia,AU,1982,41
 australia,AU,1983,30
 australia,AU,1984,27
 australia,AU,1985,45
-australia,AU,1986,34
+australia,AU,1986,33
 australia,AU,1987,36
 australia,AU,1988,25
 australia,AU,1989,41
@@ -185,27 +188,27 @@ australia,AU,2002,90
 australia,AU,2003,109
 australia,AU,2004,110
 australia,AU,2005,100
-australia,AU,2006,129
+australia,AU,2006,130
 australia,AU,2007,101
 australia,AU,2008,98
 australia,AU,2009,90
 australia,AU,2010,103
 australia,AU,2011,82
 australia,AU,2012,82
-australia,AU,2013,97
+australia,AU,2013,98
 australia,AU,2014,92
-australia,AU,2015,76
+australia,AU,2015,77
 australia,AU,2016,86
-australia,AU,2017,116
-australia,AU,2018,68
-australia,AU,2019,61
-australia,AU,2020,53
-australia,AU,2021,58
-australia,AU,2022,47
-australia,AU,2023,25
-australia,AU,2024,62
-australia,AU,2025,27
-australia,AU,2026,1
+australia,AU,2017,119
+australia,AU,2018,69
+australia,AU,2019,64
+australia,AU,2020,57
+australia,AU,2021,61
+australia,AU,2022,51
+australia,AU,2023,31
+australia,AU,2024,72
+australia,AU,2025,48
+australia,AU,2026,11
 brazil,BR,1908,1
 brazil,BR,1913,1
 brazil,BR,1933,1
@@ -241,16 +244,16 @@ brazil,BR,1973,10
 brazil,BR,1974,11
 brazil,BR,1975,13
 brazil,BR,1976,7
-brazil,BR,1977,14
-brazil,BR,1978,7
-brazil,BR,1979,15
+brazil,BR,1977,15
+brazil,BR,1978,8
+brazil,BR,1979,16
 brazil,BR,1980,21
 brazil,BR,1981,22
 brazil,BR,1982,14
 brazil,BR,1983,25
 brazil,BR,1984,27
-brazil,BR,1985,21
-brazil,BR,1986,17
+brazil,BR,1985,22
+brazil,BR,1986,18
 brazil,BR,1987,35
 brazil,BR,1988,45
 brazil,BR,1989,70
@@ -260,37 +263,37 @@ brazil,BR,1992,66
 brazil,BR,1993,54
 brazil,BR,1994,67
 brazil,BR,1995,41
-brazil,BR,1996,61
-brazil,BR,1997,55
-brazil,BR,1998,49
+brazil,BR,1996,62
+brazil,BR,1997,56
+brazil,BR,1998,50
 brazil,BR,1999,56
-brazil,BR,2000,52
-brazil,BR,2001,88
-brazil,BR,2002,125
-brazil,BR,2003,90
-brazil,BR,2004,140
+brazil,BR,2000,53
+brazil,BR,2001,89
+brazil,BR,2002,126
+brazil,BR,2003,89
+brazil,BR,2004,141
 brazil,BR,2005,72
-brazil,BR,2006,117
-brazil,BR,2007,80
-brazil,BR,2008,84
-brazil,BR,2009,121
-brazil,BR,2010,99
-brazil,BR,2011,114
-brazil,BR,2012,137
+brazil,BR,2006,120
+brazil,BR,2007,82
+brazil,BR,2008,89
+brazil,BR,2009,125
+brazil,BR,2010,101
+brazil,BR,2011,115
+brazil,BR,2012,140
 brazil,BR,2013,138
-brazil,BR,2014,310
-brazil,BR,2015,153
-brazil,BR,2016,129
-brazil,BR,2017,170
-brazil,BR,2018,164
-brazil,BR,2019,146
-brazil,BR,2020,66
-brazil,BR,2021,84
-brazil,BR,2022,85
-brazil,BR,2023,263
-brazil,BR,2024,263
-brazil,BR,2025,198
-brazil,BR,2026,31
+brazil,BR,2014,314
+brazil,BR,2015,154
+brazil,BR,2016,132
+brazil,BR,2017,176
+brazil,BR,2018,168
+brazil,BR,2019,152
+brazil,BR,2020,76
+brazil,BR,2021,98
+brazil,BR,2022,97
+brazil,BR,2023,292
+brazil,BR,2024,312
+brazil,BR,2025,392
+brazil,BR,2026,254
 canada,CA,1890,1
 canada,CA,1900,2
 canada,CA,1909,1
@@ -345,48 +348,48 @@ canada,CA,1980,92
 canada,CA,1981,58
 canada,CA,1982,51
 canada,CA,1983,43
-canada,CA,1984,60
-canada,CA,1985,121
+canada,CA,1984,59
+canada,CA,1985,124
 canada,CA,1986,46
-canada,CA,1987,130
-canada,CA,1988,194
+canada,CA,1987,140
+canada,CA,1988,200
 canada,CA,1989,109
-canada,CA,1990,327
+canada,CA,1990,331
 canada,CA,1991,56
-canada,CA,1992,96
+canada,CA,1992,97
 canada,CA,1993,104
-canada,CA,1994,93
-canada,CA,1995,100
-canada,CA,1996,170
-canada,CA,1997,123
+canada,CA,1994,95
+canada,CA,1995,101
+canada,CA,1996,167
+canada,CA,1997,122
 canada,CA,1998,164
 canada,CA,1999,121
 canada,CA,2000,143
 canada,CA,2001,105
 canada,CA,2002,173
-canada,CA,2003,160
-canada,CA,2004,120
+canada,CA,2003,162
+canada,CA,2004,119
 canada,CA,2005,127
-canada,CA,2006,161
-canada,CA,2007,130
-canada,CA,2008,101
+canada,CA,2006,162
+canada,CA,2007,131
+canada,CA,2008,102
 canada,CA,2009,135
-canada,CA,2010,113
-canada,CA,2011,109
-canada,CA,2012,113
-canada,CA,2013,109
-canada,CA,2014,119
-canada,CA,2015,95
-canada,CA,2016,98
-canada,CA,2017,68
-canada,CA,2018,84
-canada,CA,2019,69
-canada,CA,2020,72
-canada,CA,2021,35
-canada,CA,2022,37
-canada,CA,2023,28
-canada,CA,2024,25
-canada,CA,2025,6
+canada,CA,2010,114
+canada,CA,2011,110
+canada,CA,2012,116
+canada,CA,2013,111
+canada,CA,2014,122
+canada,CA,2015,96
+canada,CA,2016,100
+canada,CA,2017,71
+canada,CA,2018,86
+canada,CA,2019,72
+canada,CA,2020,74
+canada,CA,2021,38
+canada,CA,2022,39
+canada,CA,2023,30
+canada,CA,2024,28
+canada,CA,2025,12
 china,CN,1950,1
 china,CN,1952,2
 china,CN,1964,1
@@ -409,7 +412,7 @@ china,CN,1990,27
 china,CN,1991,31
 china,CN,1992,49
 china,CN,1993,41
-china,CN,1994,70
+china,CN,1994,71
 china,CN,1995,58
 china,CN,1996,69
 china,CN,1997,66
@@ -417,31 +420,31 @@ china,CN,1998,55
 china,CN,1999,97
 china,CN,2000,64
 china,CN,2001,69
-china,CN,2002,88
+china,CN,2002,89
 china,CN,2003,97
 china,CN,2004,108
 china,CN,2005,125
-china,CN,2006,147
+china,CN,2006,146
 china,CN,2007,122
 china,CN,2008,108
-china,CN,2009,148
-china,CN,2010,131
-china,CN,2011,155
-china,CN,2012,136
-china,CN,2013,162
-china,CN,2014,178
-china,CN,2015,119
+china,CN,2009,147
+china,CN,2010,133
+china,CN,2011,156
+china,CN,2012,138
+china,CN,2013,165
+china,CN,2014,179
+china,CN,2015,121
 china,CN,2016,174
 china,CN,2017,188
 china,CN,2018,152
-china,CN,2019,151
-china,CN,2020,190
-china,CN,2021,176
-china,CN,2022,177
-china,CN,2023,144
-china,CN,2024,138
-china,CN,2025,92
-china,CN,2026,8
+china,CN,2019,155
+china,CN,2020,193
+china,CN,2021,180
+china,CN,2022,179
+china,CN,2023,146
+china,CN,2024,147
+china,CN,2025,105
+china,CN,2026,68
 germany,DE,1852,1
 germany,DE,1865,1
 germany,DE,1871,1
@@ -539,12 +542,13 @@ germany,DE,2020,22
 germany,DE,2021,45
 germany,DE,2022,20
 germany,DE,2023,31
-germany,DE,2024,6
-germany,DE,2025,5
-germany,DE,2026,1
+germany,DE,2024,9
+germany,DE,2025,6
+germany,DE,2026,3
 denmark,DK,1887,1
 denmark,DK,1918,1
 denmark,DK,1926,1
+denmark,DK,1930,1
 denmark,DK,1932,1
 denmark,DK,1937,2
 denmark,DK,1938,1
@@ -562,7 +566,7 @@ denmark,DK,1968,1
 denmark,DK,1970,2
 denmark,DK,1971,4
 denmark,DK,1972,3
-denmark,DK,1973,3
+denmark,DK,1973,4
 denmark,DK,1974,1
 denmark,DK,1976,12
 denmark,DK,1977,2
@@ -588,15 +592,15 @@ denmark,DK,1996,10
 denmark,DK,1997,8
 denmark,DK,1998,11
 denmark,DK,1999,17
-denmark,DK,2000,18
+denmark,DK,2000,19
 denmark,DK,2001,11
 denmark,DK,2002,15
 denmark,DK,2003,17
 denmark,DK,2004,56
 denmark,DK,2005,39
-denmark,DK,2006,24
+denmark,DK,2006,25
 denmark,DK,2007,50
-denmark,DK,2008,43
+denmark,DK,2008,45
 denmark,DK,2009,41
 denmark,DK,2010,71
 denmark,DK,2011,181
@@ -606,14 +610,15 @@ denmark,DK,2014,314
 denmark,DK,2015,220
 denmark,DK,2016,25
 denmark,DK,2017,28
-denmark,DK,2018,13
+denmark,DK,2018,14
 denmark,DK,2019,22
-denmark,DK,2020,19
-denmark,DK,2021,20
+denmark,DK,2020,21
+denmark,DK,2021,21
 denmark,DK,2022,13
-denmark,DK,2023,49
-denmark,DK,2024,15
-denmark,DK,2025,3
+denmark,DK,2023,50
+denmark,DK,2024,23
+denmark,DK,2025,173
+denmark,DK,2026,33
 spain,ES,1889,1
 spain,ES,1938,1
 spain,ES,1942,1
@@ -647,7 +652,7 @@ spain,ES,1980,8
 spain,ES,1981,14
 spain,ES,1982,13
 spain,ES,1983,23
-spain,ES,1984,29
+spain,ES,1984,30
 spain,ES,1985,32
 spain,ES,1986,35
 spain,ES,1987,26
@@ -658,7 +663,7 @@ spain,ES,1991,50
 spain,ES,1992,57
 spain,ES,1993,62
 spain,ES,1994,89
-spain,ES,1995,90
+spain,ES,1995,91
 spain,ES,1996,49
 spain,ES,1997,68
 spain,ES,1998,103
@@ -674,7 +679,7 @@ spain,ES,2007,179
 spain,ES,2008,160
 spain,ES,2009,134
 spain,ES,2010,159
-spain,ES,2011,198
+spain,ES,2011,197
 spain,ES,2012,123
 spain,ES,2013,198
 spain,ES,2014,217
@@ -685,10 +690,11 @@ spain,ES,2018,150
 spain,ES,2019,112
 spain,ES,2020,52
 spain,ES,2021,43
-spain,ES,2022,71
-spain,ES,2023,42
-spain,ES,2024,23
-spain,ES,2025,11
+spain,ES,2022,72
+spain,ES,2023,43
+spain,ES,2024,27
+spain,ES,2025,20
+spain,ES,2026,5
 france,FR,1804,1
 france,FR,1852,1
 france,FR,1887,1
@@ -727,14 +733,14 @@ france,FR,1979,9
 france,FR,1980,11
 france,FR,1981,5
 france,FR,1982,7
-france,FR,1983,8
+france,FR,1983,7
 france,FR,1984,14
 france,FR,1985,15
 france,FR,1986,11
 france,FR,1987,17
 france,FR,1988,9
 france,FR,1989,14
-france,FR,1990,35
+france,FR,1990,36
 france,FR,1991,39
 france,FR,1992,53
 france,FR,1993,67
@@ -757,19 +763,20 @@ france,FR,2009,120
 france,FR,2010,163
 france,FR,2011,193
 france,FR,2012,89
-france,FR,2013,93
+france,FR,2013,94
 france,FR,2014,81
-france,FR,2015,147
+france,FR,2015,148
 france,FR,2016,176
 france,FR,2017,134
 france,FR,2018,78
 france,FR,2019,110
-france,FR,2020,51
-france,FR,2021,25
+france,FR,2020,52
+france,FR,2021,26
 france,FR,2022,14
-france,FR,2023,26
-france,FR,2024,15
-france,FR,2025,6
+france,FR,2023,27
+france,FR,2024,19
+france,FR,2025,20
+france,FR,2026,9
 united kingdom of great britain and northern ireland,GB,1869,1
 united kingdom of great britain and northern ireland,GB,1878,1
 united kingdom of great britain and northern ireland,GB,1887,1
@@ -838,14 +845,15 @@ united kingdom of great britain and northern ireland,GB,2014,214
 united kingdom of great britain and northern ireland,GB,2015,264
 united kingdom of great britain and northern ireland,GB,2016,182
 united kingdom of great britain and northern ireland,GB,2017,139
-united kingdom of great britain and northern ireland,GB,2018,134
-united kingdom of great britain and northern ireland,GB,2019,153
-united kingdom of great britain and northern ireland,GB,2020,64
-united kingdom of great britain and northern ireland,GB,2021,30
+united kingdom of great britain and northern ireland,GB,2018,135
+united kingdom of great britain and northern ireland,GB,2019,155
+united kingdom of great britain and northern ireland,GB,2020,65
+united kingdom of great britain and northern ireland,GB,2021,31
 united kingdom of great britain and northern ireland,GB,2022,15
-united kingdom of great britain and northern ireland,GB,2023,50
-united kingdom of great britain and northern ireland,GB,2024,41
-united kingdom of great britain and northern ireland,GB,2025,21
+united kingdom of great britain and northern ireland,GB,2023,52
+united kingdom of great britain and northern ireland,GB,2024,43
+united kingdom of great britain and northern ireland,GB,2025,24
+united kingdom of great britain and northern ireland,GB,2026,3
 india,IN,1838,1
 india,IN,1860,1
 india,IN,1866,1
@@ -888,10 +896,10 @@ india,IN,1949,5
 india,IN,1950,10
 india,IN,1951,4
 india,IN,1952,3
-india,IN,1953,8
+india,IN,1953,9
 india,IN,1954,8
 india,IN,1955,6
-india,IN,1956,10
+india,IN,1956,11
 india,IN,1957,3
 india,IN,1958,9
 india,IN,1959,11
@@ -922,7 +930,7 @@ india,IN,1983,17
 india,IN,1984,9
 india,IN,1985,10
 india,IN,1986,19
-india,IN,1987,14
+india,IN,1987,15
 india,IN,1988,13
 india,IN,1989,9
 india,IN,1990,2
@@ -935,7 +943,7 @@ india,IN,1996,15
 india,IN,1997,21
 india,IN,1998,9
 india,IN,1999,11
-india,IN,2000,24
+india,IN,2000,23
 india,IN,2001,33
 india,IN,2002,33
 india,IN,2003,50
@@ -943,7 +951,7 @@ india,IN,2004,16
 india,IN,2005,41
 india,IN,2006,49
 india,IN,2007,32
-india,IN,2008,39
+india,IN,2008,38
 india,IN,2009,60
 india,IN,2010,40
 india,IN,2011,43
@@ -959,12 +967,14 @@ india,IN,2020,58
 india,IN,2021,56
 india,IN,2022,39
 india,IN,2023,38
-india,IN,2024,23
-india,IN,2025,26
+india,IN,2024,26
+india,IN,2025,32
+india,IN,2026,10
 italy,IT,1904,1
 italy,IT,1906,1
 italy,IT,1923,1
 italy,IT,1927,1
+italy,IT,1930,1
 italy,IT,1931,1
 italy,IT,1933,2
 italy,IT,1937,1
@@ -1026,7 +1036,7 @@ italy,IT,2003,150
 italy,IT,2004,156
 italy,IT,2005,110
 italy,IT,2006,129
-italy,IT,2007,93
+italy,IT,2007,94
 italy,IT,2008,84
 italy,IT,2009,75
 italy,IT,2010,83
@@ -1034,17 +1044,18 @@ italy,IT,2011,113
 italy,IT,2012,118
 italy,IT,2013,87
 italy,IT,2014,80
-italy,IT,2015,56
-italy,IT,2016,88
+italy,IT,2015,57
+italy,IT,2016,90
 italy,IT,2017,100
 italy,IT,2018,47
 italy,IT,2019,30
 italy,IT,2020,98
-italy,IT,2021,40
-italy,IT,2022,44
-italy,IT,2023,28
-italy,IT,2024,14
-italy,IT,2025,4
+italy,IT,2021,41
+italy,IT,2022,48
+italy,IT,2023,29
+italy,IT,2024,18
+italy,IT,2025,10
+italy,IT,2026,4
 kenya,KE,1908,1
 kenya,KE,1909,1
 kenya,KE,1912,1
@@ -1053,6 +1064,7 @@ kenya,KE,1921,1
 kenya,KE,1923,1
 kenya,KE,1926,1
 kenya,KE,1929,1
+kenya,KE,1930,1
 kenya,KE,1932,1
 kenya,KE,1933,1
 kenya,KE,1936,1
@@ -1120,7 +1132,7 @@ kenya,KE,2002,11
 kenya,KE,2003,18
 kenya,KE,2004,16
 kenya,KE,2005,18
-kenya,KE,2006,45
+kenya,KE,2006,46
 kenya,KE,2007,34
 kenya,KE,2008,24
 kenya,KE,2009,39
@@ -1131,21 +1143,22 @@ kenya,KE,2013,29
 kenya,KE,2014,49
 kenya,KE,2015,44
 kenya,KE,2016,71
-kenya,KE,2017,62
+kenya,KE,2017,63
 kenya,KE,2018,52
 kenya,KE,2019,41
 kenya,KE,2020,40
 kenya,KE,2021,58
-kenya,KE,2022,39
-kenya,KE,2023,59
-kenya,KE,2024,73
-kenya,KE,2025,61
+kenya,KE,2022,44
+kenya,KE,2023,62
+kenya,KE,2024,75
+kenya,KE,2025,69
+kenya,KE,2026,16
 republic of korea,KR,1948,1
 republic of korea,KR,1949,1
-republic of korea,KR,1953,1
+republic of korea,KR,1953,2
 republic of korea,KR,1958,1
 republic of korea,KR,1960,1
-republic of korea,KR,1961,3
+republic of korea,KR,1961,4
 republic of korea,KR,1962,2
 republic of korea,KR,1963,5
 republic of korea,KR,1965,1
@@ -1160,10 +1173,11 @@ republic of korea,KR,1975,2
 republic of korea,KR,1977,1
 republic of korea,KR,1978,2
 republic of korea,KR,1980,2
+republic of korea,KR,1981,1
 republic of korea,KR,1982,4
 republic of korea,KR,1983,4
 republic of korea,KR,1985,1
-republic of korea,KR,1986,4
+republic of korea,KR,1986,5
 republic of korea,KR,1987,2
 republic of korea,KR,1988,3
 republic of korea,KR,1989,1
@@ -1174,39 +1188,40 @@ republic of korea,KR,1993,3
 republic of korea,KR,1994,10
 republic of korea,KR,1995,19
 republic of korea,KR,1996,8
-republic of korea,KR,1997,14
+republic of korea,KR,1997,13
 republic of korea,KR,1998,8
 republic of korea,KR,1999,16
 republic of korea,KR,2000,14
-republic of korea,KR,2001,13
-republic of korea,KR,2002,20
+republic of korea,KR,2001,12
+republic of korea,KR,2002,21
 republic of korea,KR,2003,8
-republic of korea,KR,2004,16
+republic of korea,KR,2004,17
 republic of korea,KR,2005,20
 republic of korea,KR,2006,15
-republic of korea,KR,2007,32
-republic of korea,KR,2008,23
-republic of korea,KR,2009,25
+republic of korea,KR,2007,34
+republic of korea,KR,2008,24
+republic of korea,KR,2009,26
 republic of korea,KR,2010,20
-republic of korea,KR,2011,38
-republic of korea,KR,2012,32
+republic of korea,KR,2011,39
+republic of korea,KR,2012,33
 republic of korea,KR,2013,9
-republic of korea,KR,2014,15
+republic of korea,KR,2014,17
 republic of korea,KR,2015,21
-republic of korea,KR,2016,14
+republic of korea,KR,2016,15
 republic of korea,KR,2017,7
 republic of korea,KR,2018,9
 republic of korea,KR,2019,10
-republic of korea,KR,2020,15
-republic of korea,KR,2021,4
-republic of korea,KR,2022,5
-republic of korea,KR,2023,7
-republic of korea,KR,2024,13
+republic of korea,KR,2020,16
+republic of korea,KR,2021,7
+republic of korea,KR,2022,7
+republic of korea,KR,2023,15
+republic of korea,KR,2024,21
+republic of korea,KR,2025,5
 mexico,MX,1882,1
 mexico,MX,1889,1
 mexico,MX,1899,1
 mexico,MX,1906,1
-mexico,MX,1917,5
+mexico,MX,1917,6
 mexico,MX,1918,3
 mexico,MX,1921,1
 mexico,MX,1922,2
@@ -1222,7 +1237,7 @@ mexico,MX,1936,3
 mexico,MX,1938,3
 mexico,MX,1940,3
 mexico,MX,1941,2
-mexico,MX,1942,1
+mexico,MX,1942,2
 mexico,MX,1943,2
 mexico,MX,1944,2
 mexico,MX,1945,1
@@ -1249,10 +1264,10 @@ mexico,MX,1968,2
 mexico,MX,1969,3
 mexico,MX,1970,3
 mexico,MX,1971,2
-mexico,MX,1972,6
+mexico,MX,1972,7
 mexico,MX,1973,2
 mexico,MX,1974,6
-mexico,MX,1975,4
+mexico,MX,1975,5
 mexico,MX,1976,8
 mexico,MX,1977,6
 mexico,MX,1978,9
@@ -1271,7 +1286,7 @@ mexico,MX,1990,15
 mexico,MX,1991,20
 mexico,MX,1992,33
 mexico,MX,1993,56
-mexico,MX,1994,132
+mexico,MX,1994,133
 mexico,MX,1995,95
 mexico,MX,1996,115
 mexico,MX,1997,68
@@ -1284,26 +1299,26 @@ mexico,MX,2003,73
 mexico,MX,2004,69
 mexico,MX,2005,63
 mexico,MX,2006,93
-mexico,MX,2007,94
-mexico,MX,2008,75
+mexico,MX,2007,95
+mexico,MX,2008,76
 mexico,MX,2009,99
 mexico,MX,2010,106
 mexico,MX,2011,120
 mexico,MX,2012,151
 mexico,MX,2013,217
 mexico,MX,2014,193
-mexico,MX,2015,156
+mexico,MX,2015,157
 mexico,MX,2016,182
 mexico,MX,2017,152
 mexico,MX,2018,90
-mexico,MX,2019,99
-mexico,MX,2020,101
-mexico,MX,2021,69
+mexico,MX,2019,100
+mexico,MX,2020,102
+mexico,MX,2021,71
 mexico,MX,2022,45
-mexico,MX,2023,43
-mexico,MX,2024,32
-mexico,MX,2025,22
-mexico,MX,2026,1
+mexico,MX,2023,46
+mexico,MX,2024,38
+mexico,MX,2025,26
+mexico,MX,2026,4
 nigeria,NG,1916,3
 nigeria,NG,1917,10
 nigeria,NG,1918,3
@@ -1375,7 +1390,7 @@ nigeria,NG,2008,7
 nigeria,NG,2009,17
 nigeria,NG,2010,12
 nigeria,NG,2011,24
-nigeria,NG,2012,11
+nigeria,NG,2012,19
 nigeria,NG,2013,12
 nigeria,NG,2014,14
 nigeria,NG,2015,22
@@ -1386,12 +1401,14 @@ nigeria,NG,2019,21
 nigeria,NG,2020,24
 nigeria,NG,2021,42
 nigeria,NG,2022,18
-nigeria,NG,2023,46
+nigeria,NG,2023,47
 nigeria,NG,2024,46
-nigeria,NG,2025,9
+nigeria,NG,2025,12
+nigeria,NG,2026,1
 netherlands kingdom of the,NL,1815,1
 netherlands kingdom of the,NL,1838,1
 netherlands kingdom of the,NL,1851,1
+netherlands kingdom of the,NL,1881,1
 netherlands kingdom of the,NL,1887,1
 netherlands kingdom of the,NL,1900,1
 netherlands kingdom of the,NL,1928,1
@@ -1427,7 +1444,7 @@ netherlands kingdom of the,NL,1984,3
 netherlands kingdom of the,NL,1985,3
 netherlands kingdom of the,NL,1986,4
 netherlands kingdom of the,NL,1987,1
-netherlands kingdom of the,NL,1988,1
+netherlands kingdom of the,NL,1988,2
 netherlands kingdom of the,NL,1989,5
 netherlands kingdom of the,NL,1990,4
 netherlands kingdom of the,NL,1991,5
@@ -1435,9 +1452,9 @@ netherlands kingdom of the,NL,1992,9
 netherlands kingdom of the,NL,1993,12
 netherlands kingdom of the,NL,1994,13
 netherlands kingdom of the,NL,1995,20
-netherlands kingdom of the,NL,1996,23
-netherlands kingdom of the,NL,1997,20
-netherlands kingdom of the,NL,1998,25
+netherlands kingdom of the,NL,1996,24
+netherlands kingdom of the,NL,1997,21
+netherlands kingdom of the,NL,1998,28
 netherlands kingdom of the,NL,1999,23
 netherlands kingdom of the,NL,2000,38
 netherlands kingdom of the,NL,2001,30
@@ -1447,24 +1464,24 @@ netherlands kingdom of the,NL,2004,27
 netherlands kingdom of the,NL,2005,34
 netherlands kingdom of the,NL,2006,27
 netherlands kingdom of the,NL,2007,33
-netherlands kingdom of the,NL,2008,30
+netherlands kingdom of the,NL,2008,31
 netherlands kingdom of the,NL,2009,11
 netherlands kingdom of the,NL,2010,5
 netherlands kingdom of the,NL,2011,13
 netherlands kingdom of the,NL,2012,13
 netherlands kingdom of the,NL,2013,4
 netherlands kingdom of the,NL,2014,16
-netherlands kingdom of the,NL,2015,11
+netherlands kingdom of the,NL,2015,13
 netherlands kingdom of the,NL,2016,9
 netherlands kingdom of the,NL,2017,4
 netherlands kingdom of the,NL,2018,7
 netherlands kingdom of the,NL,2019,10
 netherlands kingdom of the,NL,2020,6
-netherlands kingdom of the,NL,2021,12
+netherlands kingdom of the,NL,2021,13
 netherlands kingdom of the,NL,2022,11
-netherlands kingdom of the,NL,2023,12
-netherlands kingdom of the,NL,2024,1
-netherlands kingdom of the,NL,2025,5
+netherlands kingdom of the,NL,2023,13
+netherlands kingdom of the,NL,2024,2
+netherlands kingdom of the,NL,2025,6
 new zealand,NZ,1908,3
 new zealand,NZ,1921,1
 new zealand,NZ,1926,1
@@ -1480,7 +1497,7 @@ new zealand,NZ,1955,3
 new zealand,NZ,1956,2
 new zealand,NZ,1958,1
 new zealand,NZ,1960,3
-new zealand,NZ,1961,2
+new zealand,NZ,1961,3
 new zealand,NZ,1962,1
 new zealand,NZ,1963,3
 new zealand,NZ,1964,3
@@ -1516,11 +1533,11 @@ new zealand,NZ,1994,15
 new zealand,NZ,1995,10
 new zealand,NZ,1996,13
 new zealand,NZ,1997,20
-new zealand,NZ,1998,20
+new zealand,NZ,1998,21
 new zealand,NZ,1999,27
 new zealand,NZ,2000,27
 new zealand,NZ,2001,32
-new zealand,NZ,2002,28
+new zealand,NZ,2002,29
 new zealand,NZ,2003,15
 new zealand,NZ,2004,30
 new zealand,NZ,2005,41
@@ -1531,19 +1548,20 @@ new zealand,NZ,2009,20
 new zealand,NZ,2010,55
 new zealand,NZ,2011,17
 new zealand,NZ,2012,46
-new zealand,NZ,2013,9
-new zealand,NZ,2014,12
-new zealand,NZ,2015,27
+new zealand,NZ,2013,12
+new zealand,NZ,2014,13
+new zealand,NZ,2015,28
 new zealand,NZ,2016,33
-new zealand,NZ,2017,48
+new zealand,NZ,2017,49
 new zealand,NZ,2018,19
 new zealand,NZ,2019,8
-new zealand,NZ,2020,18
+new zealand,NZ,2020,19
 new zealand,NZ,2021,18
-new zealand,NZ,2022,24
-new zealand,NZ,2023,15
-new zealand,NZ,2024,5
-new zealand,NZ,2025,10
+new zealand,NZ,2022,25
+new zealand,NZ,2023,16
+new zealand,NZ,2024,7
+new zealand,NZ,2025,15
+new zealand,NZ,2026,4
 poland,PL,1948,1
 poland,PL,1957,1
 poland,PL,1958,2
@@ -1562,7 +1580,7 @@ poland,PL,1979,1
 poland,PL,1981,1
 poland,PL,1982,1
 poland,PL,1984,1
-poland,PL,1985,2
+poland,PL,1985,3
 poland,PL,1986,1
 poland,PL,1987,1
 poland,PL,1988,1
@@ -1571,11 +1589,11 @@ poland,PL,1990,5
 poland,PL,1991,12
 poland,PL,1992,11
 poland,PL,1993,1
-poland,PL,1994,7
+poland,PL,1994,8
 poland,PL,1995,8
 poland,PL,1996,10
 poland,PL,1997,9
-poland,PL,1998,13
+poland,PL,1998,11
 poland,PL,1999,4
 poland,PL,2000,10
 poland,PL,2001,34
@@ -1610,6 +1628,7 @@ sweden,SE,1929,1
 sweden,SE,1949,1
 sweden,SE,1956,1
 sweden,SE,1957,1
+sweden,SE,1962,1
 sweden,SE,1964,2
 sweden,SE,1966,4
 sweden,SE,1967,3
@@ -1667,11 +1686,11 @@ sweden,SE,2018,19
 sweden,SE,2019,10
 sweden,SE,2020,17
 sweden,SE,2021,23
-sweden,SE,2022,15
-sweden,SE,2023,3
-sweden,SE,2024,15
-sweden,SE,2025,16
-sweden,SE,2026,1
+sweden,SE,2022,17
+sweden,SE,2023,5
+sweden,SE,2024,17
+sweden,SE,2025,19
+sweden,SE,2026,9
 thailand,TH,1913,1
 thailand,TH,1925,1
 thailand,TH,1937,2
@@ -1726,7 +1745,7 @@ thailand,TH,2000,16
 thailand,TH,2001,38
 thailand,TH,2002,17
 thailand,TH,2003,17
-thailand,TH,2004,12
+thailand,TH,2004,13
 thailand,TH,2005,17
 thailand,TH,2006,6
 thailand,TH,2007,23
@@ -1738,15 +1757,15 @@ thailand,TH,2012,10
 thailand,TH,2013,14
 thailand,TH,2014,8
 thailand,TH,2015,46
-thailand,TH,2016,35
-thailand,TH,2017,22
+thailand,TH,2016,36
+thailand,TH,2017,24
 thailand,TH,2018,16
-thailand,TH,2019,31
+thailand,TH,2019,32
 thailand,TH,2020,7
 thailand,TH,2021,15
 thailand,TH,2022,10
-thailand,TH,2023,12
-thailand,TH,2024,30
+thailand,TH,2023,14
+thailand,TH,2024,31
 thailand,TH,2025,2
 united states of america,US,1851,10
 united states of america,US,1862,1
@@ -1774,10 +1793,10 @@ united states of america,US,1922,3
 united states of america,US,1923,2
 united states of america,US,1924,3
 united states of america,US,1925,1
-united states of america,US,1926,1
+united states of america,US,1926,2
 united states of america,US,1929,1
 united states of america,US,1930,2
-united states of america,US,1931,1
+united states of america,US,1931,2
 united states of america,US,1933,3
 united states of america,US,1934,2
 united states of america,US,1935,2
@@ -1815,7 +1834,7 @@ united states of america,US,1968,4
 united states of america,US,1969,7
 united states of america,US,1970,13
 united states of america,US,1971,6
-united states of america,US,1972,13
+united states of america,US,1972,14
 united states of america,US,1973,14
 united states of america,US,1974,20
 united states of america,US,1975,58
@@ -1833,25 +1852,25 @@ united states of america,US,1986,23
 united states of america,US,1987,9
 united states of america,US,1988,20
 united states of america,US,1989,25
-united states of america,US,1990,41
+united states of america,US,1990,47
 united states of america,US,1991,23
-united states of america,US,1992,42
-united states of america,US,1993,24
-united states of america,US,1994,19
+united states of america,US,1992,43
+united states of america,US,1993,25
+united states of america,US,1994,18
 united states of america,US,1995,24
-united states of america,US,1996,34
+united states of america,US,1996,36
 united states of america,US,1997,15
 united states of america,US,1998,15
 united states of america,US,1999,18
-united states of america,US,2000,24
+united states of america,US,2000,25
 united states of america,US,2001,15
-united states of america,US,2002,18
-united states of america,US,2003,12
+united states of america,US,2002,23
+united states of america,US,2003,14
 united states of america,US,2004,17
 united states of america,US,2005,13
 united states of america,US,2006,12
 united states of america,US,2007,16
-united states of america,US,2008,14
+united states of america,US,2008,17
 united states of america,US,2009,29
 united states of america,US,2010,25
 united states of america,US,2011,19
@@ -1859,16 +1878,17 @@ united states of america,US,2012,26
 united states of america,US,2013,43
 united states of america,US,2014,31
 united states of america,US,2015,34
-united states of america,US,2016,31
+united states of america,US,2016,32
 united states of america,US,2017,10
 united states of america,US,2018,34
-united states of america,US,2019,19
+united states of america,US,2019,23
 united states of america,US,2020,75
-united states of america,US,2021,47
-united states of america,US,2022,15
-united states of america,US,2023,7
-united states of america,US,2024,5
-united states of america,US,2025,6
+united states of america,US,2021,48
+united states of america,US,2022,18
+united states of america,US,2023,11
+united states of america,US,2024,8
+united states of america,US,2025,7
+united states of america,US,2026,1
 viet nam,VN,1968,1
 viet nam,VN,1969,1
 viet nam,VN,1977,1
@@ -1905,15 +1925,16 @@ viet nam,VN,2013,65
 viet nam,VN,2014,65
 viet nam,VN,2015,58
 viet nam,VN,2016,26
-viet nam,VN,2017,32
-viet nam,VN,2018,37
-viet nam,VN,2019,33
-viet nam,VN,2020,30
-viet nam,VN,2021,36
-viet nam,VN,2022,48
-viet nam,VN,2023,35
-viet nam,VN,2024,32
-viet nam,VN,2025,20
+viet nam,VN,2017,33
+viet nam,VN,2018,39
+viet nam,VN,2019,34
+viet nam,VN,2020,31
+viet nam,VN,2021,37
+viet nam,VN,2022,50
+viet nam,VN,2023,37
+viet nam,VN,2024,41
+viet nam,VN,2025,50
+viet nam,VN,2026,22
 south africa,ZA,1911,1
 south africa,ZA,1913,1
 south africa,ZA,1935,2
@@ -1942,7 +1963,7 @@ south africa,ZA,1980,4
 south africa,ZA,1981,2
 south africa,ZA,1982,5
 south africa,ZA,1983,8
-south africa,ZA,1984,12
+south africa,ZA,1984,14
 south africa,ZA,1986,5
 south africa,ZA,1987,4
 south africa,ZA,1988,4
@@ -1955,12 +1976,12 @@ south africa,ZA,1994,14
 south africa,ZA,1995,13
 south africa,ZA,1996,19
 south africa,ZA,1997,32
-south africa,ZA,1998,38
+south africa,ZA,1998,39
 south africa,ZA,1999,18
 south africa,ZA,2000,32
 south africa,ZA,2001,20
 south africa,ZA,2002,29
-south africa,ZA,2003,48
+south africa,ZA,2003,49
 south africa,ZA,2004,44
 south africa,ZA,2005,48
 south africa,ZA,2006,47
@@ -1972,14 +1993,15 @@ south africa,ZA,2011,70
 south africa,ZA,2012,74
 south africa,ZA,2013,105
 south africa,ZA,2014,86
-south africa,ZA,2015,80
+south africa,ZA,2015,81
 south africa,ZA,2016,49
-south africa,ZA,2017,51
+south africa,ZA,2017,52
 south africa,ZA,2018,37
 south africa,ZA,2019,58
 south africa,ZA,2020,48
-south africa,ZA,2021,29
+south africa,ZA,2021,30
 south africa,ZA,2022,8
-south africa,ZA,2023,34
+south africa,ZA,2023,36
 south africa,ZA,2024,19
-south africa,ZA,2025,2
+south africa,ZA,2025,6
+south africa,ZA,2026,8

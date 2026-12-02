@@ -1,7 +1,7 @@
 """
 AWPRI — multivariate analysis of the rebuilt panel
 
-24 countries, 2010 to 2022, 12 variables in three layers. This replaces the
+24 countries, 2010 to 2024, 12 variables in three layers. This replaces the
 version written against the published 15-variable dataset, which named eight
 columns that no longer exist and, more seriously, ran two analyses that could
 not have told anyone anything.
@@ -106,7 +106,7 @@ LAYERS = {"L1": LAYER1_VARS, "L2": LAYER2_VARS, "L3": LAYER3_VARS}
 LAYER_OF = {SHORT_NAMES[v]: lab for lab, vs in LAYERS.items() for v in vs}
 LAYER_TITLE = {"L1": "animal-use exposure", "L2": "governance capacity",
                "L3": "AI amplification"}
-REPORT_YEAR = 2022
+REPORT_YEAR = 2024
 BASE_YEAR = 2010
 PROJECT_TO = 2030
 
@@ -184,7 +184,7 @@ def run_correlations(norm):
     log("\n" + "=" * 74)
     log("1. CORRELATION STRUCTURE")
     log("=" * 74)
-    log("  Spearman, 2022 cross-section, n=24. Pairs above |0.6| only: with 66")
+    log(f"  Spearman, {REPORT_YEAR} cross-section, n=24. Pairs above |0.6| only: with 66")
     log("  pairs at n=24 some will clear p<.05 by chance, so the table is read")
     log("  for structure and not for individual significance.")
 
@@ -254,7 +254,7 @@ def run_pca(norm):
     for i in range(4):
         out[f"PC{i+1}"] = scores[:, i].round(4)
     out["region"] = out["country_iso2"].map(REGIONS)
-    out.to_csv(os.path.join(ML_DIR, "pca_scores_2022.csv"), index=False)
+    out.to_csv(os.path.join(ML_DIR, f"pca_scores_{REPORT_YEAR}.csv"), index=False)
 
     fig, ax = plt.subplots(figsize=(9, 7))
     ax.scatter(scores[:, 0], scores[:, 1], s=42, c="#333", zorder=3)
@@ -316,7 +316,7 @@ def run_clustering(norm):
     out = d[["country_iso2", "country_name", "cluster", "risk_archetype",
              "AWPRI_score", "L1_score", "L2_score", "L3_score"]].copy()
     out["region"] = out["country_iso2"].map(REGIONS)
-    out.to_csv(os.path.join(ML_DIR, "clusters_2022.csv"), index=False)
+    out.to_csv(os.path.join(ML_DIR, f"clusters_{REPORT_YEAR}.csv"), index=False)
 
     with open(os.path.join(ML_DIR, "cluster_diagnostics.json"), "w") as fh:
         json.dump({"k_selected": best_k, "n": len(d),
@@ -371,7 +371,7 @@ def run_contributions(norm):
     log("  countries out more, not because it was weighted more heavily.")
 
     tab.to_csv(os.path.join(ML_DIR, "variable_contributions.csv"), index=False)
-    lay.round(4).to_csv(os.path.join(ML_DIR, "layer_contributions_2022.csv"))
+    lay.round(4).to_csv(os.path.join(ML_DIR, f"layer_contributions_{REPORT_YEAR}.csv"))
 
     fig, ax = plt.subplots(figsize=(9, 6))
     cmap = {"L1": "#4a4a4a", "L2": "#8a8a8a", "L3": "#c4c4c4"}
@@ -446,7 +446,7 @@ def run_projection(norm):
     log("\n" + "=" * 74)
     log(f"6. TREND EXTRAPOLATION TO {PROJECT_TO}")
     log("=" * 74)
-    log("  OLS on year, per country, 13 points each, with 95% prediction")
+    log(f"  OLS on year, per country, {len(PANEL_YEARS)} points each, with 95% prediction")
     log("  intervals. This is an extrapolation of relative position on the")
     log("  assumption that nothing changes, and it is reported as one. It is")
     log("  not a forecast of animal welfare and the word forecast is avoided.")
@@ -474,7 +474,7 @@ def run_projection(norm):
                          "slope_per_year": round(float(slope), 5),
                          "slope_p": round(float(p), 4),
                          "r_squared": round(float(fit.rsquared), 4),
-                         "method": "OLS linear trend, 2010-2022"})
+                         "method": f"OLS linear trend, {PANEL_YEARS[0]}-{PANEL_YEARS[-1]}"})
     proj = pd.DataFrame(rows)
 
     end = proj[proj["year"] == PROJECT_TO].sort_values("projected",
@@ -487,8 +487,11 @@ def run_projection(norm):
         log(f"  {r['country_name']:16s} {r['projected']:.3f}  "
             f"[{r['lower_95']:.3f}, {r['upper_95']:.3f}]  width {width:.3f}"
             f"  slope {r['slope_per_year']:+.5f}{stars(r['slope_p'])}")
+    ahead = PROJECT_TO - REPORT_YEAR
+    ahead = ("zero one two three four five six seven eight nine".split()[ahead]
+             if ahead < 10 else str(ahead))
     log(f"\n  median interval width {(end['upper_95']-end['lower_95']).median():.3f}"
-        f" on a scale of 0 to 1. Intervals this wide are the finding: eight")
+        f" on a scale of 0 to 1. Intervals this wide are the finding: {ahead}")
     log("  years out, the trend does not separate most of these countries.")
 
     proj.to_csv(os.path.join(ML_DIR, "projection_2030.csv"), index=False)
@@ -532,9 +535,9 @@ def main():
     log("\n" + "=" * 74)
     log("written to data/ml/")
     for f in ["correlations.csv", "correlation_pairs.csv", "pca_loadings.csv",
-              "pca_scores_2022.csv", "clusters_2022.csv",
+              f"pca_scores_{REPORT_YEAR}.csv", f"clusters_{REPORT_YEAR}.csv",
               "cluster_diagnostics.json", "variable_contributions.csv",
-              "layer_contributions_2022.csv", "change_decomposition.csv",
+              f"layer_contributions_{REPORT_YEAR}.csv", "change_decomposition.csv",
               "projection_2030.csv"]:
         p = os.path.join(ML_DIR, f)
         log(f"  {f:32s} {os.path.getsize(p):>8,d} bytes")

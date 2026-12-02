@@ -28,7 +28,9 @@ everything that matches multiplies the count by about four.
 VAR_02 asked for item 2761, "Freshwater Fish", for a variable named aquaculture
 share. That understates every coastal country: the United Kingdom is 3.7 per
 cent on freshwater fish alone and 17.7 per cent on all aquatic animals. The item
-is now 2960, "Fish, Seafood". The name has changed too, because Food Balance
+is now 2960, which FAOSTAT called "Fish, Seafood" until the release of 23
+November 2026 and "Aquatic Animals" since. The variable name has changed too,
+because Food Balance
 Sheets report supply and cannot distinguish farmed from wild-caught: a genuine
 aquaculture share needs FishStat, and no item code in FBS can produce one.
 
@@ -100,7 +102,7 @@ SLAUGHTER_THOUSAND = [
 ]
 
 FBS_MEAT = 2943          # Meat
-FBS_AQUATIC = 2960       # Fish, Seafood
+FBS_AQUATIC = 2960       # Aquatic Animals, called Fish, Seafood before 23 Nov 2026
 FBS_SUPPLY_KG = 645      # Food supply quantity (kg/capita/yr)
 
 POP_ITEM = 3010          # Population

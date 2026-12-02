@@ -7,10 +7,13 @@ Science* rejected. They are kept so the "what changed from the first version"
 claims on the methodology page can be checked against the actual numbers.
 
 They are **not** the dataset the index, the site or the revised manuscript are
-built on. That is:
+built on. The site is built on the 2024 edition, and the revised manuscript on
+the 2022 edition:
 
-    data/final/panel_awpri_normalized.csv    24 countries x 13 years (2010-2022),
-                                             12 variables, 312 rows
+    data/final/panel_awpri_normalized.csv    2024 edition, 24 countries x 15 years
+                                             (2010-2024), 12 variables, 360 rows
+    data/published_2022_edition/             2022 edition, 24 countries x 13 years
+                                             (2010-2022), 12 variables, 312 rows
 
 Three things in the files here have since been withdrawn outright — VAR_08
 public concern, VAR_11 AI governance framework, VAR_15 livestock AI patent

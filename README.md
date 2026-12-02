@@ -2,7 +2,7 @@
 
 The AWPRI compares the volume of animal use a country carries against the governance
 capacity standing over that use. It covers 12 indicators across 24 countries and the
-years 2010 to 2022, and every value in it comes from a named public source.
+years 2010 to 2024, and every value in it comes from a named public source.
 
 **Live index.** https://awpri.aiinsocietyhub.com
 
@@ -33,29 +33,44 @@ the methodology page of the site.
 | | |
 |---|---|
 | Countries | 24 |
-| Years | 2010 to 2022 (13 years) |
-| Country-years | 312 |
+| Years | 2010 to 2024 (15 years) |
+| Country-years | 360 |
 | Variables | 12 |
-| Observed values | 3,744 |
+| Observed values | 4,320 |
 | Imputed values | 0 |
 
 **Data sources.** FAOSTAT (Crops and Livestock Products, Food Balance Sheets,
-Macro-Statistics, Population), FAOLEX, World Bank Worldwide Governance Indicators,
-V-Dem v15, Freedom House, OpenAlex.
+Macro-Statistics, Population), FAOLEX, V-Dem v15, OpenAlex.
 
 ## What the analysis finds
 
-- China holds the highest score in 2022 at 0.703, followed by Vietnam at 0.663 and
-  Thailand at 0.612.
+- China holds the highest score in 2024 at 0.699, followed by Vietnam at 0.611 and
+  India at 0.566.
 - Clustering the three layer scores selects two groups, not three. The silhouette
-  score at k = 2 is 0.504 against 0.444 at k = 3.
-- The index does not reproduce the World Animal Protection Animal Protection Index
-  (Spearman rho = -0.264, p = 0.213, n = 24). Layer 1 on its own does
-  (rho = -0.485, p = 0.016). The composite and the WAP grade are not measuring the
-  same thing, and the paper says so.
-- The construction survives 46 robustness checks. Rank correlation against the index
-  as built stays above 0.98 under z-score normalisation, pooled min-max bounds,
-  layer reweighting and leave-one-variable-out.
+  score at k = 2 is 0.459 against 0.438 at k = 3.
+- The composite correlates negatively with the overall grade of the World Animal
+  Protection Animal Protection Index (Spearman rho = -0.427, p = 0.037, n = 24).
+  A better WAP grade is coded as a higher number, so a negative rho is the direction
+  expected of a risk index. Of the three layers, only the governance capacity layer
+  correlates negatively with the WAP grade at the five per cent level
+  (rho = -0.790, p < 0.001). The WAP grades and the FAOLEX legislation counts in the
+  governance capacity layer both measure animal welfare law, so the agreement between
+  the AWPRI and the WAP index does not show that either index tracks animal outcomes.
+- The ranking was rebuilt 46 ways. Of the 46 rebuilt rankings, 29 keep a rank
+  correlation above 0.98 with the index as built. The lowest rank correlation, 0.783,
+  comes from dropping the governance capacity layer, and the choice of layer weights
+  moves the ranking more than the choice of normalisation.
+
+## The 2022 edition
+
+The 2022 edition covered the same 24 countries from 2010 to 2022, 312 country-years
+in all, and is the edition reported in the revised manuscript under review at the
+*Journal of Applied Animal Welfare Science*. The 2024 edition adds 2023 and 2024 and
+reads newer releases of the FAOSTAT Food Balance Sheets, FAOLEX and OpenAlex, and
+those releases also revise some values from 2010 to 2022. The files of the 2022
+edition are kept unchanged under `data/published_2022_edition/`, and the methodology
+page of the site counts, variable by variable, how many 2010 to 2022 values the
+newer releases changed.
 
 ## What changed from the first version
 
@@ -81,7 +96,7 @@ pip install -r requirements.txt
 ```
 
 Collection writes to `data/raw/`, which is not in the repository. The FAOLEX complete
-collection alone is an 84.7 MB zip and a 333 MB extract, and every download URL is
+collection alone is an 89.3 MB zip and a 351 MB extract, and every download URL is
 recorded in the collection scripts.
 
 ```bash
@@ -113,8 +128,9 @@ python3 src/panel_figures.py
 ```
 
 The site is generated from the same files the analysis writes, so it cannot show a
-number the pipeline did not produce. It builds to `../awpri-site-upload/`, which is
-static HTML with no server behind it.
+number the pipeline did not produce. It builds to `../awpri-site-2024-edition/`, which
+is static HTML with no server behind it. The build stops if pointed at
+`../awpri-site-upload/`, the folder that holds the live 2022 edition.
 
 ```bash
 python3 site/build_site.py
@@ -153,6 +169,7 @@ awpri-pipeline/
 │   ├── processed/               one file per layer
 │   ├── final/                   the panel, codebook, robustness, validation
 │   ├── ml/                      PCA, clusters, contributions, projections
+│   ├── published_2022_edition/  the 2022 edition, kept unchanged
 │   └── published_v1/            the superseded first version, for comparison only
 └── logs/                        collection and analysis logs
 ```

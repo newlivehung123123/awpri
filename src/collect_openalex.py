@@ -15,8 +15,8 @@ every country's year-on-year ratio was exactly 1.15 or 1.20. Here a failed query
 aborts the run.
 
 One request per country-construct. OpenAlex returns the whole publication-year
-distribution for a filter through group_by, so the 13 panel years come back
-in a single response and not in 13. That is 100 requests instead of 1,300.
+distribution for a filter through group_by, so the 15 panel years come back
+in a single response and not in 15. That is 100 requests instead of 1,500.
 It was verified against the per-year route before being adopted: Australia's
 animal welfare counts for 2010 to 2022 are identical either way.
 
@@ -77,10 +77,15 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(me
 logger = logging.getLogger(__name__)
 
 BASE_URL = "https://api.openalex.org/works"
-MAILTO = "jasehung123@gmail.com"      # OpenAlex polite pool
+# Contact address for OpenAlex's polite pool, read from the environment so that
+# no address is committed with the code. The API key, not the address, sets the
+# daily budget, so a run without the address loses nothing.
+MAILTO = os.environ.get("AWPRI_CONTACT_EMAIL", "").strip()
+USER_AGENT = (f"AWPRI academic research (mailto:{MAILTO})" if MAILTO
+              else "AWPRI academic research")
 REQUEST_DELAY = 1.0                    # 1 req/s; the polite pool 429s well below
                                        # its nominal 10/s, and 429 recovery is slow
-YEARS = list(range(2010, 2023))        # panel window, see check_sources.py
+YEARS = list(range(2010, 2025))        # panel window, see panel_config.PANEL_YEARS
 
 KEY_FILE = os.path.expanduser("~/.openalex_api_key")
 MAX_WAIT = 120                         # never sleep longer than this on a 429.
@@ -188,8 +193,9 @@ def openalex_year_counts(country_iso2, query, retries=5):
         "filter": ",".join(filters),
         "group_by": "publication_year",
         "per-page": 200,          # group_by is truncated by per-page; 200 is the max
-        "mailto": MAILTO,
     }
+    if MAILTO:
+        fields["mailto"] = MAILTO
     key = api_key()
     if key:
         fields["api_key"] = key
@@ -198,9 +204,7 @@ def openalex_year_counts(country_iso2, query, retries=5):
     last = None
     for attempt in range(1, retries + 1):
         try:
-            req = urllib.request.Request(
-                url, headers={"User-Agent": f"AWPRI academic research (mailto:{MAILTO})"}
-            )
+            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
             with urllib.request.urlopen(req, timeout=60) as resp:
                 if resp.status != 200:
                     raise CollectionError(f"HTTP {resp.status}")

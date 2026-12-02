@@ -1,0 +1,25 @@
+country_iso2,country_name,cluster,risk_archetype,AWPRI_score,L1_score,L2_score,L3_score,region
+AR,Argentina,0,lower risk,0.3928,0.5621,0.4244,0.192,Latin America & Caribbean
+AU,Australia,0,lower risk,0.4582,0.7399,0.2249,0.4098,East Asia & Pacific
+BR,Brazil,0,lower risk,0.4064,0.622,0.2778,0.3195,Latin America & Caribbean
+CA,Canada,0,lower risk,0.4515,0.6001,0.3127,0.4417,North America
+CN,China,1,higher risk,0.6985,0.5023,1.0,0.5932,East Asia & Pacific
+DE,Germany,0,lower risk,0.3312,0.4792,0.1903,0.3242,Europe & Central Asia
+DK,Denmark,0,lower risk,0.3287,0.629,0.1023,0.2549,Europe & Central Asia
+ES,Spain,0,lower risk,0.4251,0.6888,0.1656,0.4208,Europe & Central Asia
+FR,France,0,lower risk,0.3898,0.6095,0.2389,0.3209,Europe & Central Asia
+GB,United Kingdom,0,lower risk,0.3864,0.5471,0.2416,0.3704,Europe & Central Asia
+IN,India,1,higher risk,0.5664,0.3176,0.5408,0.8409,South Asia
+IT,Italy,0,lower risk,0.4152,0.537,0.1886,0.52,Europe & Central Asia
+KE,Kenya,1,higher risk,0.3369,0.1577,0.4481,0.4049,Sub-Saharan Africa
+KR,South Korea,0,lower risk,0.5408,0.6794,0.3121,0.6309,East Asia & Pacific
+MX,Mexico,1,higher risk,0.5038,0.5208,0.5551,0.4356,Latin America & Caribbean
+NG,Nigeria,1,higher risk,0.3812,0.219,0.5201,0.4044,Sub-Saharan Africa
+NL,Netherlands,0,lower risk,0.3447,0.6466,0.0736,0.3139,Europe & Central Asia
+NZ,New Zealand,0,lower risk,0.3674,0.6466,0.3072,0.1485,East Asia & Pacific
+PL,Poland,0,lower risk,0.4025,0.6798,0.189,0.3386,Europe & Central Asia
+SE,Sweden,0,lower risk,0.295,0.5557,0.0177,0.3115,Europe & Central Asia
+TH,Thailand,1,higher risk,0.5236,0.545,0.5458,0.4801,East Asia & Pacific
+US,United States,0,lower risk,0.5331,0.7475,0.332,0.5199,North America
+VN,Vietnam,1,higher risk,0.6113,0.4828,0.7828,0.5682,East Asia & Pacific
+ZA,South Africa,1,higher risk,0.4176,0.398,0.3872,0.4677,Sub-Saharan Africa

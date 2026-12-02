@@ -1,0 +1,25 @@
+country_iso2,country_name,PC1,PC2,PC3,PC4,region
+AR,Argentina,-1.4156,1.852,-2.1897,-0.6546,Latin America & Caribbean
+AU,Australia,-2.0292,0.6332,0.6986,0.6424,East Asia & Pacific
+BR,Brazil,-1.838,0.9972,-1.1254,-1.0934,Latin America & Caribbean
+CA,Canada,-0.8987,0.7223,0.1776,1.2735,North America
+CN,China,5.0608,3.4288,1.0513,-0.4995,East Asia & Pacific
+DE,Germany,-1.368,-0.6694,0.1688,0.3415,Europe & Central Asia
+DK,Denmark,-2.4007,-1.1637,0.0784,-0.1482,Europe & Central Asia
+ES,Spain,-1.74,-0.2002,0.669,-0.1205,Europe & Central Asia
+FR,France,-1.2749,0.4565,0.303,-0.4208,Europe & Central Asia
+GB,United Kingdom,-1.198,-0.0584,0.2394,0.6529,Europe & Central Asia
+IN,India,4.9328,-2.3631,1.5506,1.0417,South Asia
+IT,Italy,-0.2758,-1.6638,0.4339,0.3917,Europe & Central Asia
+KE,Kenya,2.2773,-1.6086,-2.5729,0.488,Sub-Saharan Africa
+KR,South Korea,0.2333,0.4633,1.7989,0.7644,East Asia & Pacific
+MX,Mexico,0.7565,1.2964,-0.5819,-1.1177,Latin America & Caribbean
+NG,Nigeria,3.9166,-2.741,-1.7701,0.1511,Sub-Saharan Africa
+NL,Netherlands,-1.9686,-1.9224,1.1415,-1.2465,Europe & Central Asia
+NZ,New Zealand,-1.7335,0.2194,-1.1306,1.1977,East Asia & Pacific
+PL,Poland,-2.1855,-0.1989,0.3741,-0.9434,Europe & Central Asia
+SE,Sweden,-1.7986,-2.3407,1.0814,-0.8221,Europe & Central Asia
+TH,Thailand,2.8719,-0.3685,0.0658,-1.6682,East Asia & Pacific
+US,United States,-1.8033,2.8354,0.263,1.1669,North America
+VN,Vietnam,3.7813,2.141,0.5524,-0.2615,East Asia & Pacific
+ZA,South Africa,0.098,0.2533,-1.2774,0.8843,Sub-Saharan Africa

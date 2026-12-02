@@ -21,7 +21,7 @@ scenario says "move this country to the level the 75th percentile of
 the panel already has", or "to the level of the best performer in its own
 region". Those are observed quantities. The size of the move is then compared
 with the distribution of moves countries have actually made on that variable
-between 2010 and 2022, which is the closest thing to a feasibility statement
+between 2010 and 2024, which is the closest thing to a feasibility statement
 this data can support: not whether a policy would work, but whether a change of
 that size has ever happened.
 
@@ -61,7 +61,7 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW_PATH = os.path.join(BASE_DIR, "data", "final", "panel_awpri_raw.csv")
 NORM_PATH = os.path.join(BASE_DIR, "data", "final", "panel_awpri_normalized.csv")
 
-REPORT_YEAR = 2022
+REPORT_YEAR = 2024
 INVERT_COLS = {SHORT_NAMES[v] for v in INVERT_VARS}
 
 LEG_STOCK = SHORT_NAMES["VAR_03"]
@@ -192,7 +192,7 @@ class ScenarioCalculator:
         return float((m["AWPRI_score_new"] - m["AWPRI_score_old"]).abs().max())
 
     def _observed_moves(self):
-        """Every within-country change on every variable, 2010 to 2022.
+        """Every within-country change on every variable, 2010 to 2024.
 
         The distribution of these is what a scenario's required move is compared
         against. Changes are taken on the normalised scale so they are in the
@@ -372,7 +372,7 @@ class ScenarioCalculator:
                 "stated benchmark. It does not say that any policy would move "
                 "them there, how long that would take, or what would happen to "
                 "the animals. The observed-move figures say only how often a "
-                "change of that size appears anywhere in the 2010-2022 panel."
+                "change of that size appears anywhere in the 2010-2024 panel."
             ),
         }
 

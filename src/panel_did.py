@@ -40,11 +40,11 @@ assessed on three points.
 
 Regulation (EU) 2017/625 on official controls, in application from 14 December
 2019, is the one instrument that leaves a usable pre-period: nine years before,
-four after. It is also the instrument closest to what the review asked about,
+six after. It is also the instrument closest to what the review asked about,
 since it governs how member states inspect and enforce, animal welfare included.
 
 The estimate is a two-way fixed effects event study with country and year
-effects, event-time indicators from k = -9 to k = +3, k = -1 omitted as the
+effects, event-time indicators from k = -9 to k = +5, k = -1 omitted as the
 reference, and standard errors clustered by country. The pre-treatment
 coefficients are reported individually and are not collapsed into a single
 pre-trend interaction, because a single interaction can be flat while the
@@ -52,7 +52,7 @@ individual leads are not.
 
 What this cannot establish
 --------------------------
-The post-period is 2019 to 2022, so three of its four years are the pandemic,
+The post-period is 2019 to 2024, so three of its six years are the pandemic,
 which hit food systems, research output and enforcement capacity differently in
 Europe than elsewhere. Anything estimated here is the effect of the regulation
 and the pandemic together and cannot be separated into the two. There are 24

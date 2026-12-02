@@ -49,6 +49,13 @@ BULK_BASE = "https://bulks-faostat.fao.org/production"
 TIMEOUT = 120
 CHUNK = 1 << 20
 
+# Contact address for the request header, read from the environment so that no
+# address is committed with the code. Without it the request carries the project
+# name alone.
+CONTACT = os.environ.get("AWPRI_CONTACT_EMAIL", "").strip()
+USER_AGENT = (f"AWPRI academic research (mailto:{CONTACT})" if CONTACT
+              else "AWPRI academic research")
+
 # (url filename, extracted name in data/raw, what it is for)
 FILES = [
     ("Production_Crops_Livestock_E_All_Data_(Normalized).zip",
@@ -89,8 +96,7 @@ def download(name, dest, retries=3):
 
     for attempt in range(1, retries + 1):
         have = os.path.getsize(part) if os.path.exists(part) else 0
-        req = urllib.request.Request(url, headers={
-            "User-Agent": "AWPRI academic research (mailto:jasehung123@gmail.com)"})
+        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
         if have:
             req.add_header("Range", f"bytes={have}-")
             logger.info("  resuming from %s", human(have))

@@ -21,15 +21,19 @@ Reads:
   data/final/external_validation.csv      against the WAP Animal Protection Index
   data/final/event_study.csv              the EU official-controls event study
   data/ml/projection_2030.csv             OLS trend with prediction intervals
-  data/ml/clusters_2022.csv               k-means groups
+  data/ml/clusters_<latest year>.csv      k-means groups
   data/ml/variable_contributions.csv      variance shares
-  data/ml/layer_contributions_2022.csv
-  data/ml/change_decomposition.csv        2010 to 2022, per variable
+  data/ml/layer_contributions_<latest year>.csv
+  data/ml/change_decomposition.csv        first to latest year, per variable
   data/ml/pca_loadings.csv
   data/ml/cluster_diagnostics.json
 
 Run:  python3 build_site.py
-Output: ../awpri-site-upload/  (upload the CONTENTS to the subdomain root)
+Output: ../awpri-site-2024-edition/  (upload the CONTENTS to the subdomain root)
+
+The 2022 edition, which stays live while the JAAWS manuscript is under review,
+was built into ../awpri-site-upload/. This build never writes there, and stops
+if DIST is pointed at it.
 """
 
 import json
@@ -43,17 +47,21 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 PIPELINE = HERE.parent
-DIST = PIPELINE.parent / "awpri-site-upload"
+DIST = PIPELINE.parent / "awpri-site-2024-edition"
+if DIST.name == "awpri-site-upload":
+    raise SystemExit("DIST points at the live 2022 edition upload folder, which "
+                     "build() deletes before writing. Not building.")
 BUILD = str(int(time.time()))
 
 sys.path.insert(0, str(PIPELINE / "src"))
-from panel_config import ISO2_TO_ISO3, PANEL_COUNTRIES          # noqa: E402
+from panel_config import ISO2_TO_ISO3, PANEL_COUNTRIES, PANEL_YEARS  # noqa: E402
 from panel_meta import (COLS, LABELS, LAYER_COLS, LAYER_NAME,   # noqa: E402
                         LAYERS as LAYER_SPEC, PATHWAY_OF, REGIONS,
                         SOURCE_OF, SUPPORT_OF, UNIT_OF, VARIABLES,
                         WEIGHT_OF, WITHDRAWN)
 from panel_assemble import SHORT_NAMES, INVERT_VARS             # noqa: E402
 from policy_sim import SCENARIOS, ScenarioCalculator            # noqa: E402
+from panel_did import EU_MEMBERS                                # noqa: E402
 
 BASE_URL = "https://awpri.aiinsocietyhub.com"
 MAIN_SITE = "https://aiinsocietyhub.com"
@@ -103,6 +111,27 @@ def ordinal(n):
 
 N_COUNTRIES = len(PANEL_COUNTRIES)
 N_VARS = len(COLS)
+
+# The 2022 edition, kept unchanged in data/published_2022_edition/, and the
+# release each variable's source was read from for this build.
+ED22_LAST = 2022
+
+
+def release_of(col: str) -> str:
+    """The source release behind one variable in this build, in words."""
+    src = SOURCE_OF[col]
+    if "Food Balance" in src:
+        return "FAOSTAT Food Balance Sheets, released 23 November 2026"
+    if "FAOLEX" in src:
+        return "FAOLEX, downloaded 2 December 2026"
+    if "OpenAlex" in src:
+        return "OpenAlex, retrieved 2 December 2026"
+    if "QCL" in src:
+        return f"FAOSTAT production and population, as in the {ED22_LAST} edition"
+    if "V-Dem v15" in src:
+        return f"V-Dem version 15, as in the {ED22_LAST} edition"
+    raise SystemExit(f"no release recorded for {col} ({src})")
+
 
 # The country and benchmark the calculator opens on. The opening panel walks
 # the reader through this exact case with live numbers, so the two must agree.
@@ -338,11 +367,16 @@ def load_data():
         "validation": pd.read_csv(p / "data/final/external_validation.csv"),
         "event_study": pd.read_csv(p / "data/final/event_study.csv"),
         "projection": pd.read_csv(p / "data/ml/projection_2030.csv"),
-        "clusters": pd.read_csv(p / "data/ml/clusters_2022.csv"),
+        "clusters": pd.read_csv(p / f"data/ml/clusters_{PANEL_YEARS[-1]}.csv"),
         "contrib": pd.read_csv(p / "data/ml/variable_contributions.csv"),
-        "layer_contrib": pd.read_csv(p / "data/ml/layer_contributions_2022.csv"),
+        "layer_contrib": pd.read_csv(
+            p / f"data/ml/layer_contributions_{PANEL_YEARS[-1]}.csv"),
         "change": pd.read_csv(p / "data/ml/change_decomposition.csv"),
         "pca": pd.read_csv(p / "data/ml/pca_loadings.csv"),
+        "norm_2022": pd.read_csv(
+            p / "data/published_2022_edition/panel_awpri_normalized.csv"),
+        "raw_2022": pd.read_csv(
+            p / "data/published_2022_edition/panel_awpri_raw.csv"),
     }
     d["diagnostics"] = json.loads(
         (p / "data/ml/cluster_diagnostics.json").read_text())
@@ -470,8 +504,14 @@ def prep(d):
     layer_shares = {r["layer"]: round(float(r["variance_share"]), 4)
                     for _, r in d["layer_contrib"].iterrows()}
 
+    va = d["validation"]
+    wap = va[(va["source"] == "rebuilt") & (va["measure"] == "AWPRI_score")
+             & (va["wap_grade"] == "overall_numeric")].iloc[0]
+
     meta = {
         "site": SITE_TITLE,
+        "wap_rho": round(float(wap["rho_raw"]), 3),
+        "wap_p": round(float(wap["p_raw"]), 3),
         "latest_year": latest, "first_year": first, "years": years,
         "n_countries": N_COUNTRIES, "n_vars": N_VARS,
         "layers": LAYERS,
@@ -500,7 +540,8 @@ LEDE_HOME = (f"The AWPRI compares the volume of animal "
              f"which welfare law is enforced, and Layer 3 measures how national "
              f"research effort divides between automating animal agriculture and "
              f"studying animal welfare. The index covers {N_VARS} indicators "
-             f"over {N_COUNTRIES} countries and the years 2010 to 2022, with "
+             f"over {N_COUNTRIES} countries and the years {PANEL_YEARS[0]} to "
+             f"{PANEL_YEARS[-1]}, with "
              f"every value traceable to a named public source.")
 
 
@@ -533,8 +574,7 @@ def dataset_ld(meta, *, country=None) -> dict:
         "description": (
             f"Animal-use exposure, animal welfare governance capacity and AI "
             f"amplification for {scope}, {first} to {latest}, on {N_VARS} "
-            f"indicators drawn from FAOSTAT, FAOLEX, the World Bank Worldwide "
-            f"Governance Indicators, V-Dem, Freedom House and OpenAlex. Scores "
+            f"indicators drawn from FAOSTAT, FAOLEX, V-Dem and OpenAlex. Scores "
             f"run from 0 to 1 and a higher score means greater risk."),
         "url": url,
         "identifier": PAPER_DOI,
@@ -1181,7 +1221,7 @@ def build_simulator(meta):
          f"""<p class="card-body">The final column of the variable table compares the
          requested move against every within-country change on that variable observed
          between {first} and {latest}, taken over all ordered pairs of years so that a
-         13-year change is counted alongside a one-year change. A reading of 0.0 per cent
+         {latest - first}-year change is counted alongside a one-year change. A reading of 0.0 per cent
          means that no country in this panel has ever moved that far on that variable.
          That share is the closest statement about feasibility the data supports. The
          share does not report whether a policy would work. The share reports whether a
@@ -1223,6 +1263,11 @@ def build_simulator(meta):
     value. The conversion is performed in the pipeline so that the substituted figure
     shown in the table stands in the variable's own units.</p>""", "benchmark-details")
 
+    if not (meta["wap_rho"] < 0 and meta["wap_p"] < 0.05):
+        raise SystemExit("The composite is no longer significantly and negatively "
+                         "associated with the WAP overall grade, and the simulator "
+                         "page says it is. Rewrite that sentence before building.")
+    wap_rho = f"{meta['wap_rho']:.3f}".replace("-", "\u2212")
     limits = panel("What These Numbers Cannot Tell You", f"""
     <ul class="prose" style="max-width:none">
     <li><b>No causal claim is made.</b> This page performs arithmetic on a published
@@ -1244,10 +1289,13 @@ def build_simulator(meta):
     touch Layer 3 should be read on that footing.</li>
     <li><b>The AWPRI is not validated against welfare outcomes.</b> No harmonised
     cross-national series of on-farm welfare outcomes exists for these countries and
-    years. Tested against World Animal Protection's Animal Protection Index, the composite
-    score shows no significant association (Spearman ρ = −0.264, p = 0.213), and the
-    <a href="/methodology/#validation">methodology page</a> reports that divergence as a
-    result about what the two instruments measure.</li>
+    years. The composite score correlates negatively with the overall grade of World
+    Animal Protection's Animal Protection Index (Spearman ρ = {wap_rho}, p =
+    {meta['wap_p']:.3f}). The letter grades of the Animal Protection Index are converted
+    to numbers so that a better grade is a higher number, and a negative correlation is
+    therefore the direction expected of a risk index. The
+    <a href="/methodology/#validation">methodology page</a> explains why the negative
+    correlation does not show that the AWPRI tracks welfare outcomes.</li>
     </ul>""", "limits")
 
     body = (page_title_block(SITE_TITLE,
@@ -1315,11 +1363,20 @@ def build_methodology(meta, d):
     Applied Animal Welfare Science</i> and rejected with an invitation to resubmit. The
     revision changed the measurement and not the wording. Three variables were withdrawn for having no usable
     source, two were rebuilt on documented legislation instead of a general rights index,
-    one country and eight years were dropped because the underlying statistics do not
-    cover them, and the second layer was renamed because the earlier name did not describe
+    one country and six years were dropped because the statistics available at the
+    time did not cover them, and the second layer was renamed because the earlier name did not describe
     what the layer measured. <a href="#withdrawn">What changed and why</a> is set out
     below. Where a claim in the published paper no longer holds, this site follows the
-    data and not the paper.</p>""",
+    data and not the paper.</p>
+    <p class="card-body" style="margin-top:1.1rem">The second version of the AWPRI has
+    two editions. The {ED22_LAST} edition covers {N_COUNTRIES} countries from {first}
+    to {ED22_LAST} and is the edition reported in the revised manuscript submitted to
+    the <i>Journal of Applied Animal Welfare Science</i>. The {latest} edition,
+    documented on this page, applies the same variables, weights and normalisation to
+    the same {N_COUNTRIES} countries from {first} to {latest}, drawing on source
+    releases retrieved up to 2 December 2026. <a href="#edition2022">What changed
+    between the {ED22_LAST} edition and the {latest} edition</a> is set out
+    below.</p>""",
                      "overview")
 
     scope = panel("What the Index Measures, and What It Does Not", f"""
@@ -1518,12 +1575,17 @@ def build_methodology(meta, d):
     in 2020 and re-estimated the series only back to {first}. Splicing the old and new
     series would put a methodological break inside the panel. The published version ran
     from 2004 and did exactly that.</li>
-    <li><b>Why {N_COUNTRIES} countries.</b> Japan is absent from the FAOSTAT Food Balance
-    Sheets and cannot be given values for three Layer 1 variables without inventing them,
-    so it was dropped; the published version carried it. The remaining {N_COUNTRIES} are
-    the countries for which every one of the {N_VARS} variables is available in every
-    year. Availability in every year is the whole selection rule, and the rule is applied
-    mechanically. The earlier
+    <li><b>Why {N_COUNTRIES} countries.</b> The first version carried Japan. The FAOSTAT
+    Food Balance Sheets available when the second version was built did not cover Japan,
+    Japan could not be given values for three Layer 1 variables without inventing the
+    values, and Japan was dropped. The remaining {N_COUNTRIES} countries are the
+    countries for which every one of the {N_VARS} variables was available in every
+    year. Availability in every year is the whole selection rule, and the rule is
+    applied mechanically. The Food Balance Sheets released on 23 November 2026 cover
+    Japan from {first} to {latest}, and the {latest} edition keeps the
+    {N_COUNTRIES} countries of the {ED22_LAST} edition so that the {ED22_LAST}
+    edition and the {latest} edition differ only in years and source releases. The
+    earlier
     version described its panel as countries with "documented welfare legislation
     advancement" and "substantial agricultural AI adoption" without defining either, which
     left the selection unreproducible.</li>
@@ -1608,6 +1670,24 @@ def build_methodology(meta, d):
     loo = rb[rb["check"].str.startswith("leave out")]
     worst = struct.loc[struct["spearman_vs_as_built"].idxmin()]
     loo_worst = loo.loc[loo["spearman_vs_as_built"].idxmin()]
+    # The "What this shows" paragraph compares the normalisation checks with the
+    # weighting checks and names the single variable whose removal moves the ranking
+    # most. Each premise is checked here so that a rebuild cannot print a stale claim.
+    norm_rb = struct[struct["check"].str.startswith(("z-score", "min-max"))]
+    wt_rb = struct[struct["check"].str.startswith("layer weights")]
+    var_rb = struct[struct["check"].str.startswith("without VAR_")]
+    v14 = var_rb.loc[var_rb["spearman_vs_as_built"].idxmin()]
+    v14_movers = [m.split() for m in v14["biggest_movers"].split(", ")]
+    v14_top = [c for c, mv in v14_movers if abs(int(mv)) == int(v14["max_rank_move"])]
+    if not (len(norm_rb) == 3 and len(wt_rb) == 4
+            and norm_rb["spearman_vs_as_built"].min()
+            > wt_rb["spearman_vs_as_built"].min()
+            and norm_rb["max_rank_move"].max() < wt_rb["max_rank_move"].max()
+            and "VAR_14" in v14["check"] and len(v14_top) == 1):
+        raise SystemExit("The robustness paragraph no longer fits "
+                         "robustness_summary.csv. Rewrite it before building.")
+    v14_name = d["norm"].drop_duplicates("country_iso2").set_index(
+        "country_iso2")["country_name"][v14_top[0]]
     rrows = "".join(
         f'<tr><td>{r["check"]}</td><td class="num">{r["spearman_vs_as_built"]:.4f}</td>'
         f'<td class="num">{int(r["max_rank_move"])}</td>'
@@ -1627,17 +1707,20 @@ def build_methodology(meta, d):
     <th>Biggest movers</th></tr></thead>
     <tbody>{rrows}</tbody></table></div>
     <p class="card-body" style="margin-top:1.1rem"><b>What this shows.</b> The
-    normalisation choice barely matters. Z-scoring within year gives ρ =
-    {float(struct.iloc[0]["spearman_vs_as_built"]):.4f} and moves no country more than
-    two places. The weighting choice matters more. The weakest of all
+    normalisation choice matters less than the weighting choice. The alternative
+    normalisations give ρ between {norm_rb["spearman_vs_as_built"].min():.4f} and
+    {norm_rb["spearman_vs_as_built"].max():.4f} and move no country more than
+    {num(norm_rb["max_rank_move"].max())} places, while the alternative layer weightings
+    give ρ between {wt_rb["spearman_vs_as_built"].min():.4f} and
+    {wt_rb["spearman_vs_as_built"].max():.4f} and move a country as many as
+    {num(wt_rb["max_rank_move"].max())} places. The weakest of all
     {len(struct)} structural checks is "{worst["check"]}" at ρ =
-    {worst["spearman_vs_as_built"]:.4f}, moving one country
-    {int(worst["max_rank_move"])} places, and dropping a whole layer changes the ranking
+    {worst["spearman_vs_as_built"]:.4f}, with a largest move of
+    {num(worst["max_rank_move"])} places, and dropping a whole layer changes the ranking
     substantially, as it should, since the three layers measure different things. The
     most consequential single variable is the animal welfare research base. Dropping
-    that variable takes ρ down to
-    {float(rb[rb["check"].str.contains("VAR_14")]["spearman_vs_as_built"].iloc[0]):.4f}
-    and moves the United States 10 places.</p>
+    that variable takes ρ down to {v14["spearman_vs_as_built"]:.4f} and moves
+    {v14_name} {num(v14["max_rank_move"])} places.</p>
     <p class="card-body" style="margin-top:1.1rem"><b>Sample dependence.</b> Because the
     min-max bounds are set by the panel, every score depends on which countries are in
     the panel. The {len(loo)} leave-one-out checks measure the size of that dependence,
@@ -1661,6 +1744,48 @@ def build_methodology(meta, d):
     l1_o = _v("rebuilt", "L1_score", "overall_numeric")
     l2_o = _v("rebuilt", "L2_score", "overall_numeric")
     rol = _v("rebuilt", "rule_of_law_risk", "farm_numeric")
+    l1_f = _v("rebuilt", "L1_score", "farm_numeric")
+    l2_f = _v("rebuilt", "L2_score", "farm_numeric")
+    l3_o = _v("rebuilt", "L3_score", "overall_numeric")
+    l3_f = _v("rebuilt", "L3_score", "farm_numeric")
+    farm_all = va[(va["source"] == "rebuilt") & (va["wap_grade"] == "farm_numeric")]
+    top_f = farm_all.loc[farm_all["rho_raw"].abs().idxmax()]
+    use_f = farm_all.set_index("measure").loc[
+        ["farmed_animals_per_capita", "animal_protein_share"]]
+
+    def _p(x):
+        return "p &lt; 0.001" if x < 0.001 else f"p = {x:.3f}"
+
+    # Every claim in the two paragraphs under the table, checked against the file.
+    premises = {
+        "composite negative at the five per cent level":
+            new_o["rho_raw"] < 0 and new_o["p_raw"] < 0.05,
+        "composite just outside the five per cent level net of income":
+            0.05 <= new_o["p_partial"] < 0.10,
+        "earlier version not significant net of income":
+            old_o["p_partial"] >= 0.05,
+        "governance layer negative on both grades and net of income":
+            (l2_o["rho_raw"] < 0 and l2_o["p_raw"] < 0.05 and l2_f["rho_raw"] < 0
+             and l2_f["p_raw"] < 0.05 and l2_o["p_partial"] < 0.05),
+        "exposure layer not negative at the five per cent level":
+            not any(r["rho_raw"] < 0 and r["p_raw"] < 0.05 for r in (l1_o, l1_f)),
+        "exposure layer positive on the farm grade, not net of income":
+            (l1_f["rho_raw"] > 0 and l1_f["p_raw"] < 0.05
+             and l1_f["p_partial"] >= 0.05
+             and abs(l1_f["rho_partial_net_of_lgdp"]) < abs(l1_f["rho_raw"]) / 2),
+        "slaughter and animal protein share positive on the farm grade":
+            bool(((use_f["rho_raw"] > 0) & (use_f["p_raw"] < 0.05)).all()),
+        "AI layer not significant on either grade":
+            l3_o["p_raw"] >= 0.05 and l3_f["p_raw"] >= 0.05,
+        "legislation stock the strongest farm-grade correlate, ahead of rule of law":
+            (top_f["measure"] == "welfare_legislation_stock_risk"
+             and abs(rol["rho_raw"]) < abs(top_f["rho_raw"])),
+    }
+    failed = [k for k, ok in premises.items() if not ok]
+    if failed:
+        raise SystemExit("The validation paragraphs no longer fit "
+                         "external_validation.csv (" + "; ".join(failed) + "). "
+                         "Rewrite them before building.")
     vrows = "".join(
         f'<tr><td>{lab}</td><td class="num">{r["rho_raw"]:+.3f}</td>'
         f'<td class="num">{r["p_raw"]:.3f}</td>'
@@ -1684,29 +1809,37 @@ def build_methodology(meta, d):
     <th class="num">ρ net of log GDPpc</th><th class="num">p</th></tr></thead>
     <tbody>{vrows}</tbody></table></div>
     <p class="card-body" style="margin-top:1.1rem"><b>How to read the table.</b> The
-    composite is <b>not</b> significantly associated with the WAP grade (ρ =
-    {new_o["rho_raw"]:+.3f}, p = {new_o["p_raw"]:.3f}). The earlier version of the index
-    reported a stronger association (ρ = {old_o["rho_raw"]:+.3f}, p =
-    {old_o["p_raw"]:.3f}), but that came from variables since withdrawn, and it did not
-    survive adjustment for income (p = {old_o["p_partial"]:.3f}). This site does not
-    describe the index as validated.</p>
-    <p class="card-body" style="margin-top:1.1rem">Taken as a result and not a
-    failure, the divergence is informative and it is the reason the index is now framed as
-    one of exposure and capacity, not of protection. WAP grades what a state has
-    committed to on paper. AWPRI's first layer counts animals, and it is the layer that
-    does correlate with the WAP grade (ρ = {l1_o["rho_raw"]:+.3f}, p =
-    {l1_o["p_raw"]:.3f}, and it holds net of income at p =
-    {l1_o["p_partial"]:.3f}). The direction of that association is that countries WAP
-    grades well tend to use fewer animals per person. The governance layer, which
-    contains the legislation counts, is unrelated to the WAP grade (ρ =
-    {l2_o["rho_raw"]:+.3f}, p = {l2_o["p_raw"]:.3f}). Counting instruments in FAOLEX and
-    grading policy commitments are not measuring the same thing, and the strongest
-    correlate of the WAP
-    farm-animal grade in the whole dataset is rule of law (ρ = {rol["rho_raw"]:+.3f}),
-    which is not about animals at all.</p>
+    WAP letter grades were converted so that a better grade is a higher number, and a
+    negative ρ is therefore the direction expected of a risk index. The composite
+    correlates negatively with the WAP overall grade (ρ = {new_o["rho_raw"]:+.3f},
+    {_p(new_o["p_raw"])}). Net of income the composite's correlation is
+    ρ = {new_o["rho_partial_net_of_lgdp"]:+.3f}, just outside the five per cent level
+    ({_p(new_o["p_partial"])}). The earlier version of the index reported a correlation
+    of ρ = {old_o["rho_raw"]:+.3f} ({_p(old_o["p_raw"])}), but the earlier version's
+    correlation came from variables since withdrawn and did not survive adjustment for
+    income ({_p(old_o["p_partial"])}). This site does not describe the index as
+    validated.</p>
+    <p class="card-body" style="margin-top:1.1rem">Of the three layers, only the
+    governance capacity layer correlates negatively with the WAP grades at the five per
+    cent level. WAP grades what a state has committed to on paper, and the governance
+    capacity layer, which contains the FAOLEX counts of animal welfare instruments,
+    correlates strongly with the WAP overall grade (ρ = {l2_o["rho_raw"]:+.3f},
+    {_p(l2_o["p_raw"])}) and holds net of income
+    (ρ = {l2_o["rho_partial_net_of_lgdp"]:+.3f}, {_p(l2_o["p_partial"])}). The strongest
+    correlate of the WAP farm-animal grade in the whole dataset is the stock of animal
+    welfare instruments in FAOLEX (ρ = {top_f["rho_raw"]:+.3f}), ahead of rule of law
+    (ρ = {rol["rho_raw"]:+.3f}), which is not about animals at all. The animal-use
+    exposure layer runs the other way. Countries with a better WAP farm-animal grade
+    tend to slaughter more farmed animals per person and draw more of their protein
+    from animals, and the animal-use exposure layer correlates positively with the WAP
+    farm-animal grade (ρ = {l1_f["rho_raw"]:+.3f}, {_p(l1_f["p_raw"])}). Net of income
+    the positive correlation largely disappears
+    (ρ = {l1_f["rho_partial_net_of_lgdp"]:+.3f}, {_p(l1_f["p_partial"])}). The AI
+    amplification layer does not correlate with either WAP grade at the five per cent
+    level.</p>
     <p class="note" style="margin-top:0.8rem"><b>Still outstanding.</b> The Animal
-    Protection Index is itself a measure of policy commitment, so agreement between the
-    two indices would not have demonstrated that either index tracks animal outcomes.
+    Protection Index is itself a measure of policy commitment, so the agreement between
+    the two indices does not demonstrate that either index tracks animal outcomes.
     The validation the AWPRI needs is against inspection coverage, non-compliance rates
     and enforcement actions. The realistic source for those three quantities is the
     official controls reporting of the European Union, which covers roughly nine of
@@ -1718,6 +1851,7 @@ def build_methodology(meta, d):
     ev = d["event_study"]
     main = ev[(ev["design"] == "2017/625, GB treated")
               & (ev["outcome"] == "composite_ex_legislation")]
+    event_year = int(main.loc[main["event_time"] == 0, "year"].iloc[0])
     pre = main[main["period"] == "pre"]
     post = main[main["period"] == "post"]
     n_sig_pre = int((pre["p"] < 0.05).sum())
@@ -1737,8 +1871,10 @@ def build_methodology(meta, d):
     window that opened after the policies the design named had already taken effect. The
     comparison has been rebuilt around the one instrument the panel can bracket in time,
     Regulation (EU) 2017/625 on official controls, which applied from December 2019. The
-    United Kingdom is the treated country, and the specification carries
-    {num(len(pre))} pre-periods and {num(len(post))} post-periods around a {latest - 3}
+    treated countries are the {num(len(EU_MEMBERS))} EU member states in the panel and
+    the United Kingdom, the other {num(N_COUNTRIES - len(EU_MEMBERS) - 1)} countries
+    form the comparison group, and the specification carries
+    {num(len(pre))} pre-periods and {num(len(post))} post-periods around a {event_year}
     reference year.</p>
     <p class="card-body" style="margin-top:1.1rem">The outcome is the composite score
     <b>excluding the legislation variables</b>. Excluding those variables is the point of
@@ -1746,8 +1882,8 @@ def build_methodology(meta, d):
     regulation changed a count of regulations, which is mechanical. The result is a null.
     {sig_sentence} Two placebo specifications are reported alongside the main
     specification in <code>data/final/event_study.csv</code>. The first placebo drops the
-    treated country and the second dates the event to 2020.</p>
-    <p class="note" style="margin-top:0.8rem">A null over four post-periods on
+    United Kingdom and the second dates the event to 2020.</p>
+    <p class="note" style="margin-top:0.8rem">A null over {num(len(post))} post-periods on
     {N_COUNTRIES} countries is weak evidence of anything. The null is reported because
     the alternative is to report nothing and leave the earlier causal language standing.
     The
@@ -1755,6 +1891,84 @@ def build_methodology(meta, d):
     "performs as designed"; a single country moving in an expected direction over a window
     that contains no identified intervention shows nothing of the kind, and that claim has
     been withdrawn.</p>""", "events")
+
+    # The 2022 edition, kept unchanged in data/published_2022_edition/. Every
+    # number in this panel is computed from those files and the current ones.
+    shared = list(range(first, ED22_LAST + 1))
+    n22 = N_COUNTRIES * len(shared)
+    r_new = (d["raw"][d["raw"]["year"].isin(shared)]
+             .set_index(["country_iso2", "year"]).sort_index())
+    r_old = d["raw_2022"].set_index(["country_iso2", "year"]).sort_index()
+    if not r_new.index.equals(r_old.index):
+        raise SystemExit(f"The {ED22_LAST} edition and this build do not cover the "
+                         f"same country-years from {first} to {ED22_LAST}, and the "
+                         f"edition comparison assumes they do. Not building.")
+    n_changed = {c: int(((r_new[c] - r_old[c]).abs() > 5e-5).sum()) for c in COLS}
+    same_release = [c for c in COLS if release_of(c).endswith("edition")]
+    moved_anyway = [c for c in same_release if n_changed[c]]
+    if moved_anyway:
+        raise SystemExit(f"{moved_anyway} use the same release in both editions and "
+                         f"still changed before {ED22_LAST + 1}, which the edition "
+                         f"panel says cannot happen. Find out why before building.")
+    ed_rows = "".join(
+        f'<tr><td>{LABELS[c]}</td><td>{release_of(c)}</td>'
+        f'<td class="num">{n_changed[c]}</td></tr>' for c in COLS)
+
+    s_new = (d["norm"][d["norm"]["year"] == ED22_LAST]
+             .set_index("country_iso2")["AWPRI_score"])
+    s_old = (d["norm_2022"][d["norm_2022"]["year"] == ED22_LAST]
+             .set_index("country_iso2")["AWPRI_score"].reindex(s_new.index))
+    ed_rho = float(s_new.rank().corr(s_old.rank()))
+    pos_new = s_new.rank(ascending=False, method="min").astype(int)
+    pos_old = s_old.rank(ascending=False, method="min").astype(int)
+    shift = (pos_new - pos_old).abs()
+    n_moved = int((shift > 0).sum())
+    names = d["norm"].drop_duplicates("country_iso2").set_index(
+        "country_iso2")["country_name"]
+    if n_moved == 0:
+        moved_sentence = (f"Every country holds the same {ED22_LAST} position in "
+                          f"the {ED22_LAST} edition and the {latest} edition.")
+    else:
+        top = shift[shift == shift.max()].index
+        parts = [f"{names[c]}, from {ordinal(pos_old[c])} to {ordinal(pos_new[c])}"
+                 for c in top]
+        lead = ("The largest move is " if len(parts) == 1 else
+                "The largest moves are ")
+        moved_sentence = (
+            f"Of the {N_COUNTRIES} countries, {num(n_moved)} "
+            f"{'holds' if n_moved == 1 else 'hold'} a different "
+            f"{ED22_LAST} position in the {latest} edition. {lead}"
+            f"{' and '.join(parts)}.")
+    edition2022 = panel(f"What Changed From the {ED22_LAST} Edition", f"""
+    <p class="card-body">The {ED22_LAST} edition covered {N_COUNTRIES} countries from
+    {first} to {ED22_LAST}, {n22} country-years in all. The {latest} edition covers the
+    same {N_COUNTRIES} countries from {first} to {latest}, {n_obs} country-years in all,
+    with the same {N_VARS} variables, the same weights and the same normalisation within
+    each year. The {ED22_LAST} edition is the edition reported in the revised manuscript
+    submitted to the <i>Journal of Applied Animal Welfare Science</i>, and the files of
+    the {ED22_LAST} edition are kept unchanged in the repository.</p>
+    <p class="card-body" style="margin-top:1.1rem">The {ED22_LAST} edition was built
+    from source releases retrieved on 4 and 5 August 2026. The {latest} edition reads
+    newer releases of the FAOSTAT Food Balance Sheets, FAOLEX and OpenAlex, retrieved on
+    2 December 2026, and the newer releases also revise values from {first} to
+    {ED22_LAST}. The FAOSTAT production and population files
+    and V-Dem version 15 are the same in the {ED22_LAST} edition and the {latest}
+    edition. The table below counts, for each variable, how many of the {n22} values
+    from {first} to {ED22_LAST} differ between the {ED22_LAST} edition and the {latest}
+    edition.</p>
+    <div class="table-scroll" style="margin-top:1rem"><table class="data">
+    <thead><tr><th>Variable</th><th>Release used in the {latest} edition</th>
+    <th class="num">Values changed, {first} to {ED22_LAST}</th></tr></thead>
+    <tbody>{ed_rows}</tbody></table></div>
+    <p class="card-body" style="margin-top:1.1rem">The {ED22_LAST} ranking of the
+    {N_COUNTRIES} countries in the {latest} edition agrees with the {ED22_LAST} ranking
+    in the {ED22_LAST} edition at Spearman ρ = {ed_rho:.3f}. {moved_sentence}</p>
+    <p class="note" style="margin-top:0.8rem">Adding {ED22_LAST + 1} and {latest} also
+    changes every result computed on the latest year or on the whole span. The clusters,
+    the variance shares and the robustness checks on this page are computed on the
+    {latest} cross-section, the trends and projections are fitted to the years from
+    {first} to {latest}, and the event study has {num(len(post))} post-periods where the
+    {ED22_LAST} edition had four.</p>""", "edition2022")
 
     wrows2 = "".join(
         f'<details class="mcat"><summary>{vid}. {w["label"]}</summary>'
@@ -1773,7 +1987,8 @@ def build_methodology(meta, d):
     five-year flow. The plant protein variable was replaced by the animal share of protein
     supply and moved into the exposure layer, since it measures how much of a diet comes
     from animals, and not any policy direction. Layer 3 was rebuilt on OpenAlex work
-    counts with annual GDP and population denominators, in place of the previous mixture
+    counts, each count taken as a share of all OpenAlex works from the same country in
+    the same year, in place of the previous mixture
     of hand-typed dictionaries and backward extrapolation. Layer 2 was renamed from
     "Policy Trajectory" to "{LAYERS["L2"]}", because the layer holds a cross-section of
     institutional conditions in a given year, and calling a level a trajectory invited
@@ -1830,9 +2045,11 @@ def build_methodology(meta, d):
                    ("composition", "What the Score Is Made Of", "scatter"),
                    ("robustness", "Robustness", "radar"),
                    ("validation", "External Validation", "trend"),
+                   ("edition2022", f"The {ED22_LAST} Edition", "info"),
                    ("withdrawn", "What Changed", "info")])
             + overview + scope + calc + weights + codebook + panel_p + composition
-            + robustness + validation + events + withdrawn + sources + citation)
+            + robustness + validation + events + edition2022 + withdrawn + sources
+            + citation)
     return layout(f"Methodology | {SITE_TITLE} | AI in Society",
                   f"How the AWPRI is built. {N_VARS} variables in three layers, min-max "
                   f"normalisation within year, a full codebook, "

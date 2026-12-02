@@ -1,75 +1,77 @@
 ==============================================================================
-AWPRI EXTERNAL VALIDATION — 2026-08-04T22:43:09.410513
+AWPRI EXTERNAL VALIDATION — 2026-12-02T20:21:38.862583
 Instrument: World Animal Protection API 2020 | read at 2020 | n = 24 (dropped JP)
 ==============================================================================
 
 --- inputs ---
   WAP 2020: 25 countries, overall B-F, farm B-G
-  GDP per capita 2020: 1,610 to 58,107 USD (2015 prices)
-  rebuilt index: 312 rows, 24 countries, 2010-2022
+  GDP per capita 2020: 1,610 to 58,096 USD (2015 prices)
+  rebuilt index: 360 rows, 24 countries, 2010-2024
   as-submitted index: 475 rows, 25 countries, 2004-2022
 
 INDEX AND LAYERS — rebuilt
   a valid risk measure should be NEGATIVE against both grades
   measure                                        vs overall          vs farm animals
                                             raw     net GDP          raw     net GDP
-  AWPRI_score                           -0.264    -0.222         -0.301    -0.269   
-  L1_score                              -0.484*   -0.461*        -0.392    -0.355   
-  L2_score                              -0.105    -0.034         -0.136    -0.058   
-  L3_score                              -0.208    -0.192         -0.302    -0.315   
+  AWPRI_score                           -0.427*   -0.403         -0.442*   -0.431*  
+  L1_score                              +0.328    -0.145         +0.532*   +0.142   
+  L2_score                              -0.790*   -0.703***      -0.838*   -0.736***
+  L3_score                              -0.214    -0.178         -0.338    -0.335   
 
 INDIVIDUAL VARIABLES — rebuilt
   a valid risk measure should be NEGATIVE against both grades
   measure                                        vs overall          vs farm animals
                                             raw     net GDP          raw     net GDP
-  farmed_animals_per_capita             +0.207    -0.095         +0.493*   +0.256   
-  aquatic_share_of_flesh                -0.015    +0.149         -0.237    -0.099   
-  rule_of_law_risk                      -0.684*   -0.530**       -0.780*   -0.627** 
-  meat_supply_kg                        +0.126    -0.299         +0.340    -0.061   
-  animal_protein_share                  +0.452*   +0.053         +0.549*   +0.117   
-  civic_space_risk                      -0.351    -0.078         -0.379    -0.052   
-  civil_liberties_risk                  -0.594*   -0.349         -0.753*   -0.565** 
-  ai_research_intensity                 +0.002    -0.180         -0.099    -0.358   
-  precision_ag_intensity                -0.103    +0.134         -0.250    -0.012   
-  animal_welfare_research_risk          -0.341    -0.359         -0.246    -0.258   
+  farmed_animals_per_capita             +0.207    -0.114         +0.493*   +0.252   
+  aquatic_share_of_flesh                -0.039    +0.130         -0.249    -0.112   
+  meat_supply_kg                        +0.126    -0.321         +0.340    -0.062   
+  animal_protein_share                  +0.459*   +0.046         +0.552*   +0.133   
+  welfare_legislation_stock_risk        -0.881*   -0.837***      -0.840*   -0.776***
+  rule_of_law_risk                      -0.684*   -0.506*        -0.780*   -0.626** 
+  welfare_legislation_flow_risk         -0.873*   -0.857***      -0.824*   -0.807***
+  civic_space_risk                      -0.351    -0.054         -0.379    -0.039   
+  civil_liberties_risk                  -0.594*   -0.332         -0.753*   -0.566** 
+  ai_research_intensity                 +0.051    -0.141         -0.012    -0.260   
+  precision_ag_intensity                -0.080    +0.152         -0.253    -0.038   
+  animal_welfare_research_risk          -0.444*   -0.416*        -0.339    -0.291   
 
 INDEX AND LAYERS — as submitted to JAAWS
   a valid risk measure should be NEGATIVE against both grades
   measure                                        vs overall          vs farm animals
                                             raw     net GDP          raw     net GDP
-  AWPRI_score                           -0.451*   -0.160         -0.380    +0.048   
-  L1_score                              -0.140    -0.301         +0.054    -0.098   
-  L2_score                              -0.597*   -0.377         -0.587*   -0.278   
-  L3_score                              -0.346    +0.058         -0.327    +0.212   
+  AWPRI_score                           -0.451*   -0.139         -0.380    +0.054   
+  L1_score                              -0.140    -0.305         +0.054    -0.092   
+  L2_score                              -0.597*   -0.358         -0.587*   -0.273   
+  L3_score                              -0.346    +0.087         -0.327    +0.220   
 
 INDIVIDUAL VARIABLES — as submitted to JAAWS
   a valid risk measure should be NEGATIVE against both grades
   measure                                        vs overall          vs farm animals
                                             raw     net GDP          raw     net GDP
-  farmed_animals_per_capita             +0.101    -0.050         +0.270    +0.136   
-  aquaculture_pct                       -0.351    -0.080         -0.480*   -0.209   
-  animal_rights_risk                    +0.578*   +0.303         +0.671*   +0.377   
-  rule_of_law_risk                      -0.684*   -0.530**       -0.780*   -0.627** 
-  meat_consumption_kg                   +0.212    -0.279         +0.386    -0.094   
-  animal_rights_delta_risk              -0.118    -0.275         +0.049    -0.104   
-  plant_protein_risk                    +0.298    -0.045         +0.372    -0.016   
-  public_concern_risk                   -0.754*   -0.726***      -0.789*   -0.675***
-  civic_space_risk                      -0.383    -0.110         -0.366    -0.015   
-  civil_liberties_risk                  -0.594*   -0.349         -0.753*   -0.565** 
-  ai_governance_risk                    -0.430*   +0.001         -0.429*   +0.162   
-  ai_aw_research_risk                   -0.597*   -0.379         -0.637*   -0.255   
-  ai_sentience_risk                     -0.590*   -0.334         -0.612*   -0.186   
-  speciesist_bias_ratio                 +0.128    -0.203         +0.167    -0.226   
-  patent_intensity                      +0.420*   +0.211         +0.431*   +0.179   
+  farmed_animals_per_capita             +0.101    -0.049         +0.270    +0.144   
+  aquaculture_pct                       -0.351    -0.068         -0.480*   -0.211   
+  animal_rights_risk                    +0.578*   +0.277         +0.671*   +0.380   
+  rule_of_law_risk                      -0.684*   -0.506*        -0.780*   -0.626** 
+  meat_consumption_kg                   +0.212    -0.292         +0.386    -0.084   
+  animal_rights_delta_risk              -0.118    -0.274         +0.049    -0.094   
+  plant_protein_risk                    +0.298    -0.055         +0.372    -0.007   
+  public_concern_risk                   -0.754*   -0.703***      -0.789*   -0.678***
+  civic_space_risk                      -0.383    -0.088         -0.366    -0.004   
+  civil_liberties_risk                  -0.594*   -0.332         -0.753*   -0.566** 
+  ai_governance_risk                    -0.430*   +0.032         -0.429*   +0.162   
+  ai_aw_research_risk                   -0.597*   -0.333         -0.637*   -0.255   
+  ai_sentience_risk                     -0.590*   -0.291         -0.612*   -0.182   
+  speciesist_bias_ratio                 +0.128    -0.208         +0.167    -0.213   
+  patent_intensity                      +0.420*   +0.199         +0.431*   +0.176   
 
 
 TRAJECTORY: AWPRI change 2014-2020 against WAP's own direction
   a valid trajectory measure should rank worsened above stayed above improved
-    WAP says worsened         n= 7  mean dAWPRI +0.0151  median +0.0164
-    WAP says stayed the same  n=16  mean dAWPRI +0.0457  median +0.0469
-    WAP says improved         n= 1  mean dAWPRI -0.0475  median -0.0475
-    Kruskal-Wallis across groups with n>1: H=1.969, p=0.1606
+    WAP says worsened         n= 7  mean dAWPRI -0.0051  median -0.0167
+    WAP says stayed the same  n=16  mean dAWPRI +0.0318  median +0.0334
+    WAP says improved         n= 1  mean dAWPRI -0.0509  median -0.0509
+    Kruskal-Wallis across groups with n>1: H=5.163, p=0.0231
 
 
-Wrote /Users/newlivehung/Desktop/8. AWPRI pipeline/awpri-pipeline/data/final/external_validation.csv  (66, 8)
+Wrote /Users/newlivehung/Desktop/8. AWPRI pipeline/awpri-pipeline-2026/data/final/external_validation.csv  (70, 8)
 Significance: * p<.05, ** p<.01, *** p<.001. With n=24 the critical partial |rho| at .05 is about 0.41.

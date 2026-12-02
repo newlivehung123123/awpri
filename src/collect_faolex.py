@@ -18,21 +18,25 @@ does not trust it.
 
 Source
 ------
-FAOLEX, the FAO legal database. Bulk download, complete collection, 220,261
-records, last updated 01.04.2026:
+FAOLEX, the FAO legal database. Bulk download, complete collection:
 
-    https://faolex.fao.org/docs/opendata/FAOLEX_All.zip     ~85 MB
+    https://faolex.fao.org/docs/opendata/FAOLEX_All.zip     ~89 MB
+
+The 2022 edition used the release last updated 01.04.2026, with 220,261
+records. The 2024 edition uses the release generated on 3 October 2026 and
+downloaded on 2 December 2026, with 225,695 records.
 
     "© FAO. FAOLEX Database. Complete Collection. License: CC BY-NC-SA 3.0 IGO.
-     Extracted from: www.fao.org/faolex/opendata. Date of Access: 01.04.2026."
+     Extracted from: www.fao.org/faolex/opendata. Date of Access: 02.12.2026."
 
 The complete collection is used and not the Agriculture subset, which is
 half the size and covers the Livestock domain. The inclusion rule below is
 defined on FAO's keyword vocabulary, so filtering by domain first would make it
 depend on FAO's domain assignment as well, and instruments on animal
 experimentation, transport and companion animals sit outside the agricultural
-domains. How the matched instruments distribute across domains is reported
-instead of assumed.
+domains. The 2022 edition's run log reports how the matched instruments
+distribute across domains. The release generated on 3 October 2026 has no
+Domain column, so the 2024 edition's run cannot report that distribution.
 
 The inclusion rule
 ------------------
@@ -75,7 +79,7 @@ holds for that country as well as in absolute terms.
 
 Run:  python3 src/collect_faolex.py
 
-About 85 MB over the network, roughly 350 MB on disk once extracted. The zip is
+About 89 MB over the network, roughly 350 MB on disk once extracted. The zip is
 kept so a re-run costs nothing. Writes:
 
     data/raw/faolex_events.csv    one row per matched instrument
@@ -115,6 +119,13 @@ CITATION = ("© FAO. FAOLEX Database. Complete Collection. "
 
 TIMEOUT = 180
 CHUNK = 1 << 20
+
+# Contact address for the request header, read from the environment so that no
+# address is committed with the code. Without it the request carries the project
+# name alone.
+CONTACT = os.environ.get("AWPRI_CONTACT_EMAIL", "").strip()
+USER_AGENT = (f"AWPRI academic research (mailto:{CONTACT})" if CONTACT
+              else "AWPRI academic research")
 
 # The controlled term. Lower case, matched as a substring of the keywords cell.
 # No other entry in the FAOLEX glossary contains it, which the run checks rather
@@ -156,8 +167,7 @@ def download():
     part = ZIP_PATH + ".part"
     for attempt in range(1, 4):
         have = os.path.getsize(part) if os.path.exists(part) else 0
-        req = urllib.request.Request(ZIP_URL, headers={
-            "User-Agent": "AWPRI academic research (mailto:jasehung123@gmail.com)"})
+        req = urllib.request.Request(ZIP_URL, headers={"User-Agent": USER_AGENT})
         if have:
             req.add_header("Range", f"bytes={have}-")
             log(f"  resuming from {human(have)}")
@@ -278,8 +288,11 @@ WANTED = {
 }
 
 # Present in the metadata list but not required to build the table. If FAO
-# renames or drops one, the run should carry on and say so, not stop.
-OPTIONAL = {"doc_url", "date_amended", "subdivision", "subject", "region_org"}
+# renames or drops one, the run should carry on and say so, not stop. The
+# release generated on 3 October 2026 has no Domain column. Domain is reported
+# and never used to select an instrument, so the run carries on without it.
+OPTIONAL = {"doc_url", "date_amended", "subdivision", "subject", "region_org",
+            "domain"}
 
 
 def norm(s):
@@ -296,8 +309,9 @@ def norm(s):
 
 
 # The Country/Territory and Regional organizations fields hold lists, not single
-# values, separated by semicolons: 3,835 of the 220,261 records name more than
-# one jurisdiction. Bilateral agreements are the common case — "Germany;
+# values, separated by semicolons: 3,835 of the 220,261 records in the release
+# last updated 01.04.2026 name more than one jurisdiction. Bilateral agreements
+# are the common case — "Germany;
 # Netherlands (Kingdom of the)" — and matching the whole cell would drop every
 # one of them. Each part is matched separately, so a record naming two panel
 # countries is one instrument for each of them.
@@ -544,6 +558,8 @@ def scan(encoding, delim):
 
 def report_distribution(label, counts, limit=25):
     log(f"\n  matched instruments by {label}:")
+    if not counts:
+        log("    not in this release")
     for k, n in sorted(counts.items(), key=lambda kv: -kv[1])[:limit]:
         log(f"    {n:6,}  {k or '(blank)'}")
 
@@ -562,14 +578,15 @@ def report_coverage(events):
         f"{len(win):,} instruments across {win['country_iso2'].nunique()} "
         f"of {len(PANEL_COUNTRIES)} countries")
 
-    log("\n  per country: total in FAOLEX | before 2010 | 2010-2022 | "
+    log(f"\n  per country: total in FAOLEX | before {PANEL_YEARS[0]} | "
+        f"{PANEL_YEARS[0]}-{PANEL_YEARS[-1]} | "
         "years with at least one")
     for iso2 in PANEL_COUNTRIES:
         allc = panel[panel["country_iso2"] == iso2]
         pre = allc[allc["year_original"].fillna(0) < PANEL_YEARS[0]]
         inw = win[win["country_iso2"] == iso2]
         log(f"    {iso2} {NAMES[iso2]:15s} {len(allc):5d} {len(pre):6d} "
-            f"{len(inw):6d} {inw['year_original'].nunique():4d}/13")
+            f"{len(inw):6d} {inw['year_original'].nunique():4d}/{len(PANEL_YEARS)}")
 
     empty = [c for c in PANEL_COUNTRIES
              if len(win[win["country_iso2"] == c]) == 0]

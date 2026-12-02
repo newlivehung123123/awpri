@@ -63,9 +63,9 @@ OUT_PATH = os.path.join(BASE_DIR, "data", "final", "robustness_summary.csv")
 LOG_PATH = os.path.join(BASE_DIR, "logs", "panel_robustness.log")
 
 # The year the paper reports rankings for. Every check below is run at this year,
-# because a rank correlation averaged over 13 years would hide the fact
+# because a rank correlation averaged over 15 years would hide the fact
 # that the early years have less legislation in them and therefore less spread.
-REPORT_YEAR = 2022
+REPORT_YEAR = 2024
 
 LAYERS = {"L1": LAYER1_VARS, "L2": LAYER2_VARS, "L3": LAYER3_VARS}
 INVERT_COLS = {SHORT_NAMES[v] for v in INVERT_VARS}

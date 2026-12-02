@@ -118,7 +118,7 @@ NATIONAL_ONLY = False
 #
 # Two properties to state and not leave to be found. The denominator is the
 # country's whole indexed corpus, undated and unrestricted by subject, held
-# constant across the 13 years; it is a per-country scaling constant, so
+# constant across the 15 years; it is a per-country scaling constant, so
 # it changes what countries can be compared to each other and leaves each
 # country's own path over time unchanged in shape. And FAOLEX has no denominator
 # entry for the European Union, since it files EU instruments under a regional

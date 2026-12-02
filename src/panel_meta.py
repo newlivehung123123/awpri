@@ -101,7 +101,7 @@ VARIABLES = {
     "VAR_02": {
         "label": "Aquatic animal share of flesh supply",
         "layer": "L1",
-        "source": "FAOSTAT Food Balance Sheets, item 2960 Fish, Seafood",
+        "source": "FAOSTAT Food Balance Sheets, item 2960 Aquatic Animals",
         "query": "Aquatic animal supply as a share of total flesh supply. FBS "
                  "cannot separate farmed from wild-caught, so this is not an "
                  "aquaculture share and is not named as one",

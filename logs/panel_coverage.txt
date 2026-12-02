@@ -1585,3 +1585,247 @@ Countries: 24 (dropped JP) | Years: 2010-2022 | Obs: 312 | Variables: 12 (4/5/3)
     Denmark          0.2867 -> 0.3640  +0.0773
     Nigeria          0.3360 -> 0.4376  +0.1016
     India            0.4315 -> 0.5780  +0.1465
+======================================================================
+PANEL LAYER 1 — 2026-12-02T19:55:23.894661
+Countries: 24 (dropped JP) | Years: 2010-2024 | Obs: 360
+======================================================================
+
+--- population denominator (FAOSTAT OA) ---
+
+--- meat supply (FBS 645 / 2943) ---
+
+--- VAR_01 farmed_animals_slaughtered_per_capita ---
+  VAR_01: 360 country-years, complete
+
+--- VAR_02 aquatic_animal_share_of_flesh_supply ---
+  VAR_02: 360 country-years, complete
+
+--- VAR_04 rule_of_law_risk (V-Dem) ---
+  V-Dem rows: 375
+  VAR_04: 360 country-years, complete
+
+--- VAR_05 meat_supply_per_capita_kg ---
+  VAR_05: 360 country-years, complete
+
+Saved → /Users/newlivehung/Desktop/8. AWPRI pipeline/awpri-pipeline-2026/data/processed/panel_layer1.csv
+Shape: (360, 7) | missing cells: 0
+
+Ranges:
+  VAR_01_farmed_animals_slaughtered_per_capita              0.593 to     38.317
+  VAR_02_aquatic_animal_share_of_flesh_supply               5.280 to     64.980
+  VAR_04_rule_of_law_risk                                   0.001 to      0.785
+  VAR_05_meat_supply_per_capita_kg                          3.850 to    125.630
+======================================================================
+PANEL LAYER 3 — 2026-12-02T19:56:03.629620
+Countries: 24 (dropped JP) | Years: 2010-2024 | Obs: 360
+VAR_11 and VAR_15 are withdrawn; see the module docstring.
+======================================================================
+
+--- OpenAlex counts ---
+  read 1500 rows retrieved ['2026-12-02T10:43:58+00:00']
+
+  cells resting on fewer than 10 papers:
+    precision agriculture  150/360 below 10, of which  19 are exactly zero
+      NZ 14yr, AR 13yr, VN 13yr, NG 11yr, ZA 11yr, SE 10yr, KE 10yr, PL 9yr
+    animal welfare          36/360 below 10, of which   1 are exactly zero
+      VN 9yr, KE 7yr, TH 6yr, AR 5yr, NG 4yr, MX 2yr, ZA 2yr, KR 1yr
+    AI research              2/360 below 10, of which   0 are exactly zero
+      KE 2yr
+
+Saved → /Users/newlivehung/Desktop/8. AWPRI pipeline/awpri-pipeline-2026/data/processed/panel_layer3.csv
+Shape: (360, 10) | missing cells: 0
+
+Ranges:
+  VAR_12_ai_research_intensity_pct                          0.108 to     14.225
+  VAR_13_precision_agriculture_intensity_per_10k            0.000 to     30.784
+  VAR_14_animal_welfare_research_intensity_per_10k          0.000 to     30.506
+
+Within-country spread of the year-on-year ratio (0.0000 would mean the series is generated):
+  VAR_12_ai_research_intensity_pct                     0.1970
+  VAR_13_precision_agriculture_intensity_per_10k       0.7203
+  VAR_14_animal_welfare_research_intensity_per_10k     0.2758
+======================================================================
+PANEL LAYER 2 — 2026-12-02T20:19:26.243408
+Countries: 24 (dropped JP) | Years: 2010-2024 | Obs: 360
+======================================================================
+
+--- VAR_09 civic_space + VAR_10 civil_liberties (V-Dem) ---
+  V-Dem loaded: 375 rows
+  VAR_09 civic space: 360 country-years, complete
+  VAR_10 civil liberties: 360 country-years, complete
+
+--- VAR_07 plant_protein_ratio_risk (FAOSTAT FBS) ---
+  VAR_07 animal protein share: 360 country-years, complete
+
+--- VAR_03 legislation stock + VAR_06 legislation flow (FAOLEX) ---
+  read 1399 instrument-country rows, 1399 distinct instruments
+  1291 binding, dated instruments retained
+  of which 64 are European Union instruments, attributed to 9 member states
+  coverage denominator: 606 to 6071 indexed records per country
+  VAR_03 stock: 0.69 to 142.01 per 1,000 records
+  VAR_06 flow over 5 years: 0.00 to 36.98 per 1,000 records, 44 of 360 country-years with no instrument at all
+  fewer than five instruments by 2024: CN (3), VN (3) — read with the recall caveat in this docstring
+  VAR_03 legislation stock: 360 country-years, complete
+  VAR_06 legislation flow 5yr: 360 country-years, complete
+
+Saved → /Users/newlivehung/Desktop/8. AWPRI pipeline/awpri-pipeline-2026/data/processed/panel_layer2.csv
+Shape: (360, 8) | missing cells: 0
+
+Ranges:
+  VAR_03_welfare_legislation_stock                          0.687 to    142.012
+  VAR_06_welfare_legislation_flow_5yr                       0.000 to     36.977
+  VAR_07_plant_protein_ratio_risk                           0.117 to      0.712
+  VAR_09_civic_space_risk                                   0.151 to      0.957
+  VAR_10_civil_liberties_risk                               0.024 to      0.827
+======================================================================
+PANEL ASSEMBLY — 2026-12-02T20:19:58.775914
+Countries: 24 (dropped JP) | Years: 2010-2024 | Obs: 360 | Variables: 12 (4/5/3)
+======================================================================
+
+--- merge ---
+  Layer 1: (360, 7)  panel_layer1.csv
+  Layer 2: (360, 8)  panel_layer2.csv
+  Layer 3: (360, 10)  panel_layer3.csv
+  merged: (360, 19) — 24 countries, 15 years, 0 null cells
+
+--- raw ---
+
+  distribution and transform:
+    farmed_animals_per_capita      skew  +0.07             not right-skewed enough to need it
+    aquatic_share_of_flesh         skew  +0.76             not right-skewed enough to need it
+    meat_supply_kg                 skew  -0.73             not right-skewed enough to need it
+    animal_protein_share           skew  -1.21             not right-skewed enough to need it
+    welfare_legislation_stock_risk skew  +2.30 -> -0.40  log1p applied
+    rule_of_law_risk               skew  +0.80             not right-skewed enough to need it
+    welfare_legislation_flow_risk  skew  +2.47 -> +0.28  log1p applied
+    civic_space_risk               skew  +2.08 -> +1.74  log1p would not bring it below the threshold
+    civil_liberties_risk           skew  +1.52 -> +1.30  log1p would not bring it below the threshold
+    ai_research_intensity          skew  +2.03 -> +0.72  log1p applied
+    precision_ag_intensity         skew  +4.06 -> +0.56  log1p applied
+    animal_welfare_research_risk   skew  +1.32 -> -0.11  log1p applied
+    transformed: VAR_03, VAR_06, VAR_12, VAR_13, VAR_14
+
+--- normalise and score ---
+
+  validated: 360 rows, 24 countries, 15 years, no nulls, all values in [0,1]
+
+  wrote /Users/newlivehung/Desktop/8. AWPRI pipeline/awpri-pipeline-2026/data/final/panel_awpri_raw.csv  (360, 15)
+  wrote /Users/newlivehung/Desktop/8. AWPRI pipeline/awpri-pipeline-2026/data/final/panel_awpri_normalized.csv  (360, 19)
+  wrote /Users/newlivehung/Desktop/8. AWPRI pipeline/awpri-pipeline-2026/data/final/panel_awpri_wide.csv  (24, 242)
+
+--- layer scores ---
+  L1_score     mean 0.5371  sd 0.1491  range 0.1390 to 0.7801
+  L2_score     mean 0.3509  sd 0.2320  range 0.0066 to 1.0000
+  L3_score     mean 0.4333  sd 0.1508  range 0.0447 to 0.9249
+  AWPRI_score  mean 0.4404  sd 0.1003  range 0.2237 to 0.7327
+
+--- rankings ---
+
+  2010, highest risk first:
+     1. China            0.6757   L1 0.436  L2 0.996  L3 0.595
+     2. Vietnam          0.6182   L1 0.398  L2 0.832  L3 0.625
+     3. Thailand         0.5845   L1 0.470  L2 0.694  L3 0.589
+     4. United States    0.4788   L1 0.780  L2 0.323  L3 0.333
+     5. Australia        0.4641   L1 0.765  L2 0.220  L3 0.407
+     6. Brazil           0.4626   L1 0.606  L2 0.428  L3 0.354
+     7. South Korea      0.4546   L1 0.596  L2 0.339  L3 0.429
+     8. Mexico           0.4510   L1 0.475  L2 0.423  L3 0.455
+     9. Spain            0.4426   L1 0.673  L2 0.184  L3 0.471
+    10. Canada           0.4278   L1 0.613  L2 0.327  L3 0.344
+    11. Argentina        0.4231   L1 0.537  L2 0.490  L3 0.242
+    12. India            0.4186   L1 0.253  L2 0.441  L3 0.562
+    13. France           0.3878   L1 0.654  L2 0.233  L3 0.277
+    14. Italy            0.3763   L1 0.543  L2 0.224  L3 0.362
+    15. New Zealand      0.3709   L1 0.676  L2 0.213  L3 0.223
+    16. Poland           0.3666   L1 0.543  L2 0.154  L3 0.403
+    17. South Africa     0.3659   L1 0.434  L2 0.300  L3 0.364
+    18. Netherlands      0.3635   L1 0.735  L2 0.121  L3 0.234
+    19. Kenya            0.3471   L1 0.151  L2 0.557  L3 0.333
+    20. Germany          0.3409   L1 0.520  L2 0.210  L3 0.292
+    21. United Kingdom   0.3332   L1 0.551  L2 0.188  L3 0.260
+    22. Nigeria          0.3232   L1 0.267  L2 0.594  L3 0.109
+    23. Denmark          0.2937   L1 0.645  L2 0.165  L3 0.071
+    24. Sweden           0.2660   L1 0.575  L2 0.012  L3 0.211
+
+  2017, highest risk first:
+     1. China            0.7072   L1 0.471  L2 1.000  L3 0.650
+     2. Vietnam          0.6940   L1 0.429  L2 0.831  L3 0.822
+     3. Thailand         0.6341   L1 0.528  L2 0.680  L3 0.694
+     4. South Korea      0.5379   L1 0.651  L2 0.369  L3 0.593
+     5. United States    0.5033   L1 0.731  L2 0.289  L3 0.489
+     6. India            0.5022   L1 0.299  L2 0.483  L3 0.725
+     7. Brazil           0.4866   L1 0.625  L2 0.385  L3 0.450
+     8. New Zealand      0.4795   L1 0.661  L2 0.222  L3 0.555
+     9. Spain            0.4589   L1 0.669  L2 0.166  L3 0.541
+    10. Mexico           0.4570   L1 0.479  L2 0.408  L3 0.484
+    11. Australia        0.4426   L1 0.742  L2 0.235  L3 0.351
+    12. France           0.4338   L1 0.623  L2 0.222  L3 0.456
+    13. Canada           0.4233   L1 0.589  L2 0.284  L3 0.397
+    14. Italy            0.4034   L1 0.526  L2 0.184  L3 0.500
+    15. Argentina        0.3971   L1 0.570  L2 0.381  L3 0.240
+    16. Nigeria          0.3925   L1 0.252  L2 0.526  L3 0.400
+    17. Netherlands      0.3856   L1 0.704  L2 0.068  L3 0.384
+    18. Kenya            0.3632   L1 0.146  L2 0.492  L3 0.452
+    19. South Africa     0.3615   L1 0.395  L2 0.361  L3 0.329
+    20. United Kingdom   0.3611   L1 0.547  L2 0.216  L3 0.320
+    21. Poland           0.3541   L1 0.559  L2 0.226  L3 0.278
+    22. Germany          0.3413   L1 0.479  L2 0.176  L3 0.369
+    23. Denmark          0.3279   L1 0.650  L2 0.044  L3 0.289
+    24. Sweden           0.2856   L1 0.573  L2 0.015  L3 0.268
+
+  2024, highest risk first:
+     1. China            0.6985   L1 0.502  L2 1.000  L3 0.593
+     2. Vietnam          0.6113   L1 0.483  L2 0.783  L3 0.568
+     3. India            0.5664   L1 0.318  L2 0.541  L3 0.841
+     4. South Korea      0.5408   L1 0.679  L2 0.312  L3 0.631
+     5. United States    0.5331   L1 0.748  L2 0.332  L3 0.520
+     6. Thailand         0.5236   L1 0.545  L2 0.546  L3 0.480
+     7. Mexico           0.5038   L1 0.521  L2 0.555  L3 0.436
+     8. Australia        0.4582   L1 0.740  L2 0.225  L3 0.410
+     9. Canada           0.4515   L1 0.600  L2 0.313  L3 0.442
+    10. Spain            0.4251   L1 0.689  L2 0.166  L3 0.421
+    11. South Africa     0.4176   L1 0.398  L2 0.387  L3 0.468
+    12. Italy            0.4152   L1 0.537  L2 0.189  L3 0.520
+    13. Brazil           0.4064   L1 0.622  L2 0.278  L3 0.320
+    14. Poland           0.4025   L1 0.680  L2 0.189  L3 0.339
+    15. Argentina        0.3928   L1 0.562  L2 0.424  L3 0.192
+    16. France           0.3898   L1 0.610  L2 0.239  L3 0.321
+    17. United Kingdom   0.3864   L1 0.547  L2 0.242  L3 0.370
+    18. Nigeria          0.3812   L1 0.219  L2 0.520  L3 0.404
+    19. New Zealand      0.3674   L1 0.647  L2 0.307  L3 0.148
+    20. Netherlands      0.3447   L1 0.647  L2 0.074  L3 0.314
+    21. Kenya            0.3369   L1 0.158  L2 0.448  L3 0.405
+    22. Germany          0.3312   L1 0.479  L2 0.190  L3 0.324
+    23. Denmark          0.3287   L1 0.629  L2 0.102  L3 0.255
+    24. Sweden           0.2950   L1 0.556  L2 0.018  L3 0.311
+
+--- movement ---
+
+  variance decomposition of AWPRI:
+    between countries  91.0%   within countries   9.0%
+
+  change 2010 to 2024, largest fall first:
+    Thailand         0.5845 -> 0.5236  -0.0609
+    Brazil           0.4626 -> 0.4064  -0.0562
+    Argentina        0.4231 -> 0.3928  -0.0303
+    Netherlands      0.3635 -> 0.3447  -0.0188
+    Spain            0.4426 -> 0.4251  -0.0175
+    Kenya            0.3471 -> 0.3369  -0.0102
+    Germany          0.3409 -> 0.3312  -0.0097
+    Vietnam          0.6182 -> 0.6113  -0.0069
+    Australia        0.4641 -> 0.4582  -0.0059
+    New Zealand      0.3709 -> 0.3674  -0.0035
+    France           0.3878 -> 0.3898  +0.0020
+    China            0.6757 -> 0.6985  +0.0228
+    Canada           0.4278 -> 0.4515  +0.0237
+    Sweden           0.2660 -> 0.2950  +0.0290
+    Denmark          0.2937 -> 0.3287  +0.0350
+    Poland           0.3666 -> 0.4025  +0.0359
+    Italy            0.3763 -> 0.4152  +0.0389
+    South Africa     0.3659 -> 0.4176  +0.0517
+    Mexico           0.4510 -> 0.5038  +0.0528
+    United Kingdom   0.3332 -> 0.3864  +0.0532
+    United States    0.4788 -> 0.5331  +0.0543
+    Nigeria          0.3232 -> 0.3812  +0.0580
+    South Korea      0.4546 -> 0.5408  +0.0862
+    India            0.4186 -> 0.5664  +0.1478

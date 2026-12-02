@@ -1,7 +1,9 @@
 """
 AWPRI Panel Configuration
 
-The panel is 24 countries x 2010-2022 = 312 country-year observations. The
+The panel is 24 countries x 2010-2024 = 360 country-year observations. The 2022
+edition of the panel ended in 2022 (24 x 13 = 312) and is kept in
+data/published_2022_edition/. The
 published dataset was 25 x 2004-2022 = 475; both the window and the country set
 changed, and PANEL_YEARS and PANEL_COUNTRIES below record why. YEARS and
 ISO2_LIST are kept as the full candidate frame, because the difference between
@@ -37,7 +39,7 @@ COUNTRIES = {
     "VN": ("Vietnam",      "VNM"),
 }
 
-YEARS = list(range(2004, 2023))  # the candidate frame, not the estimation panel
+YEARS = list(range(2004, 2025))  # the candidate frame, not the estimation panel
 
 ISO2_LIST = list(COUNTRIES.keys())
 ISO3_LIST = [v[1] for v in COUNTRIES.values()]
@@ -57,15 +59,19 @@ ISO3_TO_ISO2 = {v[1]: iso2 for iso2, v in COUNTRIES.items()}
 # extrapolated backwards from the 2010-2013 slope and clamped to a fixed
 # interval, so six of its 19 years were never observed for any Layer 1 or
 # Layer 2 variable drawn from FBS.
-PANEL_YEARS = list(range(2010, 2023))
+#
+# The window ends at 2024 in the 2024 edition, the last year the Food Balance
+# Sheets released on 23 November 2026 report. The 2022 edition ended at 2022.
+PANEL_YEARS = list(range(2010, 2025))
 
-# Japan is in FAOSTAT's production data and absent from its Food Balance Sheets.
-# Confirmed against a fresh bulk download on 2026-08-04: FBS carries 213 areas
-# and Japan, area 110, is not one of them. Japan therefore has a slaughter count
-# but can have neither a meat supply nor an aquatic share. The alternative to
-# dropping it is Japan's own balance sheet from MAFF, which is a different
-# instrument on a different methodology and would have to be declared as a source
-# substitution and could not be passed off as FAOSTAT.
+# Japan was absent from the FAOSTAT Food Balance Sheets when the 2022 edition was
+# built. A bulk download on 2026-08-04 carried 213 areas and Japan, area 110, was
+# not one of them, so Japan had a slaughter count but neither a meat supply nor an
+# aquatic share, and the 2022 edition dropped Japan. The Food Balance Sheets
+# released on 23 November 2026 carry 219 areas, Japan among them, with every
+# Layer 1 input from 2010 to 2024. The 2024 edition still drops Japan, so that the
+# 2022 edition and the 2024 edition cover the same 24 countries and differ only
+# in years and source releases. Whether to add Japan is an open decision.
 DROP_COUNTRIES = ["JP"]
 PANEL_COUNTRIES = [c for c in ISO2_LIST if c not in DROP_COUNTRIES]
 
@@ -76,8 +82,8 @@ PANEL_COUNTRIES = [c for c in ISO2_LIST if c not in DROP_COUNTRIES]
 # plausible series: Denmark was reading Ecuador (58), the Netherlands was reading
 # New Zealand (156), New Zealand was reading Norway (162), and South Korea was
 # reading the Democratic People's Republic of Korea (116). Japan was set to 110,
-# which is correct, but 110 is absent from the bulk file in data/raw, so Japan
-# fell through to a hard-coded constant.
+# which is correct, but 110 was absent from the Food Balance Sheets bulk file in
+# data/raw in August 2026, so Japan fell through to a hard-coded constant.
 #
 # China is recorded as 41, "China, mainland". Code 351, "China", is a FAOSTAT
 # aggregate that also covers Taiwan, Hong Kong and Macao, which have separate

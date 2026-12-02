@@ -205,3 +205,129 @@ Saved → data/raw/faolex_totals.csv  1984 rows, the coverage denominator
 
 Retrieved 2026-08-04T16:00:16+00:00 from https://faolex.fao.org/docs/opendata/FAOLEX_All.zip
 ==============================================================================
+==============================================================================
+FAOLEX LEGISLATION EVENTS — 2026-12-02T20:18:28
+© FAO. FAOLEX Database. Complete Collection. License: CC BY-NC-SA 3.0 IGO. Extracted from: www.fao.org/faolex/opendata.
+Inclusion rule: FAOLEX keyword field contains 'animal welfare'
+==============================================================================
+
+--- 1. the file ---
+  zip already present (89.3 MB), skipping download
+  extract already present (350.7 MB)
+  encoding utf-8, delimiter ',' (counts {',': 18, ';': 0, '\t': 0, '|': 0}), header 266 chars
+
+--- 2. one pass over the collection ---
+
+  column resolution:
+    record_id      <- '\ufeffď»żFAOLEX ID'
+    record_url     <- 'Record URL'
+    doc_url        <- 'Document URL'
+    title          <- 'Title'
+    date_original  <- 'Date of Text'
+    date_amended   <- 'Last Amended Date'
+    country        <- 'Country/Territory'
+    region_org     <- 'Regional Organisations'
+    subdivision    <- 'Territorial Subdivision'
+    type_of_text   <- 'Type of Text'
+    repealed       <- 'Repealed'
+    subject        <- 'Primary Subjects'
+    domain         not in this release — carrying on without it
+    keywords       <- 'Keywords'
+
+  read 225,695 records, 256 distinct country names, 1,175 with no readable date
+  3,861 carry the keyword 'animal welfare'
+
+  every keyword token in the file containing 'welfare':
+     4,233  animal welfare
+
+--- 3. countries ---
+    AU Australia       <- 'australia'  (3,609 records)
+    BR Brazil          <- 'brazil'  (5,130 records)
+    CA Canada          <- 'canada'  (5,304 records)
+    FR France          <- 'france'  (4,423 records)
+    DE Germany         <- 'germany'  (3,298 records)
+    IN India           <- 'india'  (1,733 records)
+    IT Italy           <- 'italy'  (3,312 records)
+    NL Netherlands     <- 'netherlands kingdom of the'  (677 records)
+    NZ New Zealand     <- 'new zealand'  (1,080 records)
+    KR South Korea     <- 'republic of korea'  (625 records)
+    ES Spain           <- 'spain'  (4,640 records)
+    SE Sweden          <- 'sweden'  (622 records)
+    GB United Kingdom  <- 'united kingdom of great britain and northern ireland'  (6,072 records)
+    US United States   <- 'united states of america'  (2,556 records)
+    AR Argentina       <- 'argentina'  (3,955 records)
+    CN China           <- 'china'  (4,396 records)
+    DK Denmark         <- 'denmark'  (2,147 records)
+    KE Kenya           <- 'kenya'  (1,459 records)
+    MX Mexico          <- 'mexico'  (3,461 records)
+    NG Nigeria         <- 'nigeria'  (800 records)
+    PL Poland          <- 'poland'  (1,724 records)
+    ZA South Africa    <- 'south africa'  (1,562 records)
+    TH Thailand        <- 'thailand'  (640 records)
+    VN Vietnam         <- 'viet nam'  (1,593 records)
+    EU European Union   <- 'european union'  (5,676 records)
+
+  1,399 of 3,861 matched instruments belong to a panel country or the EU; they produce 1,399 country rows, so 0 are listed for more than one of them
+
+  matched instruments by type of text:
+     2,262  Regulation
+     1,309  Legislation
+       211  Policy
+        42  Miscellaneous
+        16  Agreement
+        12  Regulation, Policy
+         7  Constitution
+         2  Legislation, Regulation
+
+  matched instruments by domain:
+    not in this release
+
+  in the panel window 2010-2024: 580 instruments across 24 of 24 countries
+
+  per country: total in FAOLEX | before 2010 | 2010-2024 | years with at least one
+    AU Australia         103     51     45   13/15
+    BR Brazil            111     21     51   11/15
+    CA Canada             96     59     37   11/15
+    FR France             57     39     18   11/15
+    DE Germany            63     45     18    9/15
+    IN India              55     38     16    9/15
+    IT Italy              59     27     32   11/15
+    NL Netherlands        36     26     10    6/15
+    NZ New Zealand        27     20      7    4/15
+    KR South Korea        10      4      6    4/15
+    ES Spain             133     82     49   13/15
+    SE Sweden             31     12     18   11/15
+    GB United Kingdom    156     78     76   14/15
+    US United States      30     19     11    5/15
+    AR Argentina          37     13     24   13/15
+    CN China               8      3      5    4/15
+    DK Denmark            69     14     51   11/15
+    KE Kenya              20      5     14    8/15
+    MX Mexico            118     75     42   14/15
+    NG Nigeria            16      6     10    9/15
+    PL Poland             43     24     17    8/15
+    ZA South Africa       34     18     15    7/15
+    TH Thailand            8      1      7    5/15
+    VN Vietnam             3      2      1    1/15
+
+  country-years with at least one instrument: 212/360 (59%)
+
+  of the 580 in the window, 259 are sub-national
+    GB United Kingdom     55   72% of its instruments in the window
+    BR Brazil             47   92% of its instruments in the window
+    AU Australia          39   87% of its instruments in the window
+    CA Canada             33   89% of its instruments in the window
+    MX Mexico             33   79% of its instruments in the window
+    ES Spain              14   29% of its instruments in the window
+    IN India              11   69% of its instruments in the window
+    IT Italy               7   22% of its instruments in the window
+    DE Germany             7   39% of its instruments in the window
+    AR Argentina           5   21% of its instruments in the window
+
+  European Union instruments: 76 in total, 42 in the window. These bind 9 panel countries (DE, DK, ES, FR, GB, IT, NL, PL, SE) and FAOLEX does not count them under those countries. If they are not attributed, those countries are recorded as legislating less than they do; if they are, all nine move together and the layer loses most of its between-country variation among them. The paper has to report the index both ways.
+
+Saved → data/raw/faolex_events.csv  1399 rows x 14 cols
+Saved → data/raw/faolex_totals.csv  2006 rows, the coverage denominator
+
+Retrieved 2026-12-02T11:18:31+00:00 from https://faolex.fao.org/docs/opendata/FAOLEX_All.zip
+==============================================================================
