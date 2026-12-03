@@ -310,8 +310,7 @@ def main():
                 len(ISO2_LIST), len(QUERIES), total, YEARS[0], YEARS[-1])
     key = api_key()
     if key:
-        logger.info("API key: ...%s (100,000 credits/day; this run costs ~%d)",
-                    key[-4:], total * 10)
+        logger.info("API key found")
     else:
         logger.warning("API key: NONE. Unauthenticated callers get 1,000 credits a "
                        "day and this run needs %d. Set OPENALEX_API_KEY or write "

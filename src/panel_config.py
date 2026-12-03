@@ -1,11 +1,11 @@
 """
 AWPRI Panel Configuration
 
-The panel is 24 countries x 2010-2024 = 360 country-year observations. The 2022
-edition of the panel ended in 2022 (24 x 13 = 312) and is kept in
-data/published_2022_edition/. The
-published dataset was 25 x 2004-2022 = 475; both the window and the country set
-changed, and PANEL_YEARS and PANEL_COUNTRIES below record why. YEARS and
+The 2024 edition is 40 countries x 2010-2024 = 600 country-year observations.
+The 2022 edition ended in 2022 and covered 24 countries (24 x 13 = 312); it is
+kept unchanged in data/published_2022_edition/. The first published dataset was
+25 x 2004-2022 = 475. Both the window and the country set changed, and
+PANEL_YEARS and PANEL_COUNTRIES below record why. YEARS and
 ISO2_LIST are kept as the full candidate frame, because the difference between
 what was wanted and what could be observed is itself something the paper has to
 report.
@@ -37,6 +37,35 @@ COUNTRIES = {
     "ZA": ("South Africa", "ZAF"),
     "TH": ("Thailand",     "THA"),
     "VN": ("Vietnam",      "VNM"),
+    # The 2024 edition adds the remaining countries of the World Animal
+    # Protection Animal Protection Index 2020, so that every panel country has an
+    # external welfare grade to be validated against. The API 2020 grades 50
+    # countries. The 25 below are the API countries not already in the frame.
+    "DZ": ("Algeria",      "DZA"),
+    "AT": ("Austria",      "AUT"),
+    "AZ": ("Azerbaijan",   "AZE"),
+    "BY": ("Belarus",      "BLR"),
+    "CL": ("Chile",        "CHL"),
+    "CO": ("Colombia",     "COL"),
+    "EG": ("Egypt",        "EGY"),
+    "ET": ("Ethiopia",     "ETH"),
+    "ID": ("Indonesia",    "IDN"),
+    "IR": ("Iran",         "IRN"),
+    "MY": ("Malaysia",     "MYS"),
+    "MA": ("Morocco",      "MAR"),
+    "MM": ("Myanmar",      "MMR"),
+    "NE": ("Niger",        "NER"),
+    "PK": ("Pakistan",     "PAK"),
+    "PE": ("Peru",         "PER"),
+    "PH": ("Philippines",  "PHL"),
+    "RO": ("Romania",      "ROU"),
+    "RU": ("Russia",       "RUS"),
+    "CH": ("Switzerland",  "CHE"),
+    "TZ": ("Tanzania",     "TZA"),
+    "TR": ("Turkey",       "TUR"),
+    "UA": ("Ukraine",      "UKR"),
+    "UY": ("Uruguay",      "URY"),
+    "VE": ("Venezuela",    "VEN"),
 }
 
 YEARS = list(range(2004, 2025))  # the candidate frame, not the estimation panel
@@ -66,13 +95,18 @@ PANEL_YEARS = list(range(2010, 2025))
 
 # Japan was absent from the FAOSTAT Food Balance Sheets when the 2022 edition was
 # built. A bulk download on 2026-08-04 carried 213 areas and Japan, area 110, was
-# not one of them, so Japan had a slaughter count but neither a meat supply nor an
-# aquatic share, and the 2022 edition dropped Japan. The Food Balance Sheets
+# not one of them, so the 2022 edition dropped Japan. The Food Balance Sheets
 # released on 23 November 2026 carry 219 areas, Japan among them, with every
-# Layer 1 input from 2010 to 2024. The 2024 edition still drops Japan, so that the
-# 2022 edition and the 2024 edition cover the same 24 countries and differ only
-# in years and source releases. Whether to add Japan is an open decision.
-DROP_COUNTRIES = ["JP"]
+# Layer 1 input from 2010 to 2024, so the 2024 edition includes Japan.
+#
+# Ten of the 50 API 2020 countries are dropped because the three Layer 3 research
+# counts are too sparse to divide. The rule, fixed before any score was computed,
+# drops a country when more than 18 of its 45 OpenAlex query-years (three
+# queries x 15 years) return fewer than five works. A share computed from fewer
+# than five works moves by 20 percentage points when one paper is added. The
+# counts behind the rule are in data/raw/openalex_counts.csv, which keeps all 50
+# countries so that the rule can be rerun.
+DROP_COUNTRIES = ["DZ", "AZ", "BY", "MA", "MM", "NE", "PE", "TZ", "UY", "VE"]
 PANEL_COUNTRIES = [c for c in ISO2_LIST if c not in DROP_COUNTRIES]
 
 # FAOSTAT area codes, with the official area name recorded alongside each one.
@@ -95,6 +129,11 @@ FAO_CODES = {
     "IN": 100, "IT": 106, "JP": 110, "KE": 114, "KR": 117,
     "MX": 138, "NG": 159, "NL": 150, "NZ": 156, "PL": 173,
     "SE": 210, "TH": 216, "US": 231, "VN": 237, "ZA": 202,
+    "DZ": 4,   "AT": 11,  "AZ": 52,  "BY": 57,  "CL": 40,
+    "CO": 44,  "EG": 59,  "ET": 238, "ID": 101, "IR": 102,
+    "MY": 131, "MA": 143, "MM": 28,  "NE": 158, "PK": 165,
+    "PE": 170, "PH": 171, "RO": 183, "RU": 185, "CH": 211,
+    "TZ": 215, "TR": 223, "UA": 230, "UY": 234, "VE": 236,
 }
 
 FAO_NAMES = {
@@ -106,6 +145,14 @@ FAO_NAMES = {
     203: "Spain", 210: "Sweden", 216: "Thailand",
     229: "United Kingdom of Great Britain and Northern Ireland",
     231: "United States of America", 237: "Viet Nam",
+    4: "Algeria", 11: "Austria", 52: "Azerbaijan", 57: "Belarus",
+    40: "Chile", 44: "Colombia", 59: "Egypt", 238: "Ethiopia",
+    101: "Indonesia", 102: "Iran (Islamic Republic of)", 131: "Malaysia",
+    143: "Morocco", 28: "Myanmar", 158: "Niger", 165: "Pakistan",
+    170: "Peru", 171: "Philippines", 183: "Romania",
+    185: "Russian Federation", 211: "Switzerland",
+    215: "United Republic of Tanzania", 223: "Türkiye", 230: "Ukraine",
+    234: "Uruguay", 236: "Venezuela (Bolivarian Republic of)",
 }
 
 

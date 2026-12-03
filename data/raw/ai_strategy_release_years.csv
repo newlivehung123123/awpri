@@ -1,0 +1,41 @@
+country,ai_index_year,ai_index_status,checked_year,document,date,source_url,flag
+CN,2017,released,2017,"State Council Guofa [2017] No. 35, New Generation AI Development Plan",2017-07-20,https://digichina.stanford.edu/?p=826,"dated 8 July, released 20 July"
+CA,2017,released,2017,Pan-Canadian AI Strategy in Budget 2017,2017-03-22,https://www.canada.ca/en/department-finance/news/2017/03/growing_canada_sadvantageinartificialintelligence.html,
+MX,2018,released,2018,Estrategia de Inteligencia Artificial MX 2018,2018,https://www.oecd.org/es/publications/uso-estrategico-y-responsable-de-la-inteligencia-artificial-en-el-sector-publico-de-america-latina-y-el-caribe_5b189cb4-es/full-report/component-11,"ambiguous, OECD says the document is not public and cannot confirm it is in force"
+IN,2018,released,2018,"NITI Aayog National Strategy for AI, discussion paper",2018-06-04,https://www.niti.gov.in/sites/default/files/2019-01/NationalStrategy-for-AI-Discussion-Paper.pdf,"discussion paper, not an adopted strategy"
+SE,2018,released,2018,"Nationell inriktning for artificiell intelligens, N2018/03008/FOF",2018-05-09,https://www.regeringen.se/informationsmaterial/2018/05/nationell-inriktning-for-artificiell-intelligens/,
+FR,2018,released,2018,"AI for Humanity, presidential announcement",2018-03-29,https://www.elysee.fr/emmanuel-macron/2018/03/29/discours-du-president-de-la-republique-sur-lintelligence-artificielle,
+DE,2018,released,2018,"Strategie Kuenstliche Intelligenz der Bundesregierung, cabinet decision",2018-11-15,https://www.bmas.de/DE/Service/Presse/Pressemitteilungen/2018/bundesregierung-beschliesst-strategie-kuenstliche-intelligenz.html,
+DK,2019,released,2019,National Strategy for Artificial Intelligence,2019-03,https://www.eng.em.dk/media/15704/305755-gb-version_4k.pdf,
+RU,2019,released,2019,Presidential Decree No. 490,2019-10-10,https://cset.georgetown.edu/publication/decree-of-the-president-of-the-russian-federation-on-the-development-of-artificial-intelligence-in-the-russian-federation/,
+RO,2019,released,2024,"Government Decision HG 832/2024, Monitorul Oficial 730 bis",2024-07-11,https://legislatie.just.ro/Public/DetaliiDocumentAfis/286251,changed from AI Index
+JP,2019,released,2019,"AI Strategy 2019, Integrated Innovation Strategy Promotion Council",2019-06-11,https://www8.cao.go.jp/cstp/ai/aistratagy2019en.pdf,"ambiguous, AI Technology Strategy of March 2017, sensitivity year 2017"
+NL,2019,released,2019,"Strategisch Actieplan voor AI, Kamerstuk 26 643 nr. 640",2019-10-08,https://www.officielebekendmakingen.nl/kst-26643-640.pdf,
+EG,2019,released,2021,"National AI Strategy, National Council for AI",2021-07-06,https://andp.unescwa.org/sites/default/files/2021-11/Publications_672021000_Egypt-National-AI-Strategy-English.pdf,"changed from AI Index, second edition says May 2021"
+US,2019,released,2019,"Executive Order 13859, Maintaining American Leadership in AI",2019-02-11,https://www.govinfo.gov/content/pkg/FR-2019-02-14/pdf/2019-02544.pdf,
+CO,2019,released,2019,CONPES 3975,2019-11-08,https://normograma.mintic.gov.co/mintic/compilacion/docs/conpes_dnp_3975_2019.htm,
+CL,2019,released,2021,"Politica Nacional de IA, Decreto Supremo No. 20, Diario Oficial",2021-12-03,https://www.bcn.cl/leychile/navegar?idNorma=1169399,"changed from AI Index, decree signed 20 Sept 2021"
+AR,2019,released,2019,Plan Nacional de Inteligencia Artificial,2019,https://oecd-opsi.org/wp-content/uploads/2021/02/Argentina-National-AI-Strategy.pdf,"ambiguous, no Boletin Oficial adoption found"
+KR,2020,released,2019,National Strategy for Artificial Intelligence,2019-12-17,https://wp.oecd.ai/app/uploads/2021/12/Korea_National_Strategy_for_Artificial_Intelligence_2019.pdf,changed from AI Index
+PL,2020,released,2020,"Council of Ministers Resolution 196, Polityka rozwoju SI",2020-12-28,https://www.gov.pl/web/ai/polityka-ai,"Monitor Polski 12 Jan 2021, sensitivity year 2021"
+ID,2020,released,2020,"Strategi Nasional Kecerdasan Artifisial 2020-2045, BPPT",2020-08,https://oecd.ai/en/dashboards/policy-initiatives/national-ai-strategy-4627,"launched at Hakteknas, exact day not confirmed"
+CH,2020,released,2020,"Leitlinien Kuenstliche Intelligenz fuer den Bund, Federal Council",2020-11-25,https://oecd.ai/en/dashboards/policy-initiatives/guidelines-on-ai-3298,guidelines for the federal administration
+ES,2020,released,2020,Estrategia Nacional de Inteligencia Artificial (ENIA),2020-12-02,https://www.lamoncloa.gob.es/presidente/actividades/Paginas/2020/021220-sanchezenia.aspx,
+PH,2021,released,2021,DTI National AI Strategy Roadmap,2021-05-05,https://www.dti.gov.ph/news/national-artificial-intelligence-roadmap/,ministry roadmap
+TR,2021,released,2021,"Ulusal Yapay Zeka Stratejisi 2021-2025, Presidential Circular 2021/18, Official Gazette 31574",2021-08-20,https://www.lexpera.com.tr/mevzuat/genelgeler/ulusal-yapay-zeka-stratejisi-2021-2025-ile-ilgili-2021-18-sayili-cumhurbaskanligi-genelgesi-2021-18-1,signed 19 Aug 2021
+UA,2021,released,2020,"Concept for the Development of AI, Cabinet order 1556-r",2020-12-02,https://oecd.ai/en/dashboards/policy-initiatives/concept-for-the-development-of-artificial-intelligence,changed from AI Index
+GB,2021,released,2021,National AI Strategy,2021-09-22,https://www.gov.uk/government/publications/national-ai-strategy,2018 AI Sector Deal not treated as a strategy
+VN,2021,released,2021,Prime Minister Decision 127/QD-TTg,2021-01-26,https://thuvienphapluat.vn/van-ban/EN/Cong-nghe-thong-tin/Decision-127-QD-TTg-2021-national-strategy-for-development-of-artificial-intelligence-until-2030/494747/tieng-anh.aspx,
+AU,2021,released,2021,Australia's AI Action Plan,2021-06-18,https://www.industry.gov.au/news/action-plan-artificial-intelligence-australia,
+AT,2021,released,2021,"AIM AT 2030, Ministerratsvortrag 70/16",2021-09-15,https://bundeskanzleramt.gv.at/dam/jcr:a9beb6fc-722e-49bd-b847-07824801b91a/70_16_mrv.pdf,
+BR,2021,released,2021,"Estrategia Brasileira de IA (EBIA), Portaria MCTI 4.617",2021-04-06,https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/transformacaodigital/EBIA_RelatriodeAcompanhamento2022.pdf,portaria date from the MCTI monitoring report
+MY,2021,released,2021,National AI Roadmap 2021-2025 (AI-Rmap),2021-12-01,https://digitalpolicyalert.org/event/21359-adopted-mosti-national-artificial-intelligence-roadmap-2021-2025,some sources say unveiled in 2022
+NZ,2021,in development,,New Zealand's AI Strategy,2025-07-08,https://www.mbie.govt.nz/business-and-employment/economic-growth/digital-policy/new-zealands-ai-strategy-investing-with-confidence,never treated within 2010 to 2024
+TH,2022,released,2022,"National AI Strategy and Action Plan 2022-2027, cabinet approval",2022-07-26,https://nectec.or.th/en/?p=21760,cabinet approved a document titled draft
+IT,2022,released,2021,Programma Strategico Intelligenza Artificiale 2022-2024,2021-11-24,https://assets.innovazione.gov.it/1637777289-programma-strategico-iaweb.pdf,changed from AI Index
+IR,2022,released,2024,"National AI Document, Supreme Council of the Cultural Revolution",2024-06-19,https://www.eghtesadonline.com/en/news/848648/iran-approves-general-articles-of-ai-document,changed from AI Index
+KE,2022,in development,,Kenya AI Strategy 2025-2030,2025-03-27,https://ict.go.ke/kenyas-artificial-intelligence-ai-strategy-2025-2030-launched-kicc-nairobi,never treated within 2010 to 2024
+ET,2023,released,2024,"National AI Policy, Council of Ministers",2024-06-27,https://www.diplomacy.edu/updates/ethiopian-council-of-ministers-approves-ai-policy/,changed from AI Index
+PK,2023,in development,,"National AI Policy 2025, federal cabinet",2025-07-30,https://www.dawn.com/news/1927634/federal-cabinet-approves-national-ai-policy-2025,never treated within 2010 to 2024
+NG,,absent,,"National AI Strategy, NCAIR",2025-09-19,https://ncair.nitda.gov.ng/wp-content/uploads/2025/09/National-Artificial-Intelligence-Strategy-19092025.pdf,"never treated within 2010 to 2024, draft Aug 2024"
+ZA,,absent,,"National AI Policy Framework, draft policy withdrawn June 2026",2024,https://www.sanews.gov.za/south-africa/cabinet-approves-withdrawal-ai-policy,"never treated within 2010 to 2024, framework only"

@@ -1,0 +1,1298 @@
+{
+ "rq1_aq_rho_2022": [
+  0.11752268288137942,
+  0.5844424472201529
+ ],
+ "rq1_aq_step_rho_2022": [
+  0.2739854911975095,
+  0.19512901452402054
+ ],
+ "rq1_shift_2022": {
+  "AR": -3.0,
+  "AU": -1.0,
+  "BR": -3.0,
+  "CA": 3.0,
+  "CN": -1.0,
+  "DE": -3.0,
+  "DK": 1.0,
+  "ES": 0.0,
+  "FR": -3.0,
+  "GB": 1.0,
+  "IN": -1.0,
+  "IT": -1.0,
+  "KE": 1.0,
+  "KR": 2.0,
+  "MX": 1.0,
+  "NG": 5.0,
+  "NL": 3.0,
+  "NZ": 0.0,
+  "PL": -1.0,
+  "SE": 1.0,
+  "TH": -1.0,
+  "US": 0.0,
+  "VN": 1.0,
+  "ZA": -1.0
+ },
+ "rq1_aq_rho_2024": [
+  0.2207769121104769,
+  0.2998731274787194
+ ],
+ "rq1_aq_step_rho_2024": [
+  0.41233501552011287,
+  0.04525436511411101
+ ],
+ "rq1_shift_2024": {
+  "AR": -4.0,
+  "AU": -1.0,
+  "BR": -5.0,
+  "CA": 1.0,
+  "CN": -1.0,
+  "DE": -2.0,
+  "DK": 2.0,
+  "ES": 0.0,
+  "FR": -1.0,
+  "GB": 1.0,
+  "IN": -2.0,
+  "IT": 0.0,
+  "KE": -1.0,
+  "KR": 1.0,
+  "MX": 0.0,
+  "NG": 7.0,
+  "NL": 5.0,
+  "NZ": -1.0,
+  "PL": 0.0,
+  "SE": 1.0,
+  "TH": 2.0,
+  "US": -1.0,
+  "VN": 1.0,
+  "ZA": -2.0
+ },
+ "rq1": [
+  {
+   "step": "40 countries, 12 old variables",
+   "n_vars": 12,
+   "rho_2022": 0.9965,
+   "max_abs_shift_2022": 2,
+   "step_movers_2022": "",
+   "rho_2024": 0.9974,
+   "max_abs_shift_2024": 1,
+   "step_movers_2024": ""
+  },
+  {
+   "step": "+ VAR_16 livestock_density",
+   "n_vars": 13,
+   "rho_2022": 0.9835,
+   "max_abs_shift_2022": 3,
+   "step_movers_2022": "AR -4, NL +3",
+   "rho_2024": 0.9826,
+   "max_abs_shift_2024": 3,
+   "step_movers_2024": "NG +4"
+  },
+  {
+   "step": "+ VAR_17 aquaculture_per_capita",
+   "n_vars": 14,
+   "rho_2022": 0.967,
+   "max_abs_shift_2022": 5,
+   "step_movers_2022": "PL -3, NG +3",
+   "rho_2024": 0.9635,
+   "max_abs_shift_2024": 5,
+   "step_movers_2024": "PL -3, NZ +5"
+  },
+  {
+   "step": "+ VAR_18 government_effectiveness_risk",
+   "n_vars": 15,
+   "rho_2022": 0.9496,
+   "max_abs_shift_2022": 8,
+   "step_movers_2022": "NG +3",
+   "rho_2024": 0.9322,
+   "max_abs_shift_2024": 9,
+   "step_movers_2024": "ES -4, NZ -4, KE +4, NG +4"
+  },
+  {
+   "step": "+ VAR_19 legal_standing_risk",
+   "n_vars": 16,
+   "rho_2022": 0.9513,
+   "max_abs_shift_2022": 6,
+   "step_movers_2022": "",
+   "rho_2024": 0.94,
+   "max_abs_shift_2024": 7,
+   "step_movers_2024": "AR +3"
+  },
+  {
+   "step": "+ VAR_20 livestock_machinery",
+   "n_vars": 17,
+   "rho_2022": 0.9583,
+   "max_abs_shift_2022": 5,
+   "step_movers_2022": "BR -3, ZA -3, PL +3",
+   "rho_2024": 0.9365,
+   "max_abs_shift_2024": 7,
+   "step_movers_2024": "BR -6, KE -6, AR -4, ZA -3, PL +3, ES +4, FR +4, NL +5"
+  }
+ ],
+ "rq2": {
+  "AWPRI_score": {
+   "mean2010": 0.4125380243189342,
+   "mean2024": 0.470983079419412,
+   "mean_change": 0.05844505510047772,
+   "median_change": 0.06320727892607861,
+   "n_up": 40,
+   "n_down": 0,
+   "W": 0.0,
+   "p": 1.8189894035458565e-12
+  },
+  "L1_score": {
+   "mean2010": 0.38493372158297967,
+   "mean2024": 0.4089684756156508,
+   "mean_change": 0.02403475403267121,
+   "median_change": 0.019828205803419346,
+   "n_up": 26,
+   "n_down": 14,
+   "W": 205.0,
+   "p": 0.005096850996778812
+  },
+  "L2_score": {
+   "mean2010": 0.4906295593195873,
+   "mean2024": 0.46440902649939,
+   "mean_change": -0.026220532820197283,
+   "median_change": -0.012816237574104217,
+   "n_up": 13,
+   "n_down": 27,
+   "W": 220.0,
+   "p": 0.009781997654499719
+  },
+  "L3_score": {
+   "mean2010": 0.3620507920542358,
+   "mean2024": 0.539571736143195,
+   "mean_change": 0.17752094408895921,
+   "median_change": 0.1749310104727536,
+   "n_up": 40,
+   "n_down": 0,
+   "W": 0.0,
+   "p": 1.8189894035458565e-12
+  },
+  "L1_share": 0.1370789139266563,
+  "L2_share": -0.14954520261306053,
+  "L3_share": 1.0124662886864042,
+  "var_contrib": {
+   "farmed_animals_per_capita": 0.0030882982337705877,
+   "aquatic_share_of_flesh": -0.0010382813643683205,
+   "meat_supply_kg": 0.001661237933614351,
+   "animal_protein_share": 0.0019384019896314985,
+   "livestock_density": 0.0006883259911894275,
+   "aquaculture_per_capita": 0.0016736018937195249,
+   "welfare_legislation_stock_risk": -0.00635763521261542,
+   "rule_of_law_risk": 0.0012432359307359305,
+   "welfare_legislation_flow_risk": -0.0016493145671864402,
+   "civic_space_risk": 0.0022661596284083247,
+   "civil_liberties_risk": 0.0030203913248467705,
+   "government_effectiveness_risk": -0.0007153956633025538,
+   "legal_standing_risk": -0.006547619047619048,
+   "ai_research_intensity": 0.04060944877947195,
+   "precision_ag_intensity": 0.03495799157205177,
+   "animal_welfare_research_risk": -0.018090530992161267,
+   "livestock_machinery": 0.0016967386702906137
+  },
+  "dist2024": {
+   "mean": 0.45741249999999994,
+   "sd": 0.07920538115460435,
+   "skew": 0.31528478404486293,
+   "sw_p": 0.2204714169475951
+  },
+  "pca": {
+   "ev": [
+    0.36243435592354134,
+    0.13751170584410033,
+    0.11741761432289118,
+    0.07679270079418003,
+    0.06586727354923695
+   ],
+   "k85": 7,
+   "kaiser": 5
+  },
+  "clusters": {
+   "silhouette": {
+    "2": 0.43437724889806295,
+    "3": 0.2973594530351214,
+    "4": 0.2995891857919986,
+    "5": 0.3080828229084051,
+    "6": 0.30993935296523556,
+    "7": 0.32691439420932755
+   },
+   "k": 2,
+   "clusters": [
+    {
+     "rank": 1,
+     "n": 18,
+     "members": [
+      "AR",
+      "CN",
+      "EG",
+      "ET",
+      "ID",
+      "IN",
+      "IR",
+      "KE",
+      "MX",
+      "NG",
+      "PH",
+      "PK",
+      "RU",
+      "TH",
+      "TR",
+      "UA",
+      "VN",
+      "ZA"
+     ],
+     "awpri": 0.4948722222222222,
+     "L1": 0.34470555555555554,
+     "L2": 0.6737166666666666,
+     "L3": 0.46617777777777775
+    },
+    {
+     "rank": 2,
+     "n": 22,
+     "members": [
+      "AT",
+      "AU",
+      "BR",
+      "CA",
+      "CH",
+      "CL",
+      "CO",
+      "DE",
+      "DK",
+      "ES",
+      "FR",
+      "GB",
+      "IT",
+      "JP",
+      "KR",
+      "MY",
+      "NL",
+      "NZ",
+      "PL",
+      "RO",
+      "SE",
+      "US"
+     ],
+     "awpri": 0.42676363636363646,
+     "L1": 0.4810954545454546,
+     "L2": 0.3014681818181819,
+     "L3": 0.4977181818181817
+    }
+   ],
+   "kw": {
+    "L1_score": [
+     11.000739098300073,
+     0.0009107556245486179
+    ],
+    "L2_score": [
+     28.975609756097583,
+     7.329536258046821e-08
+    ],
+    "L3_score": [
+     1.242424242424235,
+     0.2650043542086612
+    ],
+    "AWPRI_score": [
+     6.811529933481154,
+     0.009057113194466962
+    ]
+   },
+   "mw": {
+    "L1_score c1 v c2": [
+     76.0,
+     0.000956076090128878
+    ],
+    "L2_score c1 v c2": [
+     396.0,
+     7.903995916733003e-08
+    ],
+    "L3_score c1 v c2": [
+     157.0,
+     0.270875907542519
+    ]
+   },
+   "region_kw": [
+    18.68829268292683,
+    0.004723762440640028
+   ],
+   "region_n": 7
+  }
+ },
+ "rq3": [
+  {
+   "subset": "all 40",
+   "grade": "overall_numeric",
+   "score": "AWPRI_score",
+   "n": 40,
+   "rho": -0.3856,
+   "p": 0.014,
+   "partial_rho": -0.3355,
+   "partial_p": 0.0368
+  },
+  {
+   "subset": "all 40",
+   "grade": "overall_numeric",
+   "score": "L1_score",
+   "n": 40,
+   "rho": 0.2938,
+   "p": 0.0658,
+   "partial_rho": -0.1354,
+   "partial_p": 0.411
+  },
+  {
+   "subset": "all 40",
+   "grade": "overall_numeric",
+   "score": "L2_score",
+   "n": 40,
+   "rho": -0.8078,
+   "p": 0.0,
+   "partial_rho": -0.6188,
+   "partial_p": 0.0
+  },
+  {
+   "subset": "all 40",
+   "grade": "overall_numeric",
+   "score": "L3_score",
+   "n": 40,
+   "rho": 0.1957,
+   "p": 0.2262,
+   "partial_rho": 0.0834,
+   "partial_p": 0.6136
+  },
+  {
+   "subset": "all 40",
+   "grade": "farm_numeric",
+   "score": "AWPRI_score",
+   "n": 40,
+   "rho": -0.4978,
+   "p": 0.0011,
+   "partial_rho": -0.492,
+   "partial_p": 0.0015
+  },
+  {
+   "subset": "all 40",
+   "grade": "farm_numeric",
+   "score": "L1_score",
+   "n": 40,
+   "rho": 0.3389,
+   "p": 0.0324,
+   "partial_rho": -0.074,
+   "partial_p": 0.6542
+  },
+  {
+   "subset": "all 40",
+   "grade": "farm_numeric",
+   "score": "L2_score",
+   "n": 40,
+   "rho": -0.8478,
+   "p": 0.0,
+   "partial_rho": -0.6988,
+   "partial_p": 0.0
+  },
+  {
+   "subset": "all 40",
+   "grade": "farm_numeric",
+   "score": "L3_score",
+   "n": 40,
+   "rho": 0.0153,
+   "p": 0.9253,
+   "partial_rho": -0.1677,
+   "partial_p": 0.3075
+  },
+  {
+   "subset": "24 original",
+   "grade": "overall_numeric",
+   "score": "AWPRI_score",
+   "n": 24,
+   "rho": -0.3701,
+   "p": 0.0751,
+   "partial_rho": -0.3936,
+   "partial_p": 0.0631
+  },
+  {
+   "subset": "24 original",
+   "grade": "overall_numeric",
+   "score": "L1_score",
+   "n": 24,
+   "rho": 0.22,
+   "p": 0.3017,
+   "partial_rho": -0.1493,
+   "partial_p": 0.4967
+  },
+  {
+   "subset": "24 original",
+   "grade": "overall_numeric",
+   "score": "L2_score",
+   "n": 24,
+   "rho": -0.7893,
+   "p": 0.0,
+   "partial_rho": -0.6962,
+   "partial_p": 0.0002
+  },
+  {
+   "subset": "24 original",
+   "grade": "overall_numeric",
+   "score": "L3_score",
+   "n": 24,
+   "rho": 0.0645,
+   "p": 0.7648,
+   "partial_rho": -0.015,
+   "partial_p": 0.946
+  },
+  {
+   "subset": "24 original",
+   "grade": "farm_numeric",
+   "score": "AWPRI_score",
+   "n": 24,
+   "rho": -0.3785,
+   "p": 0.0682,
+   "partial_rho": -0.4212,
+   "partial_p": 0.0453
+  },
+  {
+   "subset": "24 original",
+   "grade": "farm_numeric",
+   "score": "L1_score",
+   "n": 24,
+   "rho": 0.4391,
+   "p": 0.0318,
+   "partial_rho": 0.1221,
+   "partial_p": 0.5789
+  },
+  {
+   "subset": "24 original",
+   "grade": "farm_numeric",
+   "score": "L2_score",
+   "n": 24,
+   "rho": -0.8554,
+   "p": 0.0,
+   "partial_rho": -0.7658,
+   "partial_p": 0.0
+  },
+  {
+   "subset": "24 original",
+   "grade": "farm_numeric",
+   "score": "L3_score",
+   "n": 24,
+   "rho": -0.0229,
+   "p": 0.9153,
+   "partial_rho": -0.1388,
+   "partial_p": 0.5276
+  },
+  {
+   "subset": "16 added",
+   "grade": "overall_numeric",
+   "score": "AWPRI_score",
+   "n": 16,
+   "rho": -0.2317,
+   "p": 0.3879,
+   "partial_rho": -0.1522,
+   "partial_p": 0.5883
+  },
+  {
+   "subset": "16 added",
+   "grade": "overall_numeric",
+   "score": "L1_score",
+   "n": 16,
+   "rho": 0.2241,
+   "p": 0.4042,
+   "partial_rho": -0.055,
+   "partial_p": 0.8457
+  },
+  {
+   "subset": "16 added",
+   "grade": "overall_numeric",
+   "score": "L2_score",
+   "n": 16,
+   "rho": -0.7697,
+   "p": 0.0005,
+   "partial_rho": -0.5413,
+   "partial_p": 0.0372
+  },
+  {
+   "subset": "16 added",
+   "grade": "overall_numeric",
+   "score": "L3_score",
+   "n": 16,
+   "rho": 0.3963,
+   "p": 0.1286,
+   "partial_rho": 0.2802,
+   "partial_p": 0.3117
+  },
+  {
+   "subset": "16 added",
+   "grade": "farm_numeric",
+   "score": "AWPRI_score",
+   "n": 16,
+   "rho": -0.4939,
+   "p": 0.0518,
+   "partial_rho": -0.4686,
+   "partial_p": 0.0781
+  },
+  {
+   "subset": "16 added",
+   "grade": "farm_numeric",
+   "score": "L1_score",
+   "n": 16,
+   "rho": -0.0184,
+   "p": 0.9461,
+   "partial_rho": -0.211,
+   "partial_p": 0.4503
+  },
+  {
+   "subset": "16 added",
+   "grade": "farm_numeric",
+   "score": "L2_score",
+   "n": 16,
+   "rho": -0.6182,
+   "p": 0.0107,
+   "partial_rho": -0.5108,
+   "partial_p": 0.0517
+  },
+  {
+   "subset": "16 added",
+   "grade": "farm_numeric",
+   "score": "L3_score",
+   "n": 16,
+   "rho": 0.0169,
+   "p": 0.9505,
+   "partial_rho": -0.12,
+   "partial_p": 0.6701
+  },
+  {
+   "subset": "all 40, 12 old variables",
+   "grade": "overall_numeric",
+   "score": "AWPRI_score",
+   "n": 40,
+   "rho": -0.3745,
+   "p": 0.0173,
+   "partial_rho": -0.2992,
+   "partial_p": 0.0643
+  },
+  {
+   "subset": "all 40, 12 old variables",
+   "grade": "overall_numeric",
+   "score": "L2_score",
+   "n": 40,
+   "rho": -0.7627,
+   "p": 0.0,
+   "partial_rho": -0.5322,
+   "partial_p": 0.0005
+  },
+  {
+   "subset": "all 40, 12 old variables",
+   "grade": "farm_numeric",
+   "score": "AWPRI_score",
+   "n": 40,
+   "rho": -0.4626,
+   "p": 0.0026,
+   "partial_rho": -0.4221,
+   "partial_p": 0.0074
+  },
+  {
+   "subset": "all 40, 12 old variables",
+   "grade": "farm_numeric",
+   "score": "L2_score",
+   "n": 40,
+   "rho": -0.8135,
+   "p": 0.0,
+   "partial_rho": -0.6275,
+   "partial_p": 0.0
+  },
+  {
+   "subset": "all 40, 16 variables, no VAR_19",
+   "grade": "overall_numeric",
+   "score": "AWPRI_score",
+   "n": 40,
+   "rho": -0.3913,
+   "p": 0.0125,
+   "partial_rho": -0.2784,
+   "partial_p": 0.0861
+  },
+  {
+   "subset": "all 40, 16 variables, no VAR_19",
+   "grade": "overall_numeric",
+   "score": "L2_score",
+   "n": 40,
+   "rho": -0.7862,
+   "p": 0.0,
+   "partial_rho": -0.5676,
+   "partial_p": 0.0002
+  },
+  {
+   "subset": "all 40, 16 variables, no VAR_19",
+   "grade": "farm_numeric",
+   "score": "AWPRI_score",
+   "n": 40,
+   "rho": -0.5016,
+   "p": 0.001,
+   "partial_rho": -0.4333,
+   "partial_p": 0.0059
+  },
+  {
+   "subset": "all 40, 16 variables, no VAR_19",
+   "grade": "farm_numeric",
+   "score": "L2_score",
+   "n": 40,
+   "rho": -0.8312,
+   "p": 0.0,
+   "partial_rho": -0.6614,
+   "partial_p": 0.0
+  }
+ ],
+ "rq3_var19_ind1": [
+  0.38164391379473633,
+  0.015100666885679409,
+  40
+ ],
+ "rq1_aq_rho_2022_approved": [
+  0.09041722611713998,
+  0.6743625991427243
+ ],
+ "rq1_aq_step_rho_2022_approved": [
+  0.2739854911975095,
+  0.19512901452402054
+ ],
+ "rq1_shift_2022_approved": {
+  "AR": -3.0,
+  "AU": -1.0,
+  "BR": -4.0,
+  "CA": 3.0,
+  "CN": -1.0,
+  "DE": -3.0,
+  "DK": 1.0,
+  "ES": -1.0,
+  "FR": -2.0,
+  "GB": 0.0,
+  "IN": -1.0,
+  "IT": 3.0,
+  "KE": 1.0,
+  "KR": 2.0,
+  "MX": 1.0,
+  "NG": 4.0,
+  "NL": 3.0,
+  "NZ": 0.0,
+  "PL": -2.0,
+  "SE": 1.0,
+  "TH": -1.0,
+  "US": 0.0,
+  "VN": 1.0,
+  "ZA": -1.0
+ },
+ "rq1_aq_rho_2024_approved": [
+  0.13855473387752962,
+  0.5184950401874022
+ ],
+ "rq1_aq_step_rho_2024_approved": [
+  0.41233501552011287,
+  0.04525436511411101
+ ],
+ "rq1_shift_2024_approved": {
+  "AR": -4.0,
+  "AU": -2.0,
+  "BR": -5.0,
+  "CA": 1.0,
+  "CN": -1.0,
+  "DE": -2.0,
+  "DK": 2.0,
+  "ES": -1.0,
+  "FR": -1.0,
+  "GB": 1.0,
+  "IN": -2.0,
+  "IT": 3.0,
+  "KE": -1.0,
+  "KR": 1.0,
+  "MX": 0.0,
+  "NG": 6.0,
+  "NL": 5.0,
+  "NZ": -1.0,
+  "PL": 0.0,
+  "SE": 1.0,
+  "TH": 2.0,
+  "US": -1.0,
+  "VN": 1.0,
+  "ZA": -2.0
+ },
+ "rq1_approved": [
+  {
+   "step": "40 countries, 12 old variables",
+   "n_vars": 12,
+   "rho_2022": 0.9965,
+   "max_abs_shift_2022": 2,
+   "step_movers_2022": "",
+   "rho_2024": 0.9974,
+   "max_abs_shift_2024": 1,
+   "step_movers_2024": ""
+  },
+  {
+   "step": "+ VAR_16 livestock_density",
+   "n_vars": 13,
+   "rho_2022": 0.9835,
+   "max_abs_shift_2022": 3,
+   "step_movers_2022": "AR -4, NL +3",
+   "rho_2024": 0.9826,
+   "max_abs_shift_2024": 3,
+   "step_movers_2024": "NG +4"
+  },
+  {
+   "step": "+ VAR_17 aquaculture_per_capita",
+   "n_vars": 14,
+   "rho_2022": 0.967,
+   "max_abs_shift_2022": 5,
+   "step_movers_2022": "PL -3, NG +3",
+   "rho_2024": 0.9635,
+   "max_abs_shift_2024": 5,
+   "step_movers_2024": "PL -3, NZ +5"
+  },
+  {
+   "step": "+ VAR_18 government_effectiveness_risk",
+   "n_vars": 15,
+   "rho_2022": 0.9496,
+   "max_abs_shift_2022": 8,
+   "step_movers_2022": "NG +3",
+   "rho_2024": 0.9322,
+   "max_abs_shift_2024": 9,
+   "step_movers_2024": "ES -4, NZ -4, KE +4, NG +4"
+  },
+  {
+   "step": "+ VAR_19 legal_standing_risk",
+   "n_vars": 16,
+   "rho_2022": 0.947,
+   "max_abs_shift_2022": 6,
+   "step_movers_2022": "",
+   "rho_2024": 0.9435,
+   "max_abs_shift_2024": 6,
+   "step_movers_2024": "NG -3, AR +3, IT +3"
+  },
+  {
+   "step": "+ VAR_20 livestock_machinery",
+   "n_vars": 17,
+   "rho_2022": 0.9565,
+   "max_abs_shift_2022": 4,
+   "step_movers_2022": "BR -4, KE -3",
+   "rho_2024": 0.9365,
+   "max_abs_shift_2024": 6,
+   "step_movers_2024": "KE -6, BR -5, AR -4, ES +3, PL +3, FR +4, NL +5"
+  }
+ ],
+ "rq2_approved": {
+  "AWPRI_score": {
+   "mean2010": 0.4137285005094104,
+   "mean2024": 0.4739592698956024,
+   "mean_change": 0.060230769386192,
+   "median_change": 0.06360816463762844,
+   "n_up": 40,
+   "n_down": 0,
+   "W": 0.0,
+   "p": 1.8189894035458565e-12
+  },
+  "L1_score": {
+   "mean2010": 0.38493372158297967,
+   "mean2024": 0.4089684756156508,
+   "mean_change": 0.02403475403267121,
+   "median_change": 0.019828205803419346,
+   "n_up": 26,
+   "n_down": 14,
+   "W": 205.0,
+   "p": 0.005096850996778812
+  },
+  "L2_score": {
+   "mean2010": 0.49420098789101596,
+   "mean2024": 0.47333759792796143,
+   "mean_change": -0.02086338996305443,
+   "median_change": -0.012076390314015223,
+   "n_up": 14,
+   "n_down": 26,
+   "W": 256.0,
+   "p": 0.03812944412311481
+  },
+  "L3_score": {
+   "mean2010": 0.3620507920542358,
+   "mean2024": 0.539571736143195,
+   "mean_change": 0.17752094408895921,
+   "median_change": 0.1749310104727536,
+   "n_up": 40,
+   "n_down": 0,
+   "W": 0.0,
+   "p": 1.8189894035458565e-12
+  },
+  "L1_share": 0.13301481550381355,
+  "L2_share": -0.1154636308300665,
+  "L3_share": 0.9824488153262529,
+  "var_contrib": {
+   "farmed_animals_per_capita": 0.0030882982337705877,
+   "aquatic_share_of_flesh": -0.0010382813643683205,
+   "meat_supply_kg": 0.001661237933614351,
+   "animal_protein_share": 0.0019384019896314985,
+   "livestock_density": 0.0006883259911894275,
+   "aquaculture_per_capita": 0.0016736018937195249,
+   "welfare_legislation_stock_risk": -0.00635763521261542,
+   "rule_of_law_risk": 0.0012432359307359305,
+   "welfare_legislation_flow_risk": -0.0016493145671864402,
+   "civic_space_risk": 0.0022661596284083247,
+   "civil_liberties_risk": 0.0030203913248467705,
+   "government_effectiveness_risk": -0.0007153956633025538,
+   "legal_standing_risk": -0.004761904761904762,
+   "ai_research_intensity": 0.04060944877947195,
+   "precision_ag_intensity": 0.03495799157205177,
+   "animal_welfare_research_risk": -0.018090530992161267,
+   "livestock_machinery": 0.0016967386702906137
+  },
+  "dist2024": {
+   "mean": 0.460385353387151,
+   "sd": 0.08014782643043893,
+   "skew": 0.33891480694138826,
+   "sw_p": 0.21238930660765026
+  },
+  "pca": {
+   "ev": [
+    0.366711413517547,
+    0.13898034831868775,
+    0.11824357059409878,
+    0.06966882469598323,
+    0.06467669355814938
+   ],
+   "k85": 7,
+   "kaiser": 5
+  },
+  "clusters": {
+   "silhouette": {
+    "2": 0.4370107683659423,
+    "3": 0.29690583602665443,
+    "4": 0.2920157046750006,
+    "5": 0.31654985685870807,
+    "6": 0.2833958659567834,
+    "7": 0.28281077733121646
+   },
+   "k": 2,
+   "clusters": [
+    {
+     "rank": 1,
+     "n": 18,
+     "members": [
+      "AR",
+      "CN",
+      "EG",
+      "ET",
+      "ID",
+      "IN",
+      "IR",
+      "KE",
+      "MX",
+      "NG",
+      "PH",
+      "PK",
+      "RU",
+      "TH",
+      "TR",
+      "UA",
+      "VN",
+      "ZA"
+     ],
+     "awpri": 0.4988361251736209,
+     "L1": 0.34471074678295777,
+     "L2": 0.6856244881724083,
+     "L3": 0.466173140565497
+    },
+    {
+     "rank": 2,
+     "n": 22,
+     "members": [
+      "AT",
+      "AU",
+      "BR",
+      "CA",
+      "CH",
+      "CL",
+      "CO",
+      "DE",
+      "DK",
+      "ES",
+      "FR",
+      "GB",
+      "IT",
+      "JP",
+      "KR",
+      "MY",
+      "NL",
+      "NZ",
+      "PL",
+      "RO",
+      "SE",
+      "US"
+     ],
+     "awpri": 0.4289256310164026,
+     "L1": 0.48109668747718143,
+     "L2": 0.30797097552783126,
+     "L3": 0.4977092300441953
+    }
+   ],
+   "kw": {
+    "L1_score": [
+     11.000739098300073,
+     0.0009107556245486179
+    ],
+    "L2_score": [
+     28.975609756097583,
+     7.329536258046821e-08
+    ],
+    "L3_score": [
+     1.242424242424235,
+     0.2650043542086612
+    ],
+    "AWPRI_score": [
+     6.811529933481154,
+     0.009057113194466962
+    ]
+   },
+   "mw": {
+    "L1_score c1 v c2": [
+     76.0,
+     0.000956076090128878
+    ],
+    "L2_score c1 v c2": [
+     396.0,
+     7.903995916733003e-08
+    ],
+    "L3_score c1 v c2": [
+     157.0,
+     0.270875907542519
+    ]
+   },
+   "region_kw": [
+    17.967439024390274,
+    0.006314083843633189
+   ],
+   "region_n": 7
+  }
+ },
+ "rq3_approved": [
+  {
+   "subset": "all 40",
+   "grade": "overall_numeric",
+   "score": "AWPRI_score",
+   "n": 40,
+   "rho": -0.3857,
+   "p": 0.014,
+   "partial_rho": -0.34,
+   "partial_p": 0.0342
+  },
+  {
+   "subset": "all 40",
+   "grade": "overall_numeric",
+   "score": "L1_score",
+   "n": 40,
+   "rho": 0.2938,
+   "p": 0.0658,
+   "partial_rho": -0.1354,
+   "partial_p": 0.411
+  },
+  {
+   "subset": "all 40",
+   "grade": "overall_numeric",
+   "score": "L2_score",
+   "n": 40,
+   "rho": -0.8043,
+   "p": 0.0,
+   "partial_rho": -0.611,
+   "partial_p": 0.0
+  },
+  {
+   "subset": "all 40",
+   "grade": "overall_numeric",
+   "score": "L3_score",
+   "n": 40,
+   "rho": 0.1957,
+   "p": 0.2262,
+   "partial_rho": 0.0834,
+   "partial_p": 0.6136
+  },
+  {
+   "subset": "all 40",
+   "grade": "farm_numeric",
+   "score": "AWPRI_score",
+   "n": 40,
+   "rho": -0.4972,
+   "p": 0.0011,
+   "partial_rho": -0.4954,
+   "partial_p": 0.0013
+  },
+  {
+   "subset": "all 40",
+   "grade": "farm_numeric",
+   "score": "L1_score",
+   "n": 40,
+   "rho": 0.3389,
+   "p": 0.0324,
+   "partial_rho": -0.074,
+   "partial_p": 0.6542
+  },
+  {
+   "subset": "all 40",
+   "grade": "farm_numeric",
+   "score": "L2_score",
+   "n": 40,
+   "rho": -0.8523,
+   "p": 0.0,
+   "partial_rho": -0.7086,
+   "partial_p": 0.0
+  },
+  {
+   "subset": "all 40",
+   "grade": "farm_numeric",
+   "score": "L3_score",
+   "n": 40,
+   "rho": 0.0153,
+   "p": 0.9253,
+   "partial_rho": -0.1677,
+   "partial_p": 0.3075
+  },
+  {
+   "subset": "24 original",
+   "grade": "overall_numeric",
+   "score": "AWPRI_score",
+   "n": 24,
+   "rho": -0.3701,
+   "p": 0.0751,
+   "partial_rho": -0.3936,
+   "partial_p": 0.0631
+  },
+  {
+   "subset": "24 original",
+   "grade": "overall_numeric",
+   "score": "L1_score",
+   "n": 24,
+   "rho": 0.22,
+   "p": 0.3017,
+   "partial_rho": -0.1493,
+   "partial_p": 0.4967
+  },
+  {
+   "subset": "24 original",
+   "grade": "overall_numeric",
+   "score": "L2_score",
+   "n": 24,
+   "rho": -0.7893,
+   "p": 0.0,
+   "partial_rho": -0.6962,
+   "partial_p": 0.0002
+  },
+  {
+   "subset": "24 original",
+   "grade": "overall_numeric",
+   "score": "L3_score",
+   "n": 24,
+   "rho": 0.0645,
+   "p": 0.7648,
+   "partial_rho": -0.015,
+   "partial_p": 0.946
+  },
+  {
+   "subset": "24 original",
+   "grade": "farm_numeric",
+   "score": "AWPRI_score",
+   "n": 24,
+   "rho": -0.3785,
+   "p": 0.0682,
+   "partial_rho": -0.4212,
+   "partial_p": 0.0453
+  },
+  {
+   "subset": "24 original",
+   "grade": "farm_numeric",
+   "score": "L1_score",
+   "n": 24,
+   "rho": 0.4391,
+   "p": 0.0318,
+   "partial_rho": 0.1221,
+   "partial_p": 0.5789
+  },
+  {
+   "subset": "24 original",
+   "grade": "farm_numeric",
+   "score": "L2_score",
+   "n": 24,
+   "rho": -0.8554,
+   "p": 0.0,
+   "partial_rho": -0.7658,
+   "partial_p": 0.0
+  },
+  {
+   "subset": "24 original",
+   "grade": "farm_numeric",
+   "score": "L3_score",
+   "n": 24,
+   "rho": -0.0229,
+   "p": 0.9153,
+   "partial_rho": -0.1388,
+   "partial_p": 0.5276
+  },
+  {
+   "subset": "16 added",
+   "grade": "overall_numeric",
+   "score": "AWPRI_score",
+   "n": 16,
+   "rho": -0.2317,
+   "p": 0.3879,
+   "partial_rho": -0.1522,
+   "partial_p": 0.5883
+  },
+  {
+   "subset": "16 added",
+   "grade": "overall_numeric",
+   "score": "L1_score",
+   "n": 16,
+   "rho": 0.2241,
+   "p": 0.4042,
+   "partial_rho": -0.055,
+   "partial_p": 0.8457
+  },
+  {
+   "subset": "16 added",
+   "grade": "overall_numeric",
+   "score": "L2_score",
+   "n": 16,
+   "rho": -0.7545,
+   "p": 0.0007,
+   "partial_rho": -0.5167,
+   "partial_p": 0.0486
+  },
+  {
+   "subset": "16 added",
+   "grade": "overall_numeric",
+   "score": "L3_score",
+   "n": 16,
+   "rho": 0.3963,
+   "p": 0.1286,
+   "partial_rho": 0.2802,
+   "partial_p": 0.3117
+  },
+  {
+   "subset": "16 added",
+   "grade": "farm_numeric",
+   "score": "AWPRI_score",
+   "n": 16,
+   "rho": -0.4939,
+   "p": 0.0518,
+   "partial_rho": -0.4686,
+   "partial_p": 0.0781
+  },
+  {
+   "subset": "16 added",
+   "grade": "farm_numeric",
+   "score": "L1_score",
+   "n": 16,
+   "rho": -0.0184,
+   "p": 0.9461,
+   "partial_rho": -0.211,
+   "partial_p": 0.4503
+  },
+  {
+   "subset": "16 added",
+   "grade": "farm_numeric",
+   "score": "L2_score",
+   "n": 16,
+   "rho": -0.6458,
+   "p": 0.0069,
+   "partial_rho": -0.5534,
+   "partial_p": 0.0324
+  },
+  {
+   "subset": "16 added",
+   "grade": "farm_numeric",
+   "score": "L3_score",
+   "n": 16,
+   "rho": 0.0169,
+   "p": 0.9505,
+   "partial_rho": -0.12,
+   "partial_p": 0.6701
+  },
+  {
+   "subset": "all 40, 12 old variables",
+   "grade": "overall_numeric",
+   "score": "AWPRI_score",
+   "n": 40,
+   "rho": -0.3745,
+   "p": 0.0173,
+   "partial_rho": -0.2992,
+   "partial_p": 0.0643
+  },
+  {
+   "subset": "all 40, 12 old variables",
+   "grade": "overall_numeric",
+   "score": "L2_score",
+   "n": 40,
+   "rho": -0.7627,
+   "p": 0.0,
+   "partial_rho": -0.5322,
+   "partial_p": 0.0005
+  },
+  {
+   "subset": "all 40, 12 old variables",
+   "grade": "farm_numeric",
+   "score": "AWPRI_score",
+   "n": 40,
+   "rho": -0.4626,
+   "p": 0.0026,
+   "partial_rho": -0.4221,
+   "partial_p": 0.0074
+  },
+  {
+   "subset": "all 40, 12 old variables",
+   "grade": "farm_numeric",
+   "score": "L2_score",
+   "n": 40,
+   "rho": -0.8135,
+   "p": 0.0,
+   "partial_rho": -0.6275,
+   "partial_p": 0.0
+  },
+  {
+   "subset": "all 40, 16 variables, no VAR_19",
+   "grade": "overall_numeric",
+   "score": "AWPRI_score",
+   "n": 40,
+   "rho": -0.3913,
+   "p": 0.0125,
+   "partial_rho": -0.2784,
+   "partial_p": 0.0861
+  },
+  {
+   "subset": "all 40, 16 variables, no VAR_19",
+   "grade": "overall_numeric",
+   "score": "L2_score",
+   "n": 40,
+   "rho": -0.7862,
+   "p": 0.0,
+   "partial_rho": -0.5676,
+   "partial_p": 0.0002
+  },
+  {
+   "subset": "all 40, 16 variables, no VAR_19",
+   "grade": "farm_numeric",
+   "score": "AWPRI_score",
+   "n": 40,
+   "rho": -0.5016,
+   "p": 0.001,
+   "partial_rho": -0.4333,
+   "partial_p": 0.0059
+  },
+  {
+   "subset": "all 40, 16 variables, no VAR_19",
+   "grade": "farm_numeric",
+   "score": "L2_score",
+   "n": 40,
+   "rho": -0.8312,
+   "p": 0.0,
+   "partial_rho": -0.6614,
+   "partial_p": 0.0
+  }
+ ],
+ "rq3_var19_ind1_approved": [
+  0.4799106824510563,
+  0.0017260457965738735,
+  40
+ ]
+}

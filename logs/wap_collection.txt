@@ -1,2 +1,3 @@
 2026-08-04T10:14:09+00:00 collected 25 countries -> /Users/newlivehung/Desktop/8. AWPRI pipeline/awpri-pipeline/data/raw/wap_api_2020.csv
 2026-08-04T11:11:39+00:00 collected 25 countries, 250 indicator rows -> /Users/newlivehung/Desktop/8. AWPRI pipeline/awpri-pipeline/data/raw/wap_api_2020.csv, /Users/newlivehung/Desktop/8. AWPRI pipeline/awpri-pipeline/data/raw/wap_api_2020_indicators.csv
+2026-12-03T06:00:13+00:00 collected 40 countries, 400 indicator rows -> /Users/newlivehung/Desktop/8. AWPRI pipeline/awpri-pipeline-2026/data/raw/wap_api_2020.csv, /Users/newlivehung/Desktop/8. AWPRI pipeline/awpri-pipeline-2026/data/raw/wap_api_2020_indicators.csv

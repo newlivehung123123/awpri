@@ -25,11 +25,11 @@ number distinguishes them.
 The sample-dependence check
 ---------------------------
 Min-max is bounded by the sample, so every country's score depends on which
-other countries are in the panel. The leave-one-out test rebuilds the index 24
-times, each time dropping one country, and records how far the remaining 23
-move. This is the direct answer to the reviewer's point. It is not a
-sensitivity-to-sampling test in the statistical sense, because the 24 countries
-are not a random draw from anything; it measures how much of a country's score
+other countries are in the panel. The leave-one-out test rebuilds the index once
+per panel country, 40 times in the 2024 edition, each time dropping one country,
+and records how far the remaining 39 move. This is the direct answer to the
+reviewer's point. It is not a sensitivity-to-sampling test in the statistical
+sense, because the 40 countries are not a random draw from anything; it measures how much of a country's score
 is a statement about its neighbours and not about itself.
 
 Reading the variable-drop results
@@ -251,15 +251,16 @@ def check_leave_one_country_out(raw, base):
     log("\n--- leave one country out ---")
     log("  Min-max bounds are set by the panel, so every score is partly a")
     log("  statement about the other countries. Each line drops one country,")
-    log("  renormalises within year over the remaining 23, and reports how far")
-    log("  those 23 move against their position in the full panel.")
+    n = len(PANEL_COUNTRIES) - 1
+    log(f"  renormalises within year over the remaining {n}, and reports how far")
+    log(f"  those {n} move against their position in the full panel.")
     cols = [SHORT_NAMES[v] for v in ALL_VARS]
     rows, moved = [], []
     for drop in PANEL_COUNTRIES:
         sub = raw[raw["country_iso2"] != drop]
         alt = ranking(score(sub, cols))
         common = base.index.intersection(alt.index)
-        # Re-rank the full-panel ordering over the same 23 countries, so the
+        # Re-rank the full-panel ordering over the same remaining countries, so the
         # comparison is not contaminated by one rank simply disappearing.
         b = base[common].rank(method="min")
         move = (b - alt[common]).astype(int)
@@ -282,7 +283,7 @@ def check_leave_one_country_out(raw, base):
             f"max move {r['max_rank_move']:2d}  [{r['biggest_movers']}]")
     rhos = [r["spearman_vs_as_built"] for r in moved]
     maxes = [r["max_rank_move"] for r in moved]
-    log(f"  across all 24 drops: rho {min(rhos):.3f} to {max(rhos):.3f}, "
+    log(f"  across all {len(moved)} drops: rho {min(rhos):.3f} to {max(rhos):.3f}, "
         f"largest single rank move {max(maxes)}, "
         f"{sum(1 for m in maxes if m == 0)} drops move nobody")
     return rows

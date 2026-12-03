@@ -21,7 +21,7 @@ is, in the `support` field:
   assumed    the pathway is a premise of the index, not something this
              study establishes
 
-Three of the 12 are `assumed`, and they are all of Layer 3. That is not a
+Four of the 17 are `assumed`, and they are all of Layer 3. That is not a
 concession made under pressure; it is the layer's actual epistemic status, and
 an index that hid it would be worse. The paper should carry these labels into
 the text so a reader can see which parts of the construct rest on evidence and
@@ -37,13 +37,14 @@ V-Dem's rule of law index and a count of welfare statutes are both good when
 they are large.
 
 `inverted_at` is where the flip happens, and it differs between variables that
-are otherwise alike. Rule of law, civic space and civil liberties are inverted
-in the collection scripts, so panel_awpri_raw.csv already holds them oriented to
-risk and their column names end in `_risk`. The two legislation counts and the
-welfare research base are inverted in panel_assemble, so the raw file still
-holds the protective quantity and the flip happens on the way into the index.
-Either is fine. Recording which is not optional, because a reader who assumes
-the wrong one reads six of the 12 variables backwards.
+are otherwise alike. Rule of law, civic space, civil liberties and government
+effectiveness are inverted in the collection scripts, so panel_awpri_raw.csv
+already holds them oriented to risk and their column names end in `_risk`. The
+two legislation counts, the welfare research base and legal standing are
+inverted in panel_assemble, so the raw file still holds the protective quantity
+and the flip happens on the way into the index. Either is fine. Recording which
+is not optional, because a reader who assumes the wrong one reads eight of the
+17 variables backwards.
 
 The `inverted_at: assembly` set is checked against panel_assemble.INVERT_VARS
 when this module is imported. A sign error in exactly this place is what produced
@@ -74,9 +75,10 @@ LAYERS = {
                         "enforced and contested."},
     "L3": {"name": "AI amplification",
            "vars": LAYER3_VARS,
-           "construct": "How much of a country's research effort goes into "
-                        "automating animal agriculture, read against how much "
-                        "goes into animal welfare itself."},
+           "construct": "How much of a country's research effort and machinery "
+                        "imports goes into automating animal agriculture, read "
+                        "against how much research goes into animal welfare "
+                        "itself."},
 }
 
 # id -> everything that has to be said about it. Nothing here is display sugar:
@@ -271,6 +273,103 @@ VARIABLES = {
                    "instead is reported as a robustness check.",
         "support": "assumed",
     },
+    "VAR_16": {
+        "label": "Livestock density",
+        "layer": "L1",
+        "source": "FAOSTAT Livestock Patterns, item 1752, element 7213",
+        "query": "Major livestock types in livestock units (LSU) per hectare "
+                 "of agricultural land. FAO converts head counts of cattle, "
+                 "buffalo, sheep, goats, pigs, equids, camels and chickens "
+                 "into LSU with regional coefficients",
+        "unit": "LSU per hectare of agricultural land",
+        "source_direction": "risk_coded",
+        "inverted_at": "not inverted",
+        "pathway": "More animals kept on each hectare means higher stocking "
+                   "densities, more confinement and less space per animal, "
+                   "which are the conditions most welfare standards for "
+                   "housing are written to limit. Density sets the conditions "
+                   "under which harm is likely and does not count harm, so "
+                   "the pathway is indirect.",
+        "support": "indirect",
+    },
+    "VAR_17": {
+        "label": "Aquaculture production per capita",
+        "layer": "L1",
+        "source": "FAO FishStat Global aquaculture production, release 2026.1.0",
+        "query": "Tonnes live weight (Q_tlw) summed over every species except "
+                 "aquatic plants (PLANTAE AQUATICAE), all production "
+                 "environments, divided by the FAOSTAT population used for "
+                 "VAR_01. Values FAO imputed (flag I) are kept and their share "
+                 "is logged",
+        "unit": "kg live weight per person per year",
+        "source_direction": "risk_coded",
+        "inverted_at": "not inverted",
+        "pathway": "Farmed fish and crustaceans are held at high densities for "
+                   "their whole lives and are killed by methods that most "
+                   "slaughter law does not regulate. FishStat separates farmed "
+                   "from wild-caught production, which VAR_02 cannot do.",
+        "support": "direct",
+    },
+    "VAR_18": {
+        "label": "Government effectiveness",
+        "layer": "L2",
+        "source": "World Bank Worldwide Governance Indicators, GE.EST",
+        "query": "Government Effectiveness estimate, computed as 2.5 minus "
+                 "the estimate so a high value is high risk",
+        "unit": "index, about 0 to 5",
+        "source_direction": "protective",
+        "inverted_at": "collection",
+        "pathway": "A welfare statute changes practice only where the "
+                   "inspectorate that enforces the statute is staffed and "
+                   "carries out policy as written. VAR_03 and VAR_06 count "
+                   "the law, and this variable measures the capacity to apply "
+                   "the law.",
+        "support": "indirect",
+    },
+    "VAR_19": {
+        "label": "Legal standing of animals",
+        "layer": "L2",
+        "source": "Hand-coded from FAOLEX, the Harvard Animal Law & Policy "
+                  "Program constitutions compilation and national legal "
+                  "texts, data/raw/legal_standing.csv",
+        "query": "One point when a national statute in force on 31 December "
+                 "recognises animals as a class as sentient, or as having "
+                 "intrinsic value, dignity or fellow-creature status. One more "
+                 "point when a national constitutional provision in force on "
+                 "31 December obliges the state to protect animals. The "
+                 "article and URL of every legal text are in the file",
+        "unit": "score 0 to 2",
+        "source_direction": "protective",
+        "inverted_at": "assembly",
+        "pathway": "Recognition of sentience in statute, and a constitutional "
+                   "duty to protect animals, bind how courts read every other "
+                   "welfare rule and give animal interests weight against "
+                   "economic interests in litigation.",
+        "support": "direct",
+    },
+    "VAR_20": {
+        "label": "Livestock machinery imports",
+        "layer": "L3",
+        "source": "UN Comtrade (HS 843410, 843621, 843629) and FAOSTAT "
+                  "Livestock Patterns",
+        "query": "Imports of milking machines, poultry incubators and brooders, "
+                 "and other poultry machinery, in constant 2024 US dollars "
+                 "(US GDP deflator from the FAOSTAT Macro Indicators file), "
+                 "per 1,000 LSU held. Reported imports where filed, partner "
+                 "mirror exports otherwise",
+        "unit": "constant 2024 US dollars per 1,000 LSU",
+        "source_direction": "risk_coded",
+        "inverted_at": "not inverted",
+        "pathway": "Milking and poultry machinery is the equipment that "
+                   "mechanises dairy and poultry production. That mechanisation "
+                   "raises flock and herd sizes and reduces human contact with "
+                   "each animal is a premise of this index and is not "
+                   "established by it. Countries that build the machinery "
+                   "import less of it than they use, so the variable "
+                   "understates mechanisation for Germany, the Netherlands, "
+                   "Sweden, Italy, the United States and China.",
+        "support": "assumed",
+    },
 }
 
 # Variables in the published 15-variable index that no longer exist. Kept here
@@ -319,7 +418,9 @@ WEIGHT_OF = {SHORT_NAMES[v]: 1.0 / (3 * len(LAYERS[VARIABLES[v]["layer"]]["vars"
              for v in ALL_VARS}
 
 # World Bank regional classification, https://datahelpdesk.worldbank.org/
-# knowledgebase/articles/906519. The review objected to the six-region scheme
+# knowledgebase/articles/906519, as the World Bank API returned it on
+# 2026-12-03. That release groups Pakistan with the Middle East and North Africa
+# region and no longer with South Asia. The review objected to the six-region scheme
 # the published paper used, which put Australia and New Zealand in an "Oceania"
 # group of two and drew the other lines on no stated principle. Australia and
 # New Zealand are East Asia and Pacific here, which is the point of using a
@@ -328,17 +429,26 @@ REGIONS = {
     "AU": "East Asia & Pacific", "CN": "East Asia & Pacific",
     "KR": "East Asia & Pacific", "NZ": "East Asia & Pacific",
     "TH": "East Asia & Pacific", "VN": "East Asia & Pacific",
+    "JP": "East Asia & Pacific", "ID": "East Asia & Pacific",
+    "MY": "East Asia & Pacific", "PH": "East Asia & Pacific",
     "DE": "Europe & Central Asia", "DK": "Europe & Central Asia",
     "ES": "Europe & Central Asia", "FR": "Europe & Central Asia",
     "GB": "Europe & Central Asia", "IT": "Europe & Central Asia",
     "NL": "Europe & Central Asia", "PL": "Europe & Central Asia",
-    "SE": "Europe & Central Asia",
+    "SE": "Europe & Central Asia", "AT": "Europe & Central Asia",
+    "CH": "Europe & Central Asia", "RO": "Europe & Central Asia",
+    "RU": "Europe & Central Asia", "TR": "Europe & Central Asia",
+    "UA": "Europe & Central Asia",
     "AR": "Latin America & Caribbean", "BR": "Latin America & Caribbean",
-    "MX": "Latin America & Caribbean",
+    "MX": "Latin America & Caribbean", "CL": "Latin America & Caribbean",
+    "CO": "Latin America & Caribbean",
+    "EG": "Middle East, North Africa, Afghanistan & Pakistan",
+    "IR": "Middle East, North Africa, Afghanistan & Pakistan",
+    "PK": "Middle East, North Africa, Afghanistan & Pakistan",
     "CA": "North America", "US": "North America",
     "IN": "South Asia",
     "KE": "Sub-Saharan Africa", "NG": "Sub-Saharan Africa",
-    "ZA": "Sub-Saharan Africa",
+    "ZA": "Sub-Saharan Africa", "ET": "Sub-Saharan Africa",
 }
 
 
@@ -382,7 +492,8 @@ def _check():
         raise ImportError(f"no region for {unplaced}")
     if abs(sum(WEIGHT_OF.values()) - 1.0) > 1e-9:
         raise ImportError(
-            f"the 12 weights sum to {sum(WEIGHT_OF.values())}, not one"
+            f"the {len(ALL_VARS)} weights sum to {sum(WEIGHT_OF.values())}, "
+            f"not one"
         )
 
 

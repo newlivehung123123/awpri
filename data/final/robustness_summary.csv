@@ -1,47 +1,68 @@
 check,spearman_vs_as_built,p,max_rank_move,mean_abs_rank_move,n_countries,biggest_movers
-z-score within year,0.9948,0.0,2,0.333,24,"AR -2, GB +2, PL +1, IT +1"
-"min-max on pooled bounds, all years at once",0.9617,0.0,5,1.25,24,"AR +5, IT -4, NZ +4, ZA -3"
-z-score on pooled bounds,0.9965,0.0,2,0.25,24,"NZ +2, BR +1, GB -1, IT -1"
-layer weights from PC1 of the layer scores,0.987,0.0,4,0.667,24,"NG +4, PL -2, KE +1, GB -1"
-"layer weights 2:1:1, exposure doubled",0.9174,0.0,8,2.083,24,"ZA -8, IN -5, NG -5, NZ +4"
-"layer weights 1:2:1, governance doubled",0.8809,0.0,9,2.417,24,"NG +9, KE +7, PL -6, ES -5"
-"layer weights 1:1:2, AI doubled",0.9661,0.0,5,1.167,24,"NG +5, AR -4, NZ -3, KE +3"
-without VAR_01 farmed_animals_per_capita,0.9609,0.0,4,1.333,24,"BR -4, PL -4, FR +4, DE +3"
-without VAR_02 aquatic_share_of_flesh,0.9452,0.0,5,1.917,24,"NG -5, IN -4, BR +3, US +3"
-without VAR_05 meat_supply_kg,0.9678,0.0,5,1.0,24,"AR -5, NG +5, BR -2, TH +2"
-without VAR_07 animal_protein_share,0.9626,0.0,8,1.0,24,"NG +8, FR -3, AR -1, IT -1"
-without VAR_03 welfare_legislation_stock_risk,0.987,0.0,3,0.583,24,"AR -3, NG +3, MX +2, US -2"
-without VAR_04 rule_of_law_risk,0.98,0.0,3,0.917,24,"AR -3, NG -3, FR +2, US +2"
-without VAR_06 welfare_legislation_flow_risk,0.9765,0.0,3,1.083,24,"ZA -3, NG +3, NZ -3, US -2"
-without VAR_09 civic_space_risk,0.9843,0.0,3,0.75,24,"NL -3, NG +3, FR -2, PL -2"
-without VAR_10 civil_liberties_risk,0.9965,0.0,1,0.333,24,"AR +1, ES -1, US +1, PL -1"
-without VAR_12 ai_research_intensity,0.9643,0.0,5,1.417,24,"BR +5, KE +3, TH +3, KR -3"
-without VAR_13 precision_ag_intensity,0.9426,0.0,5,1.583,24,"FR +5, IT -5, GB +5, NG -4"
-without VAR_14 animal_welfare_research_risk,0.9148,0.0,7,2.0,24,"NG +7, FR -6, AR -5, BR -5"
-without L1 entirely,0.8061,0.0,12,3.0,24,"KE +12, NG +11, ES -7, US -5"
-without L2 entirely,0.7826,0.0,8,3.917,24,"ZA -8, NL +8, AR -7, VN -6"
-without L3 entirely,0.813,0.0,10,2.833,24,"IN -10, NZ +10, AR +8, IT -8"
-leave out AU (Australia),1.0,0.0,0,0.0,23,none
-leave out BR (Brazil),1.0,0.0,0,0.0,23,none
-leave out CA (Canada),1.0,0.0,0,0.0,23,none
-leave out FR (France),1.0,0.0,0,0.0,23,none
-leave out DE (Germany),1.0,0.0,0,0.0,23,none
-leave out IN (India),0.9743,0.0,5,0.87,23,"NG +5, AR -3, BR -2"
-leave out IT (Italy),1.0,0.0,0,0.0,23,none
-leave out NL (Netherlands),1.0,0.0,0,0.0,23,none
-leave out NZ (New Zealand),1.0,0.0,0,0.0,23,none
-leave out KR (South Korea),1.0,0.0,0,0.0,23,none
-leave out ES (Spain),1.0,0.0,0,0.0,23,none
-leave out SE (Sweden),1.0,0.0,0,0.0,23,none
-leave out GB (United Kingdom),1.0,0.0,0,0.0,23,none
-leave out US (United States),1.0,0.0,0,0.0,23,none
-leave out AR (Argentina),0.999,0.0,1,0.087,23,"ZA -1, IT +1"
-leave out CN (China),0.9931,0.0,2,0.435,23,"TH +2, NG +2, KE +1"
-leave out DK (Denmark),1.0,0.0,0,0.0,23,none
-leave out KE (Kenya),1.0,0.0,0,0.0,23,none
-leave out MX (Mexico),1.0,0.0,0,0.0,23,none
-leave out NG (Nigeria),0.996,0.0,2,0.261,23,"KE -2, IT +1, DE +1"
-leave out PL (Poland),0.999,0.0,1,0.087,23,"DE -1, DK +1"
-leave out ZA (South Africa),1.0,0.0,0,0.0,23,none
-leave out TH (Thailand),1.0,0.0,0,0.0,23,none
-leave out VN (Vietnam),1.0,0.0,0,0.0,23,none
+z-score within year,0.9865,0.0,5,1.45,40,"NG -5, ET -4, JP +3, IN +3"
+"min-max on pooled bounds, all years at once",0.9872,0.0,5,1.35,40,"AR +5, IN -4, PL +3, IT -3"
+z-score on pooled bounds,0.9886,0.0,5,1.2,40,"NG -5, NL +5, RO -4, MX -3"
+layer weights from PC1 of the layer scores,0.9595,0.0,10,1.9,40,"AR +10, RO -9, NZ +8, BR +7"
+"layer weights 2:1:1, exposure doubled",0.9165,0.0,11,3.8,40,"NG -11, NZ +10, RO -9, AU +8"
+"layer weights 1:2:1, governance doubled",0.9071,0.0,17,3.65,40,"ET +17, KE +11, AR +8, ES -8"
+"layer weights 1:1:2, AI doubled",0.9591,0.0,7,2.55,40,"AR -7, ID -7, SE +6, ET -6"
+without VAR_01 farmed_animals_per_capita,0.9874,0.0,4,1.25,40,"JP +4, PL -4, FR +3, RO -3"
+without VAR_02 aquatic_share_of_flesh,0.9666,0.0,10,1.95,40,"NG -10, ID -8, PL +6, BR +5"
+without VAR_05 meat_supply_kg,0.9856,0.0,6,1.35,40,"NL +6, ES -5, AR -4, MX -3"
+without VAR_07 animal_protein_share,0.9895,0.0,5,1.15,40,"ET +5, NG +4, MY -3, MX -3"
+without VAR_16 livestock_density,0.9872,0.0,5,1.35,40,"NL -5, KR -5, NG -3, PK -3"
+without VAR_17 aquaculture_per_capita,0.9878,0.0,4,1.3,40,"CL -4, PL +4, NG -4, AR +3"
+without VAR_03 welfare_legislation_stock_risk,0.994,0.0,3,0.85,40,"RO +3, IR +3, ES -3, JP -2"
+without VAR_04 rule_of_law_risk,0.9869,0.0,6,1.3,40,"NG -6, MX -4, RO -4, JP +3"
+without VAR_06 welfare_legislation_flow_risk,0.9912,0.0,4,1.25,40,"NZ -4, ES -3, RO +3, ZA -2"
+without VAR_09 civic_space_risk,0.9912,0.0,4,1.05,40,"AR +4, NL -4, ES -3, US +3"
+without VAR_10 civil_liberties_risk,0.9901,0.0,4,1.1,40,"AR +4, MX -4, NL -4, ZA +4"
+without VAR_18 government_effectiveness_risk,0.9916,0.0,4,1.0,40,"NG -4, JP +3, BR -3, CA +3"
+without VAR_19 legal_standing_risk,0.9794,0.0,8,1.8,40,"RO -8, BR +4, PL +4, IT +4"
+without VAR_12 ai_research_intensity,0.9809,0.0,5,1.5,40,"CN -5, NG -5, IN -5, AR +4"
+without VAR_13 precision_ag_intensity,0.9546,0.0,9,2.7,40,"FR +9, NG -8, JP +6, IN -6"
+without VAR_14 animal_welfare_research_risk,0.9602,0.0,10,2.5,40,"JP -10, ID -7, NG +6, RO +5"
+without VAR_20 livestock_machinery,0.9561,0.0,10,2.55,40,"ET +10, BR +6, RO -6, NL -6"
+without L1 entirely,0.833,0.0,20,5.0,40,"ET +20, KE +18, NG +12, KR -11"
+without L2 entirely,0.4377,0.0047,25,10.3,40,"RU -25, NL +23, IR -22, TR -22"
+without L3 entirely,0.8544,0.0,15,4.2,40,"AR +15, RO -14, NZ +14, ET +13"
+leave out AU (Australia),1.0,0.0,0,0.0,39,none
+leave out BR (Brazil),1.0,0.0,0,0.0,39,none
+leave out CA (Canada),1.0,0.0,0,0.0,39,none
+leave out FR (France),1.0,0.0,0,0.0,39,none
+leave out DE (Germany),1.0,0.0,0,0.0,39,none
+leave out IN (India),0.996,0.0,3,0.615,39,"ES -3, AR -2, CA +2"
+leave out IT (Italy),1.0,0.0,0,0.0,39,none
+leave out JP (Japan),0.997,0.0,3,0.462,39,"NL -3, ZA +2, NG -2"
+leave out NL (Netherlands),1.0,0.0,0,0.0,39,none
+leave out NZ (New Zealand),1.0,0.0,0,0.0,39,none
+leave out KR (South Korea),0.9996,0.0,1,0.103,39,"IT +1, MX -1, ID +1"
+leave out ES (Spain),1.0,0.0,0,0.0,39,none
+leave out SE (Sweden),1.0,0.0,0,0.0,39,none
+leave out GB (United Kingdom),1.0,0.0,0,0.0,39,none
+leave out US (United States),0.9996,0.0,1,0.103,39,"IT +1, AU +1, NG -1"
+leave out AR (Argentina),0.9996,0.0,1,0.103,39,"MX -1, AU +1, ID +1"
+leave out CN (China),0.9976,0.0,2,0.462,39,"ZA +2, NG +2, ES -2"
+leave out DK (Denmark),1.0,0.0,0,0.0,39,none
+leave out KE (Kenya),1.0,0.0,0,0.0,39,none
+leave out MX (Mexico),1.0,0.0,0,0.0,39,none
+leave out NG (Nigeria),0.9996,0.0,1,0.103,39,"IT -1, IR +1, KR -1"
+leave out PL (Poland),0.998,0.0,2,0.41,39,"ZA +2, NG -2, CO -1"
+leave out ZA (South Africa),1.0,0.0,0,0.0,39,none
+leave out TH (Thailand),1.0,0.0,0,0.0,39,none
+leave out VN (Vietnam),1.0,0.0,0,0.0,39,none
+leave out AT (Austria),1.0,0.0,0,0.0,39,none
+leave out CL (Chile),0.9996,0.0,1,0.103,39,"MX -1, MY -1, ID +1"
+leave out CO (Colombia),1.0,0.0,0,0.0,39,none
+leave out EG (Egypt),1.0,0.0,0,0.0,39,none
+leave out ET (Ethiopia),0.9982,0.0,3,0.308,39,"NG -3, CO -1, IT +1"
+leave out ID (Indonesia),0.9982,0.0,2,0.359,39,"RO -2, NG +2, CO -1"
+leave out IR (Iran),1.0,0.0,0,0.0,39,none
+leave out MY (Malaysia),0.9996,0.0,1,0.103,39,"IT +1, ET -1, NG -1"
+leave out PK (Pakistan),1.0,0.0,0,0.0,39,none
+leave out PH (Philippines),1.0,0.0,0,0.0,39,none
+leave out RO (Romania),0.9996,0.0,1,0.103,39,"IT -1, CN +1, MY -1"
+leave out RU (Russia),0.9992,0.0,1,0.205,39,"IT -1, CN +1, NG +1"
+leave out CH (Switzerland),1.0,0.0,0,0.0,39,none
+leave out TR (Turkey),1.0,0.0,0,0.0,39,none
+leave out UA (Ukraine),1.0,0.0,0,0.0,39,none

@@ -1,0 +1,27 @@
+======================================================================
+COMTRADE LIVESTOCK MACHINERY — 2026-12-03T14:47:06+0900
+HS lines 843410, 843621, 843629 | 40 countries | 2010-2024
+======================================================================
+reported imports: 590 of 600 country-years
+country-years with no import return: KE 2011, KE 2012, KE 2014, VN 2024, ET 2024, IR 2012, IR 2024, RU 2022, RU 2023, RU 2024
+  check ET 2023: reported 2,033,393, mirror 1,272,697, ratio 0.626
+  gap   ET 2024: mirror 1,619,034 from 8 partner reporters
+  check IR 2011: reported 5,930,348, mirror 9,076,124, ratio 1.530
+  gap   IR 2012: mirror 6,068,879 from 12 partner reporters
+  check IR 2013: reported 5,576,426, mirror 6,463,485, ratio 1.159
+  check IR 2023: reported 5,222,156, mirror 3,519,828, ratio 0.674
+  gap   IR 2024: mirror 9,834,262 from 4 partner reporters
+  check KE 2010: reported 1,275,575, mirror 799,861, ratio 0.627
+  gap   KE 2011: mirror 2,156,587 from 8 partner reporters
+  gap   KE 2012: mirror 2,067,435 from 11 partner reporters
+  check KE 2013: reported 1,533,391, mirror 2,496,745, ratio 1.628
+  gap   KE 2014: mirror 3,848,153 from 14 partner reporters
+  check KE 2015: reported 3,464,797, mirror 5,904,175, ratio 1.704
+  check RU 2021: reported 111,425,253, mirror 102,312,451, ratio 0.918
+  gap   RU 2022: mirror 95,762,777 from 23 partner reporters
+  gap   RU 2023: mirror 110,731,222 from 16 partner reporters
+  gap   RU 2024: mirror 142,065,811 from 22 partner reporters
+  check VN 2023: reported 9,252,147, mirror 14,234,256, ratio 1.538
+  gap   VN 2024: mirror 21,621,614 from 14 partner reporters
+US GDP deflator (2015 = 100): 2010 92.10, 2011 94.00, 2012 95.75, 2013 97.38, 2014 99.08, 2015 100.00, 2016 100.95, 2017 102.76, 2018 105.11, 2019 106.85, 2020 108.28, 2021 113.22, 2022 121.28, 2023 125.77, 2024 128.89
+saved 1826 rows to data/raw/comtrade_machinery/machinery_values.csv

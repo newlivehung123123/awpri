@@ -55,9 +55,9 @@ What this cannot establish
 The post-period is 2019 to 2024, so three of its six years are the pandemic,
 which hit food systems, research output and enforcement capacity differently in
 Europe than elsewhere. Anything estimated here is the effect of the regulation
-and the pandemic together and cannot be separated into the two. There are 24
-clusters, which is few enough that cluster-robust standard errors are
-anti-conservative. Treatment is not randomly assigned: EU membership is
+and the pandemic together and cannot be separated into the two. There are 40
+clusters and 11 of them treated, which is few enough that cluster-robust
+standard errors are anti-conservative. Treatment is not randomly assigned: EU membership is
 correlated with income, governance and everything else in the index.
 
 The honest summary is that this is a descriptive event study reported with its
@@ -67,9 +67,10 @@ assumptions on display, and the paper should call it that. The phrase
 Contamination guard
 -------------------
 Outcomes are purged of the variables the treatment could mechanically move. An
-EU regulation is recorded in FAOLEX, so it enters VAR_03 and VAR_06 directly;
-those two are removed from every outcome below and the removal is asserted in
-code and is not left to the reader.
+EU regulation is recorded in FAOLEX, so it moves VAR_03 and VAR_06 directly.
+VAR_19, the legal standing of animals, records statutes and constitutions and
+not practice. All three are removed from every outcome below and the removal is
+asserted in code and is not left to the reader.
 """
 
 import os
@@ -99,15 +100,18 @@ EVENT_YEAR = 2019
 EVENT_LABEL = "Regulation (EU) 2017/625 on official controls, in application 2019"
 
 # EU member states in the panel throughout the window.
-EU_MEMBERS = ["DE", "DK", "ES", "FR", "IT", "NL", "PL", "SE"]
+EU_MEMBERS = ["AT", "DE", "DK", "ES", "FR", "IT", "NL", "PL", "RO", "SE"]
 # The United Kingdom was a member when the regulation entered application and
 # retained it as assimilated law after exit, so it is treated by default. The
 # design is also run without it, since its status changes inside the post-period.
 EU_LEAVER = "GB"
 
 # The two variables an EU instrument moves by construction, because FAOLEX
-# records it and the count is the variable. Removed from every outcome.
-CONTAMINATED = [SHORT_NAMES["VAR_03"], SHORT_NAMES["VAR_06"]]
+# records it and the count is the variable, and the legal standing of animals,
+# which changes only when a statute or constitution changes and so records law
+# and not practice. Removed from every outcome.
+CONTAMINATED = [SHORT_NAMES["VAR_03"], SHORT_NAMES["VAR_06"],
+                SHORT_NAMES["VAR_19"]]
 
 logging.basicConfig(level=logging.INFO, format="%(message)s", force=True,
                     handlers=[logging.FileHandler(LOG_PATH, mode="a"),
@@ -126,8 +130,8 @@ def stars(p):
 def build_outcomes(norm):
     """Layer scores and a composite, all with the legislation pair removed.
 
-    Layer 2 loses two of its five variables and is the mean of the remaining
-    three. The composite is the mean of the three layers so recomputed, which is
+    Layer 2 loses three of its seven variables (VAR_03, VAR_06 and VAR_19)
+    and is the mean of the remaining four. The composite is the mean of the three layers so recomputed, which is
     not the published AWPRI and is not called AWPRI anywhere below.
     """
     l1 = [SHORT_NAMES[v] for v in LAYER1_VARS]
@@ -135,7 +139,9 @@ def build_outcomes(norm):
     l3 = [SHORT_NAMES[v] for v in LAYER3_VARS]
     assert not (set(l1) | set(l2) | set(l3)) & set(CONTAMINATED), \
         "a contaminated variable survived into an outcome"
-    assert len(l2) == 3, f"expected three surviving Layer 2 variables, got {l2}"
+    expect = len(LAYER2_VARS) - len(CONTAMINATED)
+    assert len(l2) == expect, \
+        f"expected {expect} surviving Layer 2 variables, got {l2}"
 
     d = norm[["country_iso2", "year"]].copy()
     d["exposure"] = norm[l1].mean(axis=1)
@@ -180,7 +186,7 @@ def event_study(d, outcome, treated, event_year, label):
 
     # Joint test that every pre-treatment lead is zero. This is the parallel
     # trends assumption stated as a hypothesis; failing to reject it is not the
-    # same as it being true, and with nine leads and 24 clusters the test has
+    # same as it being true, and with nine leads and 40 clusters the test has
     # little power.
     leads = [f"k{k:+d}" for k in ks if k < 0]
     R = np.zeros((len(leads), len(names)))

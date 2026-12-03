@@ -1,0 +1,122 @@
+hand check ATT(2022, 2022) VAR_12 TH vs ['ET', 'IR', 'KE', 'NG', 'NZ', 'PK', 'RO', 'ZA']: -0.379825 matches -0.379825
+cohorts (checked years): 2017.0: CA, CN; 2018.0: DE, FR, IN, MX, SE; 2019.0: AR, CO, DK, JP, KR, NL, RU, US; 2020.0: CH, ES, ID, PL, UA; 2021.0: AT, AU, BR, CL, EG, GB, IT, MY, PH, TR, VN; 2022.0: TH; 2024.0: ET, IR, RO; never: KE, NG, NZ, PK, ZA
+
+==============================================================================
+SPEC main
+  VAR_12: overall ATT -0.0211 (se 0.2345, p 0.928) | pre-test chi2(6) 3.36, p 0.7630, mean lead -0.1833 (p 0.113) | n 40, never 5
+       e-7 -0.2450  se 0.1575  p 0.120
+       e-6 -0.2421  se 0.1498  p 0.106
+       e-5 -0.2430  se 0.1444  p 0.092
+       e-4 -0.2133  se 0.1287  p 0.097
+       e-3 -0.1385  se 0.0886  p 0.118
+       e-2 -0.0178  se 0.0604  p 0.768
+        e0 +0.0048  se 0.0811  p 0.953
+        e1 -0.0170  se 0.1467  p 0.908
+        e2 -0.0585  se 0.2123  p 0.783
+        e3 -0.0645  se 0.3128  p 0.837
+        e4 +0.0380  se 0.4274  p 0.929
+        e5 +0.2340  se 0.6237  p 0.708
+        e6 +1.4070  se 1.1364  p 0.216
+        e7 +2.0688  se 0.7055  p 0.003
+      cohort_2017 +1.4795  se 0.3504  p 0.000
+      cohort_2018 +0.6809  se 0.6820  p 0.318
+      cohort_2019 -0.2338  se 0.3368  p 0.488
+      cohort_2020 -0.5659  se 0.2484  p 0.023
+      cohort_2021 -0.1329  se 0.2758  p 0.630
+      cohort_2022 -0.6679  se 0.1263  p 0.000
+      cohort_2024 -0.0906  se 0.2908  p 0.755
+      uniform 95% band critical value 2.78
+  VAR_13: overall ATT -1.4648 (se 0.7721, p 0.058) | pre-test chi2(6) 6.08, p 0.4144, mean lead +0.1028 (p 0.743) | n 40, never 5
+       e-7 +0.2371  se 0.3840  p 0.537
+       e-6 +0.3949  se 0.4716  p 0.402
+       e-5 +0.2132  se 0.3962  p 0.591
+       e-4 +0.2682  se 0.4221  p 0.525
+       e-3 -0.0945  se 0.2673  p 0.724
+       e-2 -0.4018  se 0.3349  p 0.230
+        e0 -0.3764  se 0.3477  p 0.279
+        e1 -0.4577  se 0.4418  p 0.300
+        e2 -1.0454  se 0.5456  p 0.055
+        e3 -2.3515  se 1.0390  p 0.024
+        e4 -2.2984  se 1.1140  p 0.039
+        e5 -3.3428  se 1.9287  p 0.083
+        e6 -1.6066  se 3.6901  p 0.663
+        e7 -5.7037  se 2.2584  p 0.012
+      cohort_2017 -1.3022  se 0.6890  p 0.059
+      cohort_2018 -0.1682  se 1.6720  p 0.920
+      cohort_2019 -2.1485  se 0.6832  p 0.002
+      cohort_2020 -0.7524  se 0.7642  p 0.325
+      cohort_2021 -2.2274  se 0.9047  p 0.014
+      cohort_2022 -1.9469  se 0.8934  p 0.029
+      cohort_2024 -0.1416  se 1.4448  p 0.922
+      uniform 95% band critical value 2.95
+  VAR_14: overall ATT -1.0356 (se 0.7581, p 0.172) | pre-test chi2(6) 3.70, p 0.7170, mean lead -0.4679 (p 0.290) | n 40, never 5
+       e-7 -0.5470  se 0.6011  p 0.363
+       e-6 -1.2094  se 0.7246  p 0.095
+       e-5 -0.3543  se 0.5828  p 0.543
+       e-4 -0.2875  se 0.6108  p 0.638
+       e-3 -0.0490  se 0.5779  p 0.932
+       e-2 -0.3602  se 0.4405  p 0.413
+        e0 -0.2205  se 0.4696  p 0.639
+        e1 -1.1996  se 0.8101  p 0.139
+        e2 -1.4317  se 0.9401  p 0.128
+        e3 -1.0668  se 0.9191  p 0.246
+        e4 -1.0674  se 1.0881  p 0.327
+        e5 -1.0173  se 1.0100  p 0.314
+        e6 -2.0390  se 1.1717  p 0.082
+        e7 -1.4704  se 2.1327  p 0.491
+      cohort_2017 -1.3861  se 0.7465  p 0.063
+      cohort_2018 -1.0320  se 0.8271  p 0.212
+      cohort_2019 -0.0155  se 1.3736  p 0.991
+      cohort_2020 -0.5546  se 1.0065  p 0.582
+      cohort_2021 -2.3719  se 0.8805  p 0.007
+      cohort_2022 -1.1069  se 0.7263  p 0.128
+      cohort_2024 +0.5941  se 2.2969  p 0.796
+      uniform 95% band critical value 2.90
+
+==============================================================================
+SPEC ai_index_years
+  VAR_12: overall ATT +0.0266 (se 0.2457, p 0.914) | pre-test chi2(6) 6.87, p 0.3326, mean lead -0.1622 (p 0.129) | n 40, never 5
+  VAR_13: overall ATT -1.6459 (se 0.8055, p 0.041) | pre-test chi2(6) 3.18, p 0.7862, mean lead +0.2528 (p 0.418) | n 40, never 5
+  VAR_14: overall ATT -0.9139 (se 0.7147, p 0.201) | pre-test chi2(6) 2.54, p 0.8634, mean lead -0.1621 (p 0.708) | n 40, never 5
+
+==============================================================================
+SPEC JP_2017
+  VAR_12: overall ATT -0.0065 (se 0.2359, p 0.978) | pre-test chi2(6) 3.36, p 0.7621, mean lead -0.1752 (p 0.117) | n 40, never 5
+  VAR_13: overall ATT -1.4485 (se 0.7785, p 0.063) | pre-test chi2(6) 5.75, p 0.4517, mean lead +0.1091 (p 0.728) | n 40, never 5
+  VAR_14: overall ATT -1.0356 (se 0.7462, p 0.165) | pre-test chi2(6) 3.81, p 0.7020, mean lead -0.5009 (p 0.250) | n 40, never 5
+
+==============================================================================
+SPEC PL_2021
+  VAR_12: overall ATT -0.0197 (se 0.2359, p 0.934) | pre-test chi2(6) 3.66, p 0.7230, mean lead -0.1916 (p 0.099) | n 40, never 5
+  VAR_13: overall ATT -1.5151 (se 0.7829, p 0.053) | pre-test chi2(6) 6.39, p 0.3806, mean lead +0.0641 (p 0.840) | n 40, never 5
+  VAR_14: overall ATT -1.0664 (se 0.7618, p 0.162) | pre-test chi2(6) 3.77, p 0.7071, mean lead -0.4835 (p 0.286) | n 40, never 5
+
+==============================================================================
+SPEC MX_AR_never
+  VAR_12: overall ATT +0.2689 (se 0.2572, p 0.296) | pre-test chi2(6) 6.20, p 0.4012, mean lead -0.2935 (p 0.016) | n 40, never 7
+  VAR_13: overall ATT -0.8657 (se 0.7480, p 0.247) | pre-test chi2(6) 7.08, p 0.3133, mean lead +0.0704 (p 0.809) | n 40, never 7
+  VAR_14: overall ATT -0.9503 (se 0.6730, p 0.158) | pre-test chi2(6) 5.64, p 0.4648, mean lead -0.5043 (p 0.247) | n 40, never 7
+
+==============================================================================
+SPEC IN_dropped
+  VAR_12: overall ATT -0.1324 (se 0.2139, p 0.536) | pre-test chi2(6) 3.08, p 0.7992, mean lead -0.1845 (p 0.119) | n 39, never 5
+  VAR_13: overall ATT -1.7015 (se 0.7441, p 0.022) | pre-test chi2(6) 6.31, p 0.3893, mean lead +0.1352 (p 0.671) | n 39, never 5
+  VAR_14: overall ATT -1.0096 (se 0.7651, p 0.187) | pre-test chi2(6) 3.63, p 0.7267, mean lead -0.4462 (p 0.316) | n 39, never 5
+
+==============================================================================
+SPEC never_treated_controls
+  VAR_12: overall ATT +0.1057 (se 0.2611, p 0.686) | pre-test chi2(6) 5.49, p 0.4825, mean lead -0.1449 (p 0.416) | n 40, never 5
+  VAR_13: overall ATT -1.9916 (se 0.9099, p 0.029) | pre-test chi2(6) 8.54, p 0.2010, mean lead +0.2772 (p 0.511) | n 40, never 5
+  VAR_14: overall ATT -1.2201 (se 0.7693, p 0.113) | pre-test chi2(6) 1.63, p 0.9507, mean lead -0.4729 (p 0.487) | n 40, never 5
+
+==============================================================================
+SPEC log1p_outcomes
+  VAR_12: overall ATT -0.0422 (se 0.0383, p 0.271) | pre-test chi2(6) 4.22, p 0.6465, mean lead -0.0534 (p 0.057) | n 40, never 5
+  VAR_13: overall ATT -0.1308 (se 0.0931, p 0.160) | pre-test chi2(6) 8.68, p 0.1926, mean lead +0.0012 (p 0.986) | n 40, never 5
+  VAR_14: overall ATT -0.0239 (se 0.0623, p 0.701) | pre-test chi2(6) 2.61, p 0.8557, mean lead -0.0441 (p 0.378) | n 40, never 5
+2016 mean VAR_12: released by 2024 0.874, never treated 0.768
+2016 mean VAR_13: released by 2024 1.470, never treated 2.199
+2016 mean VAR_14: released by 2024 5.756, never treated 9.161
+change 2010 to 2016 VAR_12: released by 2024 +0.115, never treated +0.277
+change 2010 to 2016 VAR_13: released by 2024 +0.655, never treated +0.011
+change 2010 to 2016 VAR_14: released by 2024 +0.843, never treated -0.553

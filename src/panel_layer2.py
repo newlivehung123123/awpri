@@ -6,6 +6,16 @@ VAR_06: welfare_legislation_flow_5yr  FAOLEX, per 1k records, protective
 VAR_07: plant_protein_ratio_risk      FAOSTAT FBS, risk-inverted
 VAR_09: civic_space_risk              V-Dem v2cseeorgs_osp + v2csprtcpt_osp, inverted
 VAR_10: civil_liberties_risk          V-Dem v2x_civlib, risk-inverted
+VAR_18: government_effectiveness_risk World Bank WGI GE.EST, risk-inverted
+VAR_19: legal_standing                Hand-coded, 0 to 2, protective
+
+VAR_19 scores one point when a national statute in force on 31 December
+recognises animals as a class as sentient, or as having intrinsic value, dignity
+or fellow-creature status, and one more point when a national constitutional
+provision in force on 31 December obliges the state to protect animals. The codes,
+with the article and the URL of every legal text, are in
+data/raw/legal_standing.csv. That file also carries the coding of the approved
+list (legal_standing_approved_list) for the sensitivity run.
 
 VAR_03 and VAR_06 are rebuilt on documented statutory instruments and are back in
 the panel. VAR_08 stays withdrawn; the reason is recorded at the point in this
@@ -153,8 +163,15 @@ FLOW_WINDOW = 5
 # so EU instruments adopted up to 2020 count for it and later ones do not. Its
 # stock does not fall, because the European Union (Withdrawal) Act 2018 carried
 # the existing body into domestic law.
+#
+# Austria (a member since 1995) and Romania (since 2007) were added with the
+# 2024 edition and were bound for the whole window. Of the other countries added
+# with the 2024 edition, none is a member state. Switzerland, Turkey and Ukraine
+# align parts of their law with EU law by treaty, but EU instruments do not bind
+# them directly, so those instruments are not attributed to them.
 EU_ATTRIBUTION = {"DE": None, "DK": None, "ES": None, "FR": None, "IT": None,
-                  "NL": None, "PL": None, "SE": None, "GB": 2020}
+                  "NL": None, "PL": None, "SE": None, "GB": 2020,
+                  "AT": None, "RO": None}
 
 SourceUnavailable = fb.BulkUnavailable
 
@@ -403,6 +420,46 @@ def fetch_var03_var06_panel():
         restrict(var06, f"VAR_06 legislation flow {FLOW_WINDOW}yr")
 
 
+WGI_PATH = os.path.join(BASE_DIR, "data", "raw", "wb_wgi_GE.EST.json")
+WGI_URL = ("https://api.worldbank.org/v2/country/{codes}/indicator/GE.EST"
+           "?source=3&date=2010:2024&format=json&per_page=2000")
+WGI_TOP = 2.5
+
+
+def fetch_var18_panel():
+    """VAR_18: government effectiveness risk, 2.5 minus the WGI estimate.
+
+    World Bank Worldwide Governance Indicators, Government Effectiveness
+    estimate (indicator GOV_WGI_GE.EST, source 3), fetched from
+    WGI_URL with the 50 frame countries in {codes}. The estimate measures
+    perceptions of the quality of public services and the civil service, and
+    of how far policy is carried out as formulated. That is the capacity to
+    enforce a welfare law once it exists, which VAR_03 and VAR_06 count but do
+    not measure. The scale runs from about -2.5 to +2.5, higher is better, so
+    the variable is 2.5 minus the estimate and higher is more risk. Inverting
+    at collection keeps the column in its risk direction like VAR_04, VAR_09
+    and VAR_10.
+    """
+    import json
+    log("\n--- VAR_18 government_effectiveness_risk (World Bank WGI) ---")
+    if not os.path.exists(WGI_PATH):
+        raise SourceUnavailable(
+            f"{WGI_PATH} is missing. Fetch {WGI_URL} with the frame's ISO2 codes "
+            f"joined by semicolons and save the JSON there.")
+    with open(WGI_PATH) as fh:
+        meta, rows = json.load(fh)
+    log(f"  WGI lastupdated {meta.get('lastupdated')}, {len(rows)} rows")
+    result = {}
+    for r in rows:
+        if r["indicator"]["id"] != "GOV_WGI_GE.EST":
+            raise SourceUnavailable(
+                f"VAR_18: unexpected indicator {r['indicator']['id']}")
+        c, y, v = r["country"]["id"], int(r["date"]), r["value"]
+        if c in PANEL_COUNTRIES and y in PANEL_YEARS and v is not None:
+            result[(c, y)] = round(WGI_TOP - float(v), 4)
+    return restrict(result, "VAR_18 government effectiveness")
+
+
 # VAR_08 (public_concern_risk) has been withdrawn. The function that stood here
 # never called Google Trends. It held one hand-assigned score per country and
 # wrote it to all 19 years, so the variable had exactly zero within-country
@@ -412,6 +469,26 @@ def fetch_var03_var06_panel():
 # measure public concern in Vietnam, Thailand, China or Brazil, so the live
 # series would not have been comparable across the panel either. The construct
 # is dropped and not reinstated.
+
+
+LEGAL_PATH = os.path.join(BASE_DIR, "data", "raw", "legal_standing.csv")
+
+
+def fetch_var19_panel():
+    """VAR_19 legal standing, and the approved-list coding, from the hand file."""
+    log("\n--- VAR_19 legal_standing (hand-coded, data/raw/legal_standing.csv) ---")
+    d = pd.read_csv(LEGAL_PATH)
+    bad = d[(d["legal_standing"] != d["statute"] + d["constitution"])
+            | ((d["statute"] == 1) & d["statute_url"].isna())
+            | ((d["constitution"] == 1) & d["constitution_url"].isna())]
+    if len(bad):
+        raise RuntimeError(f"VAR_19: {len(bad)} rows inconsistent or uncited")
+    main_ = {(r.country_iso2, int(r.year)): int(r.legal_standing)
+             for r in d.itertuples()}
+    appr = {(r.country_iso2, int(r.year)): int(r.legal_standing_approved_list)
+            for r in d.itertuples()}
+    return (restrict(main_, "VAR_19 legal standing"),
+            restrict(appr, "VAR_19 approved-list coding"))
 
 
 def main():
@@ -428,6 +505,8 @@ def main():
     var09, var10 = fetch_var09_var10_panel()
     var07 = fetch_var07_panel()
     var03, var06 = fetch_var03_var06_panel()
+    var18 = fetch_var18_panel()
+    var19, var19_appr = fetch_var19_panel()
 
     rows = [{
         "country_iso2": c,
@@ -438,6 +517,9 @@ def main():
         "VAR_07_plant_protein_ratio_risk": var07[(c, y)],
         "VAR_09_civic_space_risk": var09[(c, y)],
         "VAR_10_civil_liberties_risk": var10[(c, y)],
+        "VAR_18_government_effectiveness_risk": var18[(c, y)],
+        "VAR_19_legal_standing": var19[(c, y)],
+        "var19_approved_list": var19_appr[(c, y)],
     } for c, y in product(PANEL_COUNTRIES, PANEL_YEARS)]
 
     df = pd.DataFrame(rows)

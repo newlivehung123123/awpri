@@ -97,7 +97,10 @@ def code_table(dataset, kind):
             f"{os.path.basename(path)} is missing. It ships inside the bulk zip; "
             f"re-run src/download_faostat_bulk.py to extract it."
         )
-    df = pd.read_csv(path, encoding="latin-1")
+    try:
+        df = pd.read_csv(path, encoding="utf-8")
+    except UnicodeDecodeError:
+        df = pd.read_csv(path, encoding="latin-1")
     df.columns = df.columns.str.strip()
     return df
 

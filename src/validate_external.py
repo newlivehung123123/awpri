@@ -23,7 +23,8 @@ the defect this rebuild exists to fix.
 
 Two grades are used. The overall grade covers all animal use including wildlife,
 companion animals and research animals. The farm-animal grade is the one AWPRI
-should track, since nine of its 10 variables are about farmed animals.
+should track, since all six Layer 1 variables and the livestock machinery
+variable are about farmed animals.
 
 Control
 -------
@@ -39,7 +40,8 @@ validation and not a predictive one, and the paper should say so.
 
 What this cannot do
 -------------------
-n is 24. A partial correlation on 24 points has wide confidence intervals and no
+n is 40 for the current panel and 25 for the as-submitted index. A partial
+correlation on 40 points has wide confidence intervals and no
 power to detect interactions. Results that are null here are not evidence of
 absence, and a single significant result at p just under .05 should be read as
 suggestive. The honest summary is a table with all the coefficients in it, which
@@ -99,8 +101,8 @@ def partial_spearman(x, y, z):
 
     Rank all three, regress x and y on ranked z by least squares, and correlate
     the residuals. The p-value is a t test on n - 3 degrees of freedom, which is
-    the standard first-order partial correlation test. With n = 24 that leaves
-    21, so the critical |rho| at .05 is about 0.41: anything smaller is not
+    the standard first-order partial correlation test. With n = 40 that leaves
+    37, so the critical |rho| at .05 is about 0.32: anything smaller is not
     separable from zero here however suggestive it looks.
     """
     ok = x.notna() & y.notna() & z.notna()
@@ -158,18 +160,28 @@ def load_gdp():
     return np.log(g)
 
 
-def load_index(path, label):
-    """One index file, sliced to WAP_YEAR and the panel countries."""
+def load_index(path, label, allow_absent=False):
+    """One index file, sliced to WAP_YEAR and the panel countries.
+
+    The as-submitted index has fewer countries than the current panel, so it is
+    loaded with allow_absent=True. Its missing countries become empty rows and
+    every correlation on it is computed on the countries it has, with that n
+    written to the output.
+    """
     if not os.path.exists(path):
         raise ValidationError(f"{label} not found at {path}")
     df = pd.read_csv(path)
     year = df[df["year"] == WAP_YEAR].set_index("country_iso2")
     absent = [c for c in PANEL_COUNTRIES if c not in year.index]
-    if absent:
+    if absent and not allow_absent:
         raise ValidationError(f"{label} has no {WAP_YEAR} row for {absent}")
     log(f"  {label}: {df.shape[0]} rows, {df.country_iso2.nunique()} countries, "
         f"{df.year.min()}-{df.year.max()}")
-    return year.loc[PANEL_COUNTRIES]
+    if absent:
+        log(f"    no {WAP_YEAR} row for {len(absent)} panel countries "
+            f"({', '.join(absent)}), so it is compared on the other "
+            f"{len(PANEL_COUNTRIES) - len(absent)}")
+    return year.reindex(PANEL_COUNTRIES)
 
 
 def validate_columns(idx, cols, wap, lgdp, source):
@@ -222,10 +234,10 @@ def validate_trajectory(idx, wap):
     does not measure. If AWPRI tracked policy trajectory, countries WAP calls
     worsened should show the larger rises.
 
-    Reported with a Kruskal-Wallis test across the three groups. With 24
-    countries split 1 / 15 / 8 this has very little power, and the improved
-    group has a single member, so the test is shown for completeness and the
-    group means carry the interpretation.
+    Reported with a Kruskal-Wallis test across the three groups. With 40
+    countries split 4 improved, 23 the same and 13 worsened this has little
+    power, and the improved group has four members, so the test is shown for
+    completeness and the group means carry the interpretation.
     """
     log("\n\nTRAJECTORY: AWPRI change 2014-2020 against WAP's own direction")
     first, last = 2014, WAP_YEAR
@@ -268,7 +280,8 @@ def main():
     published = None
     pub_path = os.path.join(PUBLISHED_DIR, "panel_awpri_normalized.csv")
     if os.path.exists(pub_path):
-        published = load_index(pub_path, "as-submitted index")
+        published = load_index(pub_path, "as-submitted index",
+                               allow_absent=True)
     else:
         log(f"  as-submitted index not archived at {pub_path}; "
             f"the before-and-after comparison is skipped")
@@ -303,8 +316,11 @@ def main():
     out = pd.DataFrame(all_rows)
     out.to_csv(OUT_PATH, index=False)
     log(f"\n\nWrote {OUT_PATH}  {out.shape}")
+    n_val = int(out["n"].max())
+    t_crit = stats.t.ppf(0.975, n_val - 3)
+    r_crit = t_crit / np.sqrt(t_crit ** 2 + n_val - 3)
     log("Significance: * p<.05, ** p<.01, *** p<.001. "
-        "With n=24 the critical partial |rho| at .05 is about 0.41.")
+        f"With n={n_val} the critical partial |rho| at .05 is about {r_crit:.2f}.")
 
     with open(LOG_PATH, "w") as fh:
         fh.write("\n".join(lines) + "\n")

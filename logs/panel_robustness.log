@@ -126,3 +126,141 @@ AWPRI robustness  2026-12-02 20:21:26
   wrote /Users/newlivehung/Desktop/8. AWPRI pipeline/awpri-pipeline-2026/data/final/robustness_summary.csv (46 checks)
 
   weakest agreement of any check: without L2 entirely at rho +0.783
+==============================================================================
+AWPRI robustness  2026-12-03 14:57:08
+==============================================================================
+
+  600 rows, 17 variables, reporting year 2024
+  rebuild reproduces panel_assemble to 0.000070 (rounding in the published file is 4dp)
+
+--- normalisation ---
+  Min-max within year is the published choice. The alternatives change
+  what the number means, not just its scale: a z-score keeps the shape
+  of the distribution, pooled bounds let absolute change show through.
+  z-score within year                          rho +0.986  max move  5  mean |move| 1.45  [NG -5, ET -4, JP +3, IN +3]
+  min-max on pooled bounds, all years at once  rho +0.987  max move  5  mean |move| 1.35  [AR +5, IN -4, PL +3, IT -3]
+  z-score on pooled bounds                     rho +0.989  max move  5  mean |move| 1.20  [NG -5, NL +5, RO -4, MX -3]
+
+--- weighting ---
+  Equal weights are the published choice and they are a claim: that
+  every variable in a layer matters equally. The PCA alternative lets
+  the data set the weights, which is a different claim and not
+  self-evidently a better one, since the first component maximises
+  variance and variance is not importance.
+    PC1 layer weights: L1 0.686  L2 0.629  L3 0.366
+  layer weights from PC1 of the layer scores   rho +0.959  max move 10  mean |move| 1.90  [AR +10, RO -9, NZ +8, BR +7]
+  layer weights 2:1:1, exposure doubled        rho +0.917  max move 11  mean |move| 3.80  [NG -11, NZ +10, RO -9, AU +8]
+  layer weights 1:2:1, governance doubled      rho +0.907  max move 17  mean |move| 3.65  [ET +17, KE +11, AR +8, ES -8]
+  layer weights 1:1:2, AI doubled              rho +0.959  max move  7  mean |move| 2.55  [AR -7, ID -7, SE +6, ET -6]
+
+--- dropping one variable at a time ---
+  Each row is the index rebuilt without that variable, renormalised
+  and rescored, against the index as built.
+  without VAR_01 farmed_animals_per_capita     rho +0.987  max move  4  mean |move| 1.25  [JP +4, PL -4, FR +3, RO -3]
+  without VAR_02 aquatic_share_of_flesh        rho +0.967  max move 10  mean |move| 1.95  [NG -10, ID -8, PL +6, BR +5]
+  without VAR_05 meat_supply_kg                rho +0.986  max move  6  mean |move| 1.35  [NL +6, ES -5, AR -4, MX -3]
+  without VAR_07 animal_protein_share          rho +0.989  max move  5  mean |move| 1.15  [ET +5, NG +4, MY -3, MX -3]
+  without VAR_16 livestock_density             rho +0.987  max move  5  mean |move| 1.35  [NL -5, KR -5, NG -3, PK -3]
+  without VAR_17 aquaculture_per_capita        rho +0.988  max move  4  mean |move| 1.30  [CL -4, PL +4, NG -4, AR +3]
+  without VAR_03 welfare_legislation_stock_risk rho +0.994  max move  3  mean |move| 0.85  [RO +3, IR +3, ES -3, JP -2]
+  without VAR_04 rule_of_law_risk              rho +0.987  max move  6  mean |move| 1.30  [NG -6, MX -4, RO -4, JP +3]
+  without VAR_06 welfare_legislation_flow_risk rho +0.991  max move  4  mean |move| 1.25  [NZ -4, ES -3, RO +3, ZA -2]
+  without VAR_09 civic_space_risk              rho +0.991  max move  4  mean |move| 1.05  [AR +4, NL -4, ES -3, US +3]
+  without VAR_10 civil_liberties_risk          rho +0.990  max move  4  mean |move| 1.10  [AR +4, MX -4, NL -4, ZA +4]
+  without VAR_18 government_effectiveness_risk rho +0.992  max move  4  mean |move| 1.00  [NG -4, JP +3, BR -3, CA +3]
+  without VAR_19 legal_standing_risk           rho +0.979  max move  8  mean |move| 1.80  [RO -8, BR +4, PL +4, IT +4]
+  without VAR_12 ai_research_intensity         rho +0.981  max move  5  mean |move| 1.50  [CN -5, NG -5, IN -5, AR +4]
+  without VAR_13 precision_ag_intensity        rho +0.955  max move  9  mean |move| 2.70  [FR +9, NG -8, JP +6, IN -6]
+  without VAR_14 animal_welfare_research_risk  rho +0.960  max move 10  mean |move| 2.50  [JP -10, ID -7, NG +6, RO +5]
+  without VAR_20 livestock_machinery           rho +0.956  max move 10  mean |move| 2.55  [ET +10, BR +6, RO -6, NL -6]
+
+--- dropping a whole layer ---
+  without L1 entirely                          rho +0.833  max move 20  mean |move| 5.00  [ET +20, KE +18, NG +12, KR -11]
+  without L2 entirely                          rho +0.438  max move 25  mean |move| 10.30  [RU -25, NL +23, IR -22, TR -22]
+  without L3 entirely                          rho +0.854  max move 15  mean |move| 4.20  [AR +15, RO -14, NZ +14, ET +13]
+
+--- leave one country out ---
+  Min-max bounds are set by the panel, so every score is partly a
+  statement about the other countries. Each line drops one country,
+  renormalises within year over the remaining 23, and reports how far
+  those 23 move against their position in the full panel.
+  the five drops that disturb the ranking most:
+    leave out IN (India)               rho +0.996  max move  3  [ES -3, AR -2, CA +2]
+    leave out JP (Japan)               rho +0.997  max move  3  [NL -3, ZA +2, NG -2]
+    leave out ET (Ethiopia)            rho +0.998  max move  3  [NG -3, CO -1, IT +1]
+    leave out CN (China)               rho +0.998  max move  2  [ZA +2, NG +2, ES -2]
+    leave out PL (Poland)              rho +0.998  max move  2  [ZA +2, NG -2, CO -1]
+  across all 24 drops: rho 0.996 to 1.000, largest single rank move 3, 26 drops move nobody
+
+  wrote /Users/newlivehung/Desktop/8. AWPRI pipeline/awpri-pipeline-2026/data/final/robustness_summary.csv (67 checks)
+
+  weakest agreement of any check: without L2 entirely at rho +0.438
+==============================================================================
+AWPRI robustness  2026-12-03 14:58:57
+==============================================================================
+
+  600 rows, 17 variables, reporting year 2024
+  rebuild reproduces panel_assemble to 0.000070 (rounding in the published file is 4dp)
+
+--- normalisation ---
+  Min-max within year is the published choice. The alternatives change
+  what the number means, not just its scale: a z-score keeps the shape
+  of the distribution, pooled bounds let absolute change show through.
+  z-score within year                          rho +0.986  max move  5  mean |move| 1.45  [NG -5, ET -4, JP +3, IN +3]
+  min-max on pooled bounds, all years at once  rho +0.987  max move  5  mean |move| 1.35  [AR +5, IN -4, PL +3, IT -3]
+  z-score on pooled bounds                     rho +0.989  max move  5  mean |move| 1.20  [NG -5, NL +5, RO -4, MX -3]
+
+--- weighting ---
+  Equal weights are the published choice and they are a claim: that
+  every variable in a layer matters equally. The PCA alternative lets
+  the data set the weights, which is a different claim and not
+  self-evidently a better one, since the first component maximises
+  variance and variance is not importance.
+    PC1 layer weights: L1 0.686  L2 0.629  L3 0.366
+  layer weights from PC1 of the layer scores   rho +0.959  max move 10  mean |move| 1.90  [AR +10, RO -9, NZ +8, BR +7]
+  layer weights 2:1:1, exposure doubled        rho +0.917  max move 11  mean |move| 3.80  [NG -11, NZ +10, RO -9, AU +8]
+  layer weights 1:2:1, governance doubled      rho +0.907  max move 17  mean |move| 3.65  [ET +17, KE +11, AR +8, ES -8]
+  layer weights 1:1:2, AI doubled              rho +0.959  max move  7  mean |move| 2.55  [AR -7, ID -7, SE +6, ET -6]
+
+--- dropping one variable at a time ---
+  Each row is the index rebuilt without that variable, renormalised
+  and rescored, against the index as built.
+  without VAR_01 farmed_animals_per_capita     rho +0.987  max move  4  mean |move| 1.25  [JP +4, PL -4, FR +3, RO -3]
+  without VAR_02 aquatic_share_of_flesh        rho +0.967  max move 10  mean |move| 1.95  [NG -10, ID -8, PL +6, BR +5]
+  without VAR_05 meat_supply_kg                rho +0.986  max move  6  mean |move| 1.35  [NL +6, ES -5, AR -4, MX -3]
+  without VAR_07 animal_protein_share          rho +0.989  max move  5  mean |move| 1.15  [ET +5, NG +4, MY -3, MX -3]
+  without VAR_16 livestock_density             rho +0.987  max move  5  mean |move| 1.35  [NL -5, KR -5, NG -3, PK -3]
+  without VAR_17 aquaculture_per_capita        rho +0.988  max move  4  mean |move| 1.30  [CL -4, PL +4, NG -4, AR +3]
+  without VAR_03 welfare_legislation_stock_risk rho +0.994  max move  3  mean |move| 0.85  [RO +3, IR +3, ES -3, JP -2]
+  without VAR_04 rule_of_law_risk              rho +0.987  max move  6  mean |move| 1.30  [NG -6, MX -4, RO -4, JP +3]
+  without VAR_06 welfare_legislation_flow_risk rho +0.991  max move  4  mean |move| 1.25  [NZ -4, ES -3, RO +3, ZA -2]
+  without VAR_09 civic_space_risk              rho +0.991  max move  4  mean |move| 1.05  [AR +4, NL -4, ES -3, US +3]
+  without VAR_10 civil_liberties_risk          rho +0.990  max move  4  mean |move| 1.10  [AR +4, MX -4, NL -4, ZA +4]
+  without VAR_18 government_effectiveness_risk rho +0.992  max move  4  mean |move| 1.00  [NG -4, JP +3, BR -3, CA +3]
+  without VAR_19 legal_standing_risk           rho +0.979  max move  8  mean |move| 1.80  [RO -8, BR +4, PL +4, IT +4]
+  without VAR_12 ai_research_intensity         rho +0.981  max move  5  mean |move| 1.50  [CN -5, NG -5, IN -5, AR +4]
+  without VAR_13 precision_ag_intensity        rho +0.955  max move  9  mean |move| 2.70  [FR +9, NG -8, JP +6, IN -6]
+  without VAR_14 animal_welfare_research_risk  rho +0.960  max move 10  mean |move| 2.50  [JP -10, ID -7, NG +6, RO +5]
+  without VAR_20 livestock_machinery           rho +0.956  max move 10  mean |move| 2.55  [ET +10, BR +6, RO -6, NL -6]
+
+--- dropping a whole layer ---
+  without L1 entirely                          rho +0.833  max move 20  mean |move| 5.00  [ET +20, KE +18, NG +12, KR -11]
+  without L2 entirely                          rho +0.438  max move 25  mean |move| 10.30  [RU -25, NL +23, IR -22, TR -22]
+  without L3 entirely                          rho +0.854  max move 15  mean |move| 4.20  [AR +15, RO -14, NZ +14, ET +13]
+
+--- leave one country out ---
+  Min-max bounds are set by the panel, so every score is partly a
+  statement about the other countries. Each line drops one country,
+  renormalises within year over the remaining 39, and reports how far
+  those 39 move against their position in the full panel.
+  the five drops that disturb the ranking most:
+    leave out IN (India)               rho +0.996  max move  3  [ES -3, AR -2, CA +2]
+    leave out JP (Japan)               rho +0.997  max move  3  [NL -3, ZA +2, NG -2]
+    leave out ET (Ethiopia)            rho +0.998  max move  3  [NG -3, CO -1, IT +1]
+    leave out CN (China)               rho +0.998  max move  2  [ZA +2, NG +2, ES -2]
+    leave out PL (Poland)              rho +0.998  max move  2  [ZA +2, NG -2, CO -1]
+  across all 40 drops: rho 0.996 to 1.000, largest single rank move 3, 26 drops move nobody
+
+  wrote /Users/newlivehung/Desktop/8. AWPRI pipeline/awpri-pipeline-2026/data/final/robustness_summary.csv (67 checks)
+
+  weakest agreement of any check: without L2 entirely at rho +0.438

@@ -1,0 +1,301 @@
+==========================================================================
+RQ1 stepwise rank comparison with the 24-country build 
+==========================================================================
+  40 countries, 12 old variables               rho 2022 0.997 (max move 2), 2024 0.997 (max move 1)
+  + VAR_16 livestock_density                   rho 2022 0.984 (max move 3), 2024 0.983 (max move 3)
+      step movers 2022 (3 or more places): AR -4, NL +3
+      step movers 2024 (3 or more places): NG +4
+  + VAR_17 aquaculture_per_capita              rho 2022 0.967 (max move 5), 2024 0.964 (max move 5)
+      step movers 2022 (3 or more places): PL -3, NG +3
+      step movers 2024 (3 or more places): PL -3, NZ +5
+  + VAR_18 government_effectiveness_risk       rho 2022 0.950 (max move 8), 2024 0.932 (max move 9)
+      step movers 2022 (3 or more places): NG +3
+      step movers 2024 (3 or more places): ES -4, NZ -4, KE +4, NG +4
+  + VAR_19 legal_standing_risk                 rho 2022 0.951 (max move 6), 2024 0.940 (max move 7)
+      step movers 2024 (3 or more places): AR +3
+  + VAR_20 livestock_machinery                 rho 2022 0.958 (max move 5), 2024 0.936 (max move 7)
+      step movers 2022 (3 or more places): BR -3, ZA -3, PL +3
+      step movers 2024 (3 or more places): BR -6, KE -6, AR -4, ZA -3, PL +3, ES +4, FR +4, NL +5
+
+  H1 second part, aquaculture and the final rank shift
+    2022: Spearman(aquaculture per person, shift towards higher risk) = +0.118 (p = 0.584, n = 24)
+    2022: top five aquaculture per person: VN +1, CN -1, NZ +0, TH -1, KR +2
+    2022: largest moves to higher risk: NG +5, CA +3, NL +3, KR +2, KE +1
+    2022: largest moves to lower risk: CN -1, FR -3, DE -3, BR -3, AR -3
+    2022: Spearman(aquaculture per person, shift from adding VAR_17 alone) = +0.274 (p = 0.195)
+    2024: Spearman(aquaculture per person, shift towards higher risk) = +0.221 (p = 0.300, n = 24)
+    2024: top five aquaculture per person: VN +1, CN -1, NZ -1, TH +2, KR +1
+    2024: largest moves to higher risk: NG +7, NL +5, DK +2, TH +2, GB +1
+    2024: largest moves to lower risk: ZA -2, IN -2, DE -2, AR -4, BR -5
+    2024: Spearman(aquaculture per person, shift from adding VAR_17 alone) = +0.412 (p = 0.045)
+
+==========================================================================
+RQ2 distribution, change and clusters 
+==========================================================================
+  pooled AWPRI_score  2010 0.4125 -> 2024 0.4710, mean change +0.0584, median +0.0632, up 40, down 0, Wilcoxon W = 0, p = 1.819e-12
+  pooled L1_score     2010 0.3849 -> 2024 0.4090, mean change +0.0240, median +0.0198, up 26, down 14, Wilcoxon W = 205, p = 0.005097
+  pooled L2_score     2010 0.4906 -> 2024 0.4644, mean change -0.0262, median -0.0128, up 13, down 27, Wilcoxon W = 220, p = 0.009782
+  pooled L3_score     2010 0.3621 -> 2024 0.5396, mean change +0.1775, median +0.1749, up 40, down 0, Wilcoxon W = 0, p = 1.819e-12
+
+  decomposition of the change in the panel mean (pooled bounds)
+    L1: contributes +0.0080 of +0.0584 (13.7 percent)
+    L2: contributes -0.0087 of +0.0584 (-15.0 percent)
+    L3: contributes +0.0592 of +0.0584 (101.2 percent)
+  variable contributions to the change in the panel mean:
+    ai_research_intensity            +0.0406
+    precision_ag_intensity           +0.0350
+    animal_welfare_research_risk     -0.0181
+    legal_standing_risk              -0.0065
+    welfare_legislation_stock_risk   -0.0064
+    farmed_animals_per_capita        +0.0031
+    civil_liberties_risk             +0.0030
+    civic_space_risk                 +0.0023
+    animal_protein_share             +0.0019
+    livestock_machinery              +0.0017
+    aquaculture_per_capita           +0.0017
+    meat_supply_kg                   +0.0017
+    welfare_legislation_flow_risk    -0.0016
+    rule_of_law_risk                 +0.0012
+    aquatic_share_of_flesh           -0.0010
+    government_effectiveness_risk    -0.0007
+    livestock_density                +0.0007
+
+  within-year composite 2024: mean 0.4574, sd 0.0792, min 0.3222 (AT), max 0.6216 (VN)
+  skewness +0.315, Shapiro-Wilk W = 0.964, p = 0.220
+
+  PCA 2024, n = 40, 17 standardised variables
+    PC1:  36.2 percent, cumulative  36.2
+    PC2:  13.8 percent, cumulative  50.0
+    PC3:  11.7 percent, cumulative  61.7
+    PC4:   7.7 percent, cumulative  69.4
+    PC5:   6.6 percent, cumulative  76.0
+    7 components exceed 85 percent; 5 have eigenvalue > 1
+    PC1 loadings, largest five:
+      rule_of_law_risk                 +0.369 (L2)
+      civil_liberties_risk             +0.361 (L2)
+      animal_protein_share             -0.355 (L1)
+      government_effectiveness_risk    +0.321 (L2)
+      meat_supply_kg                   -0.293 (L1)
+    PC2 loadings, largest five:
+      aquaculture_per_capita           +0.484 (L1)
+      animal_welfare_research_risk     +0.478 (L3)
+      welfare_legislation_stock_risk   +0.311 (L2)
+      precision_ag_intensity           -0.301 (L3)
+      meat_supply_kg                   +0.278 (L1)
+
+  k-means on L1, L2, L3 (2024): silhouette k=2 0.434, k=3 0.297, k=4 0.300, k=5 0.308, k=6 0.310, k=7 0.327 -> k = 2
+    cluster 1 (n = 18): AWPRI 0.495, L1 0.345, L2 0.674, L3 0.466 | AR, CN, EG, ET, ID, IN, IR, KE, MX, NG, PH, PK, RU, TH, TR, UA, VN, ZA
+    cluster 2 (n = 22): AWPRI 0.427, L1 0.481, L2 0.301, L3 0.498 | AT, AU, BR, CA, CH, CL, CO, DE, DK, ES, FR, GB, IT, JP, KR, MY, NL, NZ, PL, RO, SE, US
+    Kruskal-Wallis L1_score across clusters: H = 11.00, p = 0.0009108
+    Kruskal-Wallis L2_score across clusters: H = 28.98, p = 7.33e-08
+    Kruskal-Wallis L3_score across clusters: H = 1.24, p = 0.265
+    Kruskal-Wallis AWPRI_score across clusters: H = 6.81, p = 0.009057
+    Mann-Whitney L1_score cluster 1 v 2: U = 76.0, p = 0.0009561
+    Mann-Whitney L2_score cluster 1 v 2: U = 396.0, p = 7.904e-08
+    Mann-Whitney L3_score cluster 1 v 2: U = 157.0, p = 0.2709
+
+  Kruskal-Wallis composite across 7 World Bank regions (2024): H = 18.69, p = 0.004724
+    East Asia & Pacific                                  n = 10, median 0.543
+    Europe & Central Asia                                n = 15, median 0.404
+    Latin America & Caribbean                            n =  5, median 0.443
+    Middle East, North Africa, Afghanistan & Pakistan    n =  3, median 0.563
+    North America                                        n =  2, median 0.478
+    South Asia                                           n =  1, median 0.500
+    Sub-Saharan Africa                                   n =  4, median 0.398
+
+==========================================================================
+RQ3 agreement with the WAP API 2020 
+==========================================================================
+  all 40                         overall_numeric  AWPRI_score  n=40 rho -0.386 (p 0.0140)  partial -0.336 (p 0.0368)
+  all 40                         overall_numeric  L1_score     n=40 rho +0.294 (p 0.0658)  partial -0.135 (p 0.4110)
+  all 40                         overall_numeric  L2_score     n=40 rho -0.808 (p 0.0000)  partial -0.619 (p 0.0000)
+  all 40                         overall_numeric  L3_score     n=40 rho +0.196 (p 0.2262)  partial +0.083 (p 0.6136)
+  all 40                         farm_numeric     AWPRI_score  n=40 rho -0.498 (p 0.0011)  partial -0.492 (p 0.0015)
+  all 40                         farm_numeric     L1_score     n=40 rho +0.339 (p 0.0324)  partial -0.074 (p 0.6542)
+  all 40                         farm_numeric     L2_score     n=40 rho -0.848 (p 0.0000)  partial -0.699 (p 0.0000)
+  all 40                         farm_numeric     L3_score     n=40 rho +0.015 (p 0.9253)  partial -0.168 (p 0.3075)
+  24 original                    overall_numeric  AWPRI_score  n=24 rho -0.370 (p 0.0751)  partial -0.394 (p 0.0631)
+  24 original                    overall_numeric  L1_score     n=24 rho +0.220 (p 0.3017)  partial -0.149 (p 0.4967)
+  24 original                    overall_numeric  L2_score     n=24 rho -0.789 (p 0.0000)  partial -0.696 (p 0.0002)
+  24 original                    overall_numeric  L3_score     n=24 rho +0.065 (p 0.7648)  partial -0.015 (p 0.9460)
+  24 original                    farm_numeric     AWPRI_score  n=24 rho -0.379 (p 0.0682)  partial -0.421 (p 0.0453)
+  24 original                    farm_numeric     L1_score     n=24 rho +0.439 (p 0.0318)  partial +0.122 (p 0.5789)
+  24 original                    farm_numeric     L2_score     n=24 rho -0.855 (p 0.0000)  partial -0.766 (p 0.0000)
+  24 original                    farm_numeric     L3_score     n=24 rho -0.023 (p 0.9153)  partial -0.139 (p 0.5276)
+  16 added                       overall_numeric  AWPRI_score  n=16 rho -0.232 (p 0.3879)  partial -0.152 (p 0.5883)
+  16 added                       overall_numeric  L1_score     n=16 rho +0.224 (p 0.4042)  partial -0.055 (p 0.8457)
+  16 added                       overall_numeric  L2_score     n=16 rho -0.770 (p 0.0005)  partial -0.541 (p 0.0372)
+  16 added                       overall_numeric  L3_score     n=16 rho +0.396 (p 0.1286)  partial +0.280 (p 0.3117)
+  16 added                       farm_numeric     AWPRI_score  n=16 rho -0.494 (p 0.0518)  partial -0.469 (p 0.0781)
+  16 added                       farm_numeric     L1_score     n=16 rho -0.018 (p 0.9461)  partial -0.211 (p 0.4503)
+  16 added                       farm_numeric     L2_score     n=16 rho -0.618 (p 0.0107)  partial -0.511 (p 0.0517)
+  16 added                       farm_numeric     L3_score     n=16 rho +0.017 (p 0.9505)  partial -0.120 (p 0.6701)
+  all 40, 12 old variables       overall_numeric  AWPRI_score  n=40 rho -0.374 (p 0.0173)  partial -0.299 (p 0.0643)
+  all 40, 12 old variables       overall_numeric  L2_score     n=40 rho -0.763 (p 0.0000)  partial -0.532 (p 0.0005)
+  all 40, 12 old variables       farm_numeric     AWPRI_score  n=40 rho -0.463 (p 0.0026)  partial -0.422 (p 0.0074)
+  all 40, 12 old variables       farm_numeric     L2_score     n=40 rho -0.814 (p 0.0000)  partial -0.627 (p 0.0000)
+  all 40, 16 variables, no VAR_19 overall_numeric  AWPRI_score  n=40 rho -0.391 (p 0.0125)  partial -0.278 (p 0.0861)
+  all 40, 16 variables, no VAR_19 overall_numeric  L2_score     n=40 rho -0.786 (p 0.0000)  partial -0.568 (p 0.0002)
+  all 40, 16 variables, no VAR_19 farm_numeric     AWPRI_score  n=40 rho -0.502 (p 0.0010)  partial -0.433 (p 0.0059)
+  all 40, 16 variables, no VAR_19 farm_numeric     L2_score     n=40 rho -0.831 (p 0.0000)  partial -0.661 (p 0.0000)
+
+  legal standing score (0-2, 2020) v WAP indicator 1 (sentience recognised in legislation): rho +0.382, p 0.0151, n 40
+  crosstab legal standing x indicator 1 grade:
+    grade                A  B   C   D  E  F  G
+    legal_standing_risk                       
+    0.0                  0  2  10  10  1  2  1
+    1.0                  1  3   4   2  0  1  0
+    2.0                  0  1   2   0  0  0  0
+
+##########################################################################
+SENSITIVITY: VAR_19 on the approved list
+##########################################################################
+  country-years that differ: 45 (['CH', 'CN', 'ES', 'GB', 'IT', 'MX', 'NL', 'RU'])
+==========================================================================
+RQ1 stepwise rank comparison with the 24-country build _approved
+==========================================================================
+  40 countries, 12 old variables               rho 2022 0.997 (max move 2), 2024 0.997 (max move 1)
+  + VAR_16 livestock_density                   rho 2022 0.984 (max move 3), 2024 0.983 (max move 3)
+      step movers 2022 (3 or more places): AR -4, NL +3
+      step movers 2024 (3 or more places): NG +4
+  + VAR_17 aquaculture_per_capita              rho 2022 0.967 (max move 5), 2024 0.964 (max move 5)
+      step movers 2022 (3 or more places): PL -3, NG +3
+      step movers 2024 (3 or more places): PL -3, NZ +5
+  + VAR_18 government_effectiveness_risk       rho 2022 0.950 (max move 8), 2024 0.932 (max move 9)
+      step movers 2022 (3 or more places): NG +3
+      step movers 2024 (3 or more places): ES -4, NZ -4, KE +4, NG +4
+  + VAR_19 legal_standing_risk                 rho 2022 0.947 (max move 6), 2024 0.944 (max move 6)
+      step movers 2024 (3 or more places): NG -3, AR +3, IT +3
+  + VAR_20 livestock_machinery                 rho 2022 0.957 (max move 4), 2024 0.936 (max move 6)
+      step movers 2022 (3 or more places): BR -4, KE -3
+      step movers 2024 (3 or more places): KE -6, BR -5, AR -4, ES +3, PL +3, FR +4, NL +5
+
+  H1 second part, aquaculture and the final rank shift
+    2022: Spearman(aquaculture per person, shift towards higher risk) = +0.090 (p = 0.674, n = 24)
+    2022: top five aquaculture per person: VN +1, CN -1, NZ +0, TH -1, KR +2
+    2022: largest moves to higher risk: NG +4, CA +3, NL +3, IT +3, KR +2
+    2022: largest moves to lower risk: FR -2, PL -2, DE -3, AR -3, BR -4
+    2022: Spearman(aquaculture per person, shift from adding VAR_17 alone) = +0.274 (p = 0.195)
+    2024: Spearman(aquaculture per person, shift towards higher risk) = +0.139 (p = 0.518, n = 24)
+    2024: top five aquaculture per person: VN +1, CN -1, NZ -1, TH +2, KR +1
+    2024: largest moves to higher risk: NG +6, NL +5, IT +3, DK +2, TH +2
+    2024: largest moves to lower risk: AU -2, IN -2, DE -2, AR -4, BR -5
+    2024: Spearman(aquaculture per person, shift from adding VAR_17 alone) = +0.412 (p = 0.045)
+
+==========================================================================
+RQ2 distribution, change and clusters _approved
+==========================================================================
+  pooled AWPRI_score  2010 0.4137 -> 2024 0.4740, mean change +0.0602, median +0.0636, up 40, down 0, Wilcoxon W = 0, p = 1.819e-12
+  pooled L1_score     2010 0.3849 -> 2024 0.4090, mean change +0.0240, median +0.0198, up 26, down 14, Wilcoxon W = 205, p = 0.005097
+  pooled L2_score     2010 0.4942 -> 2024 0.4733, mean change -0.0209, median -0.0121, up 14, down 26, Wilcoxon W = 256, p = 0.03813
+  pooled L3_score     2010 0.3621 -> 2024 0.5396, mean change +0.1775, median +0.1749, up 40, down 0, Wilcoxon W = 0, p = 1.819e-12
+
+  decomposition of the change in the panel mean (pooled bounds)
+    L1: contributes +0.0080 of +0.0602 (13.3 percent)
+    L2: contributes -0.0070 of +0.0602 (-11.5 percent)
+    L3: contributes +0.0592 of +0.0602 (98.2 percent)
+  variable contributions to the change in the panel mean:
+    ai_research_intensity            +0.0406
+    precision_ag_intensity           +0.0350
+    animal_welfare_research_risk     -0.0181
+    welfare_legislation_stock_risk   -0.0064
+    legal_standing_risk              -0.0048
+    farmed_animals_per_capita        +0.0031
+    civil_liberties_risk             +0.0030
+    civic_space_risk                 +0.0023
+    animal_protein_share             +0.0019
+    livestock_machinery              +0.0017
+    aquaculture_per_capita           +0.0017
+    meat_supply_kg                   +0.0017
+    welfare_legislation_flow_risk    -0.0016
+    rule_of_law_risk                 +0.0012
+    aquatic_share_of_flesh           -0.0010
+    government_effectiveness_risk    -0.0007
+    livestock_density                +0.0007
+
+  within-year composite 2024: mean 0.4604, sd 0.0801, min 0.3222 (AT), max 0.6216 (VN)
+  skewness +0.339, Shapiro-Wilk W = 0.963, p = 0.212
+
+  PCA 2024, n = 40, 17 standardised variables
+    PC1:  36.7 percent, cumulative  36.7
+    PC2:  13.9 percent, cumulative  50.6
+    PC3:  11.8 percent, cumulative  62.4
+    PC4:   7.0 percent, cumulative  69.4
+    PC5:   6.5 percent, cumulative  75.8
+    7 components exceed 85 percent; 5 have eigenvalue > 1
+    PC1 loadings, largest five:
+      rule_of_law_risk                 +0.368 (L2)
+      civil_liberties_risk             +0.361 (L2)
+      animal_protein_share             -0.349 (L1)
+      government_effectiveness_risk    +0.319 (L2)
+      meat_supply_kg                   -0.286 (L1)
+    PC2 loadings, largest five:
+      animal_welfare_research_risk     +0.469 (L3)
+      aquaculture_per_capita           +0.461 (L1)
+      welfare_legislation_stock_risk   +0.312 (L2)
+      precision_ag_intensity           -0.310 (L3)
+      meat_supply_kg                   +0.298 (L1)
+
+  k-means on L1, L2, L3 (2024): silhouette k=2 0.437, k=3 0.297, k=4 0.292, k=5 0.317, k=6 0.283, k=7 0.283 -> k = 2
+    cluster 1 (n = 18): AWPRI 0.499, L1 0.345, L2 0.686, L3 0.466 | AR, CN, EG, ET, ID, IN, IR, KE, MX, NG, PH, PK, RU, TH, TR, UA, VN, ZA
+    cluster 2 (n = 22): AWPRI 0.429, L1 0.481, L2 0.308, L3 0.498 | AT, AU, BR, CA, CH, CL, CO, DE, DK, ES, FR, GB, IT, JP, KR, MY, NL, NZ, PL, RO, SE, US
+    Kruskal-Wallis L1_score across clusters: H = 11.00, p = 0.0009108
+    Kruskal-Wallis L2_score across clusters: H = 28.98, p = 7.33e-08
+    Kruskal-Wallis L3_score across clusters: H = 1.24, p = 0.265
+    Kruskal-Wallis AWPRI_score across clusters: H = 6.81, p = 0.009057
+    Mann-Whitney L1_score cluster 1 v 2: U = 76.0, p = 0.0009561
+    Mann-Whitney L2_score cluster 1 v 2: U = 396.0, p = 7.904e-08
+    Mann-Whitney L3_score cluster 1 v 2: U = 157.0, p = 0.2709
+
+  Kruskal-Wallis composite across 7 World Bank regions (2024): H = 17.97, p = 0.006314
+    East Asia & Pacific                                  n = 10, median 0.543
+    Europe & Central Asia                                n = 15, median 0.404
+    Latin America & Caribbean                            n =  5, median 0.443
+    Middle East, North Africa, Afghanistan & Pakistan    n =  3, median 0.563
+    North America                                        n =  2, median 0.478
+    South Asia                                           n =  1, median 0.500
+    Sub-Saharan Africa                                   n =  4, median 0.398
+
+==========================================================================
+RQ3 agreement with the WAP API 2020 _approved
+==========================================================================
+  all 40                         overall_numeric  AWPRI_score  n=40 rho -0.386 (p 0.0140)  partial -0.340 (p 0.0342)
+  all 40                         overall_numeric  L1_score     n=40 rho +0.294 (p 0.0658)  partial -0.135 (p 0.4110)
+  all 40                         overall_numeric  L2_score     n=40 rho -0.804 (p 0.0000)  partial -0.611 (p 0.0000)
+  all 40                         overall_numeric  L3_score     n=40 rho +0.196 (p 0.2262)  partial +0.083 (p 0.6136)
+  all 40                         farm_numeric     AWPRI_score  n=40 rho -0.497 (p 0.0011)  partial -0.495 (p 0.0013)
+  all 40                         farm_numeric     L1_score     n=40 rho +0.339 (p 0.0324)  partial -0.074 (p 0.6542)
+  all 40                         farm_numeric     L2_score     n=40 rho -0.852 (p 0.0000)  partial -0.709 (p 0.0000)
+  all 40                         farm_numeric     L3_score     n=40 rho +0.015 (p 0.9253)  partial -0.168 (p 0.3075)
+  24 original                    overall_numeric  AWPRI_score  n=24 rho -0.370 (p 0.0751)  partial -0.394 (p 0.0631)
+  24 original                    overall_numeric  L1_score     n=24 rho +0.220 (p 0.3017)  partial -0.149 (p 0.4967)
+  24 original                    overall_numeric  L2_score     n=24 rho -0.789 (p 0.0000)  partial -0.696 (p 0.0002)
+  24 original                    overall_numeric  L3_score     n=24 rho +0.065 (p 0.7648)  partial -0.015 (p 0.9460)
+  24 original                    farm_numeric     AWPRI_score  n=24 rho -0.379 (p 0.0682)  partial -0.421 (p 0.0453)
+  24 original                    farm_numeric     L1_score     n=24 rho +0.439 (p 0.0318)  partial +0.122 (p 0.5789)
+  24 original                    farm_numeric     L2_score     n=24 rho -0.855 (p 0.0000)  partial -0.766 (p 0.0000)
+  24 original                    farm_numeric     L3_score     n=24 rho -0.023 (p 0.9153)  partial -0.139 (p 0.5276)
+  16 added                       overall_numeric  AWPRI_score  n=16 rho -0.232 (p 0.3879)  partial -0.152 (p 0.5883)
+  16 added                       overall_numeric  L1_score     n=16 rho +0.224 (p 0.4042)  partial -0.055 (p 0.8457)
+  16 added                       overall_numeric  L2_score     n=16 rho -0.754 (p 0.0007)  partial -0.517 (p 0.0486)
+  16 added                       overall_numeric  L3_score     n=16 rho +0.396 (p 0.1286)  partial +0.280 (p 0.3117)
+  16 added                       farm_numeric     AWPRI_score  n=16 rho -0.494 (p 0.0518)  partial -0.469 (p 0.0781)
+  16 added                       farm_numeric     L1_score     n=16 rho -0.018 (p 0.9461)  partial -0.211 (p 0.4503)
+  16 added                       farm_numeric     L2_score     n=16 rho -0.646 (p 0.0069)  partial -0.553 (p 0.0324)
+  16 added                       farm_numeric     L3_score     n=16 rho +0.017 (p 0.9505)  partial -0.120 (p 0.6701)
+  all 40, 12 old variables       overall_numeric  AWPRI_score  n=40 rho -0.374 (p 0.0173)  partial -0.299 (p 0.0643)
+  all 40, 12 old variables       overall_numeric  L2_score     n=40 rho -0.763 (p 0.0000)  partial -0.532 (p 0.0005)
+  all 40, 12 old variables       farm_numeric     AWPRI_score  n=40 rho -0.463 (p 0.0026)  partial -0.422 (p 0.0074)
+  all 40, 12 old variables       farm_numeric     L2_score     n=40 rho -0.814 (p 0.0000)  partial -0.627 (p 0.0000)
+  all 40, 16 variables, no VAR_19 overall_numeric  AWPRI_score  n=40 rho -0.391 (p 0.0125)  partial -0.278 (p 0.0861)
+  all 40, 16 variables, no VAR_19 overall_numeric  L2_score     n=40 rho -0.786 (p 0.0000)  partial -0.568 (p 0.0002)
+  all 40, 16 variables, no VAR_19 farm_numeric     AWPRI_score  n=40 rho -0.502 (p 0.0010)  partial -0.433 (p 0.0059)
+  all 40, 16 variables, no VAR_19 farm_numeric     L2_score     n=40 rho -0.831 (p 0.0000)  partial -0.661 (p 0.0000)
+
+  legal standing score (0-2, 2020) v WAP indicator 1 (sentience recognised in legislation): rho +0.480, p 0.001726, n 40
+  crosstab legal standing x indicator 1 grade:
+    grade                A  B   C   D  E  F  G
+    legal_standing_risk                       
+    0                    0  2  10  12  1  2  1
+    1                    1  3   5   0  0  1  0
+    2                    0  1   1   0  0  0  0

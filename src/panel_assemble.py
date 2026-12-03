@@ -10,7 +10,13 @@ Outputs
   data/final/panel_awpri_normalized.csv  normalised values, layer scores, AWPRI
   data/final/panel_awpri_wide.csv        one row per country, columns var_year
 
-The index is now 12 variables, not 15. Five were withdrawn during the
+The 2024 edition has 17 variables: the 12 of the rebuilt 2022 design, plus
+livestock density (VAR_16) and aquaculture production per person (VAR_17) in L1,
+government effectiveness (VAR_18) and the legal standing of animals (VAR_19) in
+L2, and imports of dairy and poultry machinery per livestock unit (VAR_20) in L3.
+VAR_19 is protective and is inverted below with VAR_03, VAR_06 and VAR_14.
+
+The rebuilt 2022 design had 12 variables, not 15. Five were withdrawn during the
 data audit and each is recorded at the point in its layer script where it stood:
 
   VAR_03  animal_rights_risk          V-Dem Exclusion by Political Group, used
@@ -103,9 +109,10 @@ class AssemblyError(RuntimeError):
 # read, so a country automating its agriculture without a welfare literature
 # scores worse than one doing both. That is a claim about amplification, not
 # about governance in general. The paper reports the alternative.
-LAYER1_VARS = ["VAR_01", "VAR_02", "VAR_05", "VAR_07"]
-LAYER2_VARS = ["VAR_03", "VAR_04", "VAR_06", "VAR_09", "VAR_10"]
-LAYER3_VARS = ["VAR_12", "VAR_13", "VAR_14"]
+LAYER1_VARS = ["VAR_01", "VAR_02", "VAR_05", "VAR_07", "VAR_16", "VAR_17"]
+LAYER2_VARS = ["VAR_03", "VAR_04", "VAR_06", "VAR_09", "VAR_10", "VAR_18",
+               "VAR_19"]
+LAYER3_VARS = ["VAR_12", "VAR_13", "VAR_14", "VAR_20"]
 ALL_VARS = LAYER1_VARS + LAYER2_VARS + LAYER3_VARS
 
 # Column name in the layer file, and the short name used in the outputs. The
@@ -127,6 +134,11 @@ RAW_COLS = {
     "VAR_12": "VAR_12_ai_research_intensity_pct",
     "VAR_13": "VAR_13_precision_agriculture_intensity_per_10k",
     "VAR_14": "VAR_14_animal_welfare_research_intensity_per_10k",
+    "VAR_16": "VAR_16_livestock_units_per_ha",
+    "VAR_17": "VAR_17_aquaculture_kg_live_weight_per_capita",
+    "VAR_18": "VAR_18_government_effectiveness_risk",
+    "VAR_19": "VAR_19_legal_standing",
+    "VAR_20": "VAR_20_livestock_machinery_usd_per_1000_lsu",
 }
 
 SHORT_NAMES = {
@@ -142,13 +154,19 @@ SHORT_NAMES = {
     "VAR_12": "ai_research_intensity",
     "VAR_13": "precision_ag_intensity",
     "VAR_14": "animal_welfare_research_risk",
+    "VAR_16": "livestock_density",
+    "VAR_17": "aquaculture_per_capita",
+    "VAR_18": "government_effectiveness_risk",
+    "VAR_19": "legal_standing_risk",
+    "VAR_20": "livestock_machinery",
 }
 
 # Higher values of these mean less risk, so they are flipped after normalisation.
-# Three variables are in this state. A country doing more animal welfare research
+# Four variables are in this state. A country doing more animal welfare research
 # is better placed to notice welfare harm, not worse; a country with more animal
 # welfare law on its books, and more of it passed recently, is likewise better
-# placed. Everything else is written in risk terms by the layer script that
+# placed, and so is a country whose statute or constitution recognises animals
+# (VAR_19). Everything else is written in risk terms by the layer script that
 # produces it, which is where the direction belongs — VAR_04, VAR_09 and VAR_10
 # are inverted at source against the V-Dem scale, and the arithmetic is visible
 # there.
@@ -159,7 +177,7 @@ SHORT_NAMES = {
 # of a variable is set, and it is set in a list you can read. The published index
 # inverted VAR_03 too, but by accident and nowhere on the record, which is how a
 # statute count ended up entering the score as though more law meant more risk.
-INVERT_VARS = ["VAR_03", "VAR_06", "VAR_14"]
+INVERT_VARS = ["VAR_03", "VAR_06", "VAR_14", "VAR_19"]
 
 # Log transform before normalisation. The reason to transform at all is narrow:
 # min-max on a variable with a long right tail lets the single largest

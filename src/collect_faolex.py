@@ -382,6 +382,32 @@ COUNTRY_ALIASES = {
     "US": ["united states of america", "united states"],
     "VN": ["viet nam", "vietnam"],
     "ZA": ["south africa"],
+    "JP": ["japan"],
+    "DZ": ['algeria'],
+    "AT": ['austria'],
+    "AZ": ['azerbaijan'],
+    "BY": ['belarus'],
+    "CL": ['chile'],
+    "CO": ['colombia'],
+    "EG": ['egypt'],
+    "ET": ['ethiopia'],
+    "ID": ['indonesia'],
+    "IR": ['iran islamic republic of'],
+    "MY": ['malaysia'],
+    "MA": ['morocco'],
+    "MM": ['myanmar'],
+    "NE": ['niger'],
+    "PK": ['pakistan'],
+    "PE": ['peru'],
+    "PH": ['philippines'],
+    "RO": ['romania'],
+    "RU": ['russian federation'],
+    "CH": ['switzerland'],
+    "TZ": ['united republic of tanzania', 'zanzibar united republic of tanzania'],
+    "TR": ['t rkiye'],
+    "UA": ['ukraine'],
+    "UY": ['uruguay'],
+    "VE": ['venezuela bolivarian republic of'],
 }
 
 EU_ALIASES = ["european union", "european union eu", "eu",
@@ -390,10 +416,11 @@ EU_ALIASES = ["european union", "european union eu", "eu",
 
 # Panel countries bound by EU law over the window. The United Kingdom is in the
 # list: it was a member state until 31 January 2020 and remained bound through
-# the transition to 31 December 2020, so 11 of the 13 panel years are
-# EU years for it. That is a fact about the window, not a political statement,
+# the transition to 31 December 2020, so 11 of the 15 panel years are
+# EU years for it. Austria and Romania were added with the 2024 edition and were
+# member states throughout. That is a fact about the window, not a political statement,
 # and it is why the attribution decision cannot be made with a single flag.
-EU_MEMBERS = ["DE", "DK", "ES", "FR", "GB", "IT", "NL", "PL", "SE"]
+EU_MEMBERS = ["DE", "DK", "ES", "FR", "GB", "IT", "NL", "PL", "SE", "AT", "RO"]
 
 
 def build_country_map(seen_countries, seen_regions):

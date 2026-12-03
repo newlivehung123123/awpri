@@ -1,7 +1,7 @@
 """
 AWPRI — multivariate analysis of the rebuilt panel
 
-24 countries, 2010 to 2024, 12 variables in three layers. This replaces the
+40 countries, 2010 to 2024, 17 variables in three layers. This replaces the
 version written against the published 15-variable dataset, which named eight
 columns that no longer exist and, more seriously, ran two analyses that could
 not have told anyone anything.
@@ -9,9 +9,9 @@ not have told anyone anything.
 The tautology this file used to contain
 ---------------------------------------
 AWPRI is the mean of three layer scores, each of which is the mean of its
-variables. It is therefore an exact linear function of the 12 normalised
-columns, with weights 1/12 on each Layer 1 variable, 1/15 on each Layer 2
-variable and 1/9 on each Layer 3 variable. Regressing AWPRI on those 12
+variables. It is therefore an exact linear function of the 17 normalised
+columns, with weights 1/18 on each Layer 1 variable, 1/21 on each Layer 2
+variable and 1/12 on each Layer 3 variable. Regressing AWPRI on those 17
 columns returns R-squared of 0.9999999 and recovers those weights to three
 decimal places; the residual is rounding to four decimals in the stored file.
 
@@ -19,8 +19,8 @@ The published pipeline did exactly that twice: once with a random forest,
 reported as feature importance, and once as a within-country fixed-effects OLS,
 reported as which variables drive risk change. Neither estimated anything. A
 variable looked important in those outputs when it sat in a layer with few
-variables in it, because that is where the weight is. The three Layer 3
-variables carry 1/9 each and the five Layer 2 variables carry 1/15 each, so
+variables in it, because that is where the weight is. The four Layer 3
+variables carry 1/12 each and the seven Layer 2 variables carry 1/21 each, so
 Layer 3 was always going to come top. That is where the manuscript's claim about
 a dominant risk driver comes from, and it is a statement about the weighting
 scheme and not about animal welfare.
@@ -31,12 +31,12 @@ regression on an identity is not.
 
 What is kept
 ------------
-The correlation structure among the 12 variables, the principal components,
+The correlation structure among the 17 variables, the principal components,
 and the clustering are all descriptions of how the variables covary. Those are
 real findings and none of them depends on AWPRI being predictable.
 
-Clustering is run on the three layer scores and not on the 208-column wide
-file. With 24 countries the wide file has nine times as many columns as rows and
+Clustering is run on the three layer scores and not on the 315-column wide
+file. With 40 countries the wide file has nearly eight times as many columns as rows and
 every pair of points in it is nearly equidistant, so a k-means solution fitted
 there is an artefact of the dimension. The published clustering was run that way.
 
@@ -57,9 +57,10 @@ Regions
 The published grouping used six ad hoc regions with Australia and New Zealand in
 an "Oceania" category of its own, which the review flagged. This uses the World
 Bank regional classification, in which Australia and New Zealand fall under East
-Asia and Pacific. Six of the seven World Bank regions have at least one country
-in the panel; Middle East and North Africa has none, and the paper should say so
-and not leave it to be noticed.
+Asia and Pacific. All seven World Bank regions have at least one country in the
+40-country panel. The Middle East, North Africa, Afghanistan and Pakistan region
+holds Egypt, Iran and Pakistan, and North America and South Asia each hold
+fewer than three countries, which the paper should say.
 """
 
 import os
@@ -174,7 +175,7 @@ def load_panel():
         raise SystemExit(f"no World Bank region recorded for {unplaced}")
     present = sorted(set(REGIONS[c] for c in norm["country_iso2"].unique()))
     log(f"  World Bank regions represented: {len(present)} of 7 "
-        f"({', '.join(present)}); Middle East & North Africa has no panel country")
+        f"({', '.join(present)})")
     return norm
 
 
@@ -184,8 +185,10 @@ def run_correlations(norm):
     log("\n" + "=" * 74)
     log("1. CORRELATION STRUCTURE")
     log("=" * 74)
-    log(f"  Spearman, {REPORT_YEAR} cross-section, n=24. Pairs above |0.6| only: with 66")
-    log("  pairs at n=24 some will clear p<.05 by chance, so the table is read")
+    n = int((norm["year"] == REPORT_YEAR).sum())
+    n_pairs = len(COLS) * (len(COLS) - 1) // 2
+    log(f"  Spearman, {REPORT_YEAR} cross-section, n={n}. Pairs above |0.6| only: with {n_pairs}")
+    log(f"  pairs at n={n} some will clear p<.05 by chance, so the table is read")
     log("  for structure and not for individual significance.")
 
     d = norm[norm["year"] == REPORT_YEAR]
@@ -235,7 +238,7 @@ def run_pca(norm):
         log(f"    PC{i+1}: {ev[i]*100:5.1f}%  cumulative {cum[i]*100:5.1f}%")
     k85 = int(np.argmax(cum > 0.85)) + 1
     log(f"    {k85} components carry more than 85% of the variance")
-    log("  With 24 observations on 12 variables these proportions are estimated")
+    log(f"  With {len(d)} observations on {len(COLS)} variables these proportions are estimated")
     log("  imprecisely and the paper should not read meaning into a difference")
     log("  of two or three percentage points between components.")
 
@@ -278,10 +281,10 @@ def run_clustering(norm):
     log("\n" + "=" * 74)
     log("3. CLUSTERING ON THE LAYER SCORES")
     log("=" * 74)
-    log("  Three dimensions, 24 points. The published version clustered on the")
+    d = norm[norm["year"] == REPORT_YEAR].reset_index(drop=True)
+    log(f"  Three dimensions, {len(d)} points. The published version clustered on the")
     log("  wide file, which has more columns than countries.")
 
-    d = norm[norm["year"] == REPORT_YEAR].reset_index(drop=True)
     X = d[["L1_score", "L2_score", "L3_score"]].values
 
     log("\n  k   silhouette  Calinski-Harabasz  Davies-Bouldin")
@@ -293,7 +296,7 @@ def run_clustering(norm):
         log(f"  {k}   {diag[k][0]:10.4f}  {diag[k][1]:17.2f}  {diag[k][2]:14.3f}")
     best_k = max(diag, key=lambda k: diag[k][0])
     log(f"\n  highest silhouette at k={best_k} ({diag[best_k][0]:.4f})")
-    log("  Silhouette selects k mechanically. With 24 points a solution at one k")
+    log(f"  Silhouette selects k mechanically. With {len(d)} points a solution at one k")
     log("  is rarely much better than at the next, and the paper should report")
     log("  the whole column and not only the winner.")
 
@@ -335,7 +338,7 @@ def run_contributions(norm):
     log("\n" + "=" * 74)
     log("4. WHERE THE CROSS-COUNTRY SPREAD COMES FROM")
     log("=" * 74)
-    log("  AWPRI is a weighted sum of the 12 variables, so the covariance")
+    log(f"  AWPRI is a weighted sum of the {len(COLS)} variables, so the covariance")
     log("  of AWPRI with itself decomposes exactly: each variable's share is")
     log("  w_i * cov(x_i, AWPRI) / var(AWPRI), and the shares sum to one. This")
     log("  is arithmetic, not estimation. It says which variables the spread in")
@@ -396,7 +399,7 @@ def run_change_decomposition(norm):
     log(f"5. WHAT MOVED EACH COUNTRY, {BASE_YEAR} TO {REPORT_YEAR}")
     log("=" * 74)
     log("  Same identity, applied within a country over time. The change in")
-    log("  AWPRI is the weighted sum of the changes in the 12 variables, so")
+    log(f"  AWPRI is the weighted sum of the changes in the {len(COLS)} variables, so")
     log("  the contributions add up to the change exactly. A fixed-effects")
     log("  regression of AWPRI on these variables returns this and calls it an")
     log("  estimate; it is not one.")

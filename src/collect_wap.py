@@ -1,7 +1,7 @@
 """
 AWPRI — World Animal Protection, Animal Protection Index (API) collector.
 
-Retrieves the published 2020-edition grades for the 25 AWPRI countries from
+Retrieves the published 2020-edition grades for the 40 AWPRI panel countries from
 api.worldanimalprotection.org: the overall grade, the four goal grades, and the
 10 named indicator grades beneath them.
 
@@ -61,7 +61,7 @@ import urllib.error
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from panel_config import ISO2_LIST, NAMES
+from panel_config import PANEL_COUNTRIES, NAMES
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_PATH = os.path.join(BASE_DIR, "data", "raw", "wap_api_2020.csv")
@@ -91,6 +91,12 @@ SLUGS = {
     "KE": "kenya",          "MX": "mexico",         "NG": "nigeria",
     "PL": "poland",         "ZA": "south-africa",   "TH": "thailand",
     "VN": "vietnam",
+    # The 15 countries added for the 2024 edition. Japan was already collected.
+    "AT": "austria",        "CH": "switzerland",    "CL": "chile",
+    "CO": "colombia",       "EG": "egypt",          "ET": "ethiopia",
+    "ID": "indonesia",      "IR": "iran",           "MY": "malaysia",
+    "PH": "philippines",    "PK": "pakistan",       "RO": "romania",
+    "RU": "russia",         "TR": "turkey",         "UA": "ukraine",
 }
 
 # Published scale: A is the highest result, G the most room for improvement.
@@ -230,16 +236,16 @@ def parse_country(html, url):
 def main():
     logger.info("=" * 72)
     logger.info("WAP Animal Protection Index (2020 edition) collection")
-    logger.info("Countries: %d | no fallbacks — any failure aborts the run", len(ISO2_LIST))
+    logger.info("Countries: %d | no fallbacks — any failure aborts the run", len(PANEL_COUNTRIES))
     logger.info("=" * 72)
 
-    missing = [c for c in ISO2_LIST if c not in SLUGS]
+    missing = [c for c in PANEL_COUNTRIES if c not in SLUGS]
     if missing:
         raise CollectionError(f"no slug configured for: {missing}")
 
     retrieved_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
     rows, long_rows, schema, mislabelled = [], [], None, []
-    for iso2 in ISO2_LIST:
+    for iso2 in PANEL_COUNTRIES:
         url = BASE_URL.format(slug=SLUGS[iso2])
         html = fetch(url)
         rec = parse_country(html, url)
@@ -256,7 +262,7 @@ def main():
         elif shape != schema:
             raise CollectionError(
                 f"{url}: indicators fall under a different sequence of goals than "
-                f"{ISO2_LIST[0]}. Expected {schema}, got {shape}"
+                f"{PANEL_COUNTRIES[0]}. Expected {schema}, got {shape}"
             )
         if not rec["farm_label_as_expected"]:
             mislabelled.append(f"{iso2} ({rec['farm_label_published']!r})")
@@ -291,8 +297,8 @@ def main():
         )
         time.sleep(REQUEST_DELAY)
 
-    if len(rows) != len(ISO2_LIST):
-        raise CollectionError(f"expected {len(ISO2_LIST)} rows, assembled {len(rows)}")
+    if len(rows) != len(PANEL_COUNTRIES):
+        raise CollectionError(f"expected {len(PANEL_COUNTRIES)} rows, assembled {len(rows)}")
 
     cols = ["country_iso2", "country_name", "slug", "edition", "overall_grade",
             "overall_numeric", "farm_grade", "farm_numeric", "farm_label_published",
@@ -315,7 +321,7 @@ def main():
     logger.info("Wrote %d country-indicator rows -> %s", len(long_rows), IND_PATH)
     logger.info("")
     logger.info("Indicator positions (same goal sequence in all %d countries):",
-                len(ISO2_LIST))
+                len(PANEL_COUNTRIES))
     for position in range(1, N_INDICATORS + 1):
         at = [r for r in long_rows if r["position"] == position]
         labels = sorted({r["label_published"] for r in at})

@@ -4,6 +4,20 @@ AWPRI Panel — Layer 3 (annual)
 VAR_12: ai_research_intensity_pct                   OpenAlex
 VAR_13: precision_agriculture_intensity_per_10k     OpenAlex
 VAR_14: animal_welfare_research_intensity_per_10k   OpenAlex, protective
+VAR_20: livestock_machinery_usd_per_1000_lsu        UN Comtrade and FAOSTAT
+
+VAR_20 is the value of imported dairy and poultry machinery (HS 843410 milking
+machines, 843621 incubators and brooders, 843629 other poultry machinery) in
+constant 2024 US dollars per 1,000 livestock units (LSU) held. The import values
+come from data/raw/comtrade_machinery/machinery_values.csv, which
+src/collect_comtrade.py builds. A reported import return is used wherever a
+country filed one. Where a country filed no return, the sum of every partner's
+reported exports to that country (the mirror value) is used, and the log names
+each of those country-years. The LSU stock is FAOSTAT Livestock Patterns item
+1752 "Major livestock types", element 5118. Countries that build this machinery
+(Germany, the Netherlands, Sweden, Italy, the United States and China) import
+less of it than they use, so VAR_20 understates mechanisation for those six
+countries.
 
 Built from the counts in data/raw/openalex_counts.csv, which src/collect_openalex.py
 retrieves. No value in this file is generated, scaled, extrapolated or assumed.
@@ -75,8 +89,10 @@ import pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from panel_config import (NAMES, OPENALEX_PATH, PANEL_YEARS, PANEL_COUNTRIES,
                           DROP_COUNTRIES)
+import faostat_bulk as fb
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MACHINERY_DIR = os.path.join(BASE_DIR, "data", "raw", "comtrade_machinery")
 LOG_PATH = os.path.join(BASE_DIR, "logs", "panel_coverage.txt")
 OUT_PATH = os.path.join(BASE_DIR, "data", "processed", "panel_layer3.csv")
 os.makedirs(os.path.dirname(LOG_PATH), exist_ok=True)
@@ -171,6 +187,48 @@ def report_thin_cells(wide):
             log(f"      {', '.join(f'{c} {n}yr' for c, n in worst.head(8).items())}")
 
 
+LSP_MAJOR_LIVESTOCK = 1752   # Major livestock types
+LSP_LSU_STOCK = 5118         # Stocks, in livestock units
+
+
+def fetch_var20():
+    """Imported dairy and poultry machinery per 1,000 LSU, constant 2024 USD."""
+    log("\n--- VAR_20 livestock machinery (UN Comtrade, FAOSTAT LSU) ---")
+    mach = pd.read_csv(os.path.join(MACHINERY_DIR, "machinery_values.csv"))
+    defl = pd.read_csv(os.path.join(MACHINERY_DIR, "us_gdp_deflator.csv"))
+    defl = dict(zip(defl["year"], defl["deflator_2015_100"]))
+    rep = mach[mach["source"] == "reported"].groupby(
+        ["country_iso2", "year"])["value_usd"].sum()
+    mir = mach[mach["source"] == "mirror"].groupby(
+        ["country_iso2", "year"])["value_usd"].sum()
+    fb.check_areas("lsp")
+    lsu = fb.series("lsp", [LSP_MAJOR_LIVESTOCK], LSP_LSU_STOCK, PANEL_YEARS,
+                    "VAR_20 LSU stocks", unit="LSU")
+    out, source, gaps = {}, {}, []
+    for c, y in product(PANEL_COUNTRIES, PANEL_YEARS):
+        if (c, y) in rep.index:
+            v, src = rep[(c, y)], "reported"
+        elif (c, y) in mir.index:
+            v, src = mir[(c, y)], "mirror"
+        else:
+            gaps.append((c, y))
+            continue
+        if lsu.get((c, y)) is None or lsu[(c, y)] <= 0:
+            gaps.append((c, y))
+            continue
+        real = v * defl[2024] / defl[y]
+        out[(c, y)] = round(real / lsu[(c, y)] * 1000, 4)
+        source[(c, y)] = src
+    if gaps:
+        raise SourceUnavailable(
+            f"VAR_20: {len(gaps)} country-years with no import value or no LSU "
+            f"stock: {', '.join(f'{c} {y}' for c, y in gaps)}")
+    mirrored = sorted(k for k, v in source.items() if v == "mirror")
+    log(f"  VAR_20: {len(out)} country-years, {len(mirrored)} from mirror "
+        f"exports: {', '.join(f'{c} {y}' for c, y in mirrored)}")
+    return out, source
+
+
 def main():
     log("=" * 70)
     log(f"PANEL LAYER 3 — {datetime.now().isoformat()}")
@@ -185,6 +243,8 @@ def main():
     wide = load_counts()
     report_thin_cells(wide)
 
+    var20, var20_src = fetch_var20()
+
     total = wide["TOTAL_OUTPUT"]
     rows = []
     for (iso2, year), r in wide.iterrows():
@@ -198,6 +258,9 @@ def main():
                 round(r["PRECISION_AGRICULTURE"] / r["TOTAL_OUTPUT"] * AG_SCALE, 4),
             "VAR_14_animal_welfare_research_intensity_per_10k":
                 round(r["ANIMAL_WELFARE_RESEARCH"] / r["TOTAL_OUTPUT"] * AW_SCALE, 4),
+            "VAR_20_livestock_machinery_usd_per_1000_lsu":
+                var20[(iso2, int(year))],
+            "var20_source": var20_src[(iso2, int(year))],
             # The counts travel with the shares so a reader can see what each
             # share was computed on without going back to the raw file.
             "n_ai_research": int(r["AI_RESEARCH"]),

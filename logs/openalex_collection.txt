@@ -1,3 +1,4 @@
 2026-08-04T11:04:39+00:00 collected 94 country-constructs -> /Users/newlivehung/Desktop/8. AWPRI pipeline/awpri-pipeline/data/raw/openalex_counts.csv
 2026-08-04T11:07:43+00:00 collected 0 country-constructs -> /Users/newlivehung/Desktop/8. AWPRI pipeline/awpri-pipeline/data/raw/openalex_counts.csv
 2026-12-02T10:43:58+00:00 collected 100 country-constructs -> /Users/newlivehung/Desktop/8. AWPRI pipeline/awpri-pipeline-2026/data/raw/openalex_counts.csv
+2026-12-03T03:38:10+00:00 collected 100 country-constructs for the 25 countries added from the WAP API 2020 frame, in two runs in a working copy, and appended to /Users/newlivehung/Desktop/8. AWPRI pipeline/awpri-pipeline-2026/data/raw/openalex_counts.csv (50 countries, 3,000 rows; the 1,500 rows of the 25 earlier countries unchanged)

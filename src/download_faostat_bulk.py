@@ -70,6 +70,9 @@ FILES = [
     ("Macro-Statistics_Key_Indicators_E_All_Data_(Normalized).zip",
      "faostat_macro_bulk.csv",
      "MK — annual GDP, the denominator for VAR_15 and the income control"),
+    ("Environment_LivestockPatterns_E_All_Data_(Normalized).zip",
+     "faostat_lsp_bulk.csv",
+     "Livestock Patterns — LSU per ha and LSU stocks, VAR_16 and the VAR_20 denominator"),
 ]
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")

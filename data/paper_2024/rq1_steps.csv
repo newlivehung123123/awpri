@@ -1,0 +1,7 @@
+step,n_vars,rho_2022,max_abs_shift_2022,step_movers_2022,rho_2024,max_abs_shift_2024,step_movers_2024
+"40 countries, 12 old variables",12,0.9965,2,,0.9974,1,
++ VAR_16 livestock_density,13,0.9835,3,"AR -4, NL +3",0.9826,3,NG +4
++ VAR_17 aquaculture_per_capita,14,0.967,5,"PL -3, NG +3",0.9635,5,"PL -3, NZ +5"
++ VAR_18 government_effectiveness_risk,15,0.9496,8,NG +3,0.9322,9,"ES -4, NZ -4, KE +4, NG +4"
++ VAR_19 legal_standing_risk,16,0.9513,6,,0.94,7,AR +3
++ VAR_20 livestock_machinery,17,0.9583,5,"BR -3, ZA -3, PL +3",0.9365,7,"BR -6, KE -6, AR -4, ZA -3, PL +3, ES +4, FR +4, NL +5"
